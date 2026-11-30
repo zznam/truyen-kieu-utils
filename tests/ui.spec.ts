@@ -222,7 +222,8 @@ test('mobile navigation supports keyboard dismissal and route changes', async ({
   await expect(navigation).toBeHidden()
   await toggle.click()
   await page.setViewportSize({ width: 1280, height: 844 })
-  await expect(navigation).toBeHidden()
+  // CSS hides the menu before the breakpoint change event closes it.
+  await expect(page.locator('#mobile-nav')).toHaveCount(0)
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await toggle.click()

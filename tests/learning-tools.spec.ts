@@ -9,6 +9,10 @@ const destinations = [
   ['/translation', 'Xưởng đối dịch Kiều'],
   ['/recitation', 'Sân tập ngâm Kiều'],
   ['/reading-circle', 'Vòng đọc Kiều'],
+  ['/reading-plan', 'Lịch đọc Kiều'],
+  ['/marginalia', 'Sổ chú giải Kiều'],
+  ['/collation', 'Bàn đối chiếu dị bản'],
+  ['/essay', 'Bàn lập luận Kiều'],
 ]
 
 for (const width of [320, 768, 1280]) {
@@ -54,4 +58,19 @@ test('a reader bookmark supplies the same cited passage to an anthology and a cl
   const questions = page.locator('.classroom-paper li')
   await expect(questions).toHaveCount(1)
   await expect(questions.getByRole('link')).toHaveAttribute('href', '/full?line=1')
+})
+
+test('readers can narrow the learning directory by activity and Vietnamese search together', async ({
+  page,
+}) => {
+  await page.goto('/#cong-cu')
+  const directory = page.locator('#cong-cu')
+  await directory.getByRole('combobox', { name: 'Hoạt động' }).selectOption('Viết và biên tập')
+  await expect(directory.getByRole('link')).toHaveCount(4)
+  await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('di ban')
+  await expect(directory.getByRole('link')).toHaveAttribute('href', '/collation')
+  await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('12345')
+  await expect(directory.getByRole('status')).toContainText('Chưa tìm thấy')
+  await directory.getByRole('button', { name: 'Xóa bộ lọc' }).click()
+  await expect(directory.getByRole('link')).toHaveCount(12)
 })

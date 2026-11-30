@@ -1863,6 +1863,32 @@ textarea {
   margin-bottom: 14px;
   font-size: clamp(26px, 3vw, 36px);
 }
+.learning-filters,
+.learning-filters label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: flex-end;
+}
+.learning-filters label {
+  display: grid;
+  gap: 4px;
+  align-items: start;
+  font-size: 14px;
+  max-width: 100%;
+}
+.learning-filters input,
+.learning-filters select {
+  min-height: 42px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+.learning-filters {
+  margin-bottom: 8px;
+}
 .home-learning-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
