@@ -174,6 +174,26 @@ export default function Home() {
               'Phiếu học Kiều',
               'Soạn bài từ câu Kiều và in phiếu học kèm hướng dẫn chấm.',
             ],
+            [
+              '/atlas',
+              'Bản đồ truyện Kiều',
+              'Theo dấu nhân vật qua từng cảnh, mở dần cốt truyện theo dòng đang đọc.',
+            ],
+            [
+              '/translation',
+              'Xưởng đối dịch Kiều',
+              'Viết bản dịch cạnh nguyên tác và soát cách dùng từ qua từng dòng.',
+            ],
+            [
+              '/recitation',
+              'Sân tập ngâm Kiều',
+              'Tập ngâm theo vai, đánh dấu chỗ lấy hơi và xem lại nhịp đọc.',
+            ],
+            [
+              '/reading-circle',
+              'Vòng đọc Kiều',
+              'Cùng nhóm lên lịch đọc, chia lượt thảo luận và giữ biên bản.',
+            ],
           ].map(([href, name, description]) => (
             <Link key={href} href={href} className="home-learning-link">
               <h3>

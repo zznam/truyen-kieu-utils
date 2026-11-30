@@ -35,11 +35,16 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
-- **Bàn học Kiều** on the home page opens four tools with 126 documented capabilities:
+- **Bàn học Kiều** on the home page opens eight tools. The first four offer 126 documented capabilities:
   - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
   - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
   - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
   - [Printable worksheets](docs/CLASSROOM.md) at `/classroom` for generating exercises and teacher keys from selected passages and editing them for a class.
+- Four additional tools offer 117 new capabilities:
+  - [Story atlas](docs/ATLAS.md) at `/atlas` for following characters across 17 sourced scenes, limiting plot spoilers, and practising chronology.
+  - [Parallel translation studio](docs/TRANSLATION.md) at `/translation` for aligning literal and poetic translations, reviewing terminology, and exporting bilingual editions or translation memory.
+  - [Recitation rehearsal](docs/RECITATION.md) at `/recitation` for casting two voices, marking breaths and holds, and timing a performance with a visual prompter.
+  - [Facilitated reading circles](docs/READING-CIRCLE.md) at `/reading-circle` for timed meetings, speaking turns, a second-screen projector, and public minutes or a private debrief.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -65,6 +70,8 @@ Flashcard decks, notes and schedules, expedition routes and checkpoint history, 
 An active expedition can be stopped after confirmation to choose another route. This discards only the unfinished attempt and its checkpoints; completed attempts, reading activity and XP remain intact.
 
 The research evidence shelf, anthologies and original verse notebook each have an independent browser store. Research links reproduce the search settings. Evidence text exports, anthology JSON and full verse-notebook backups can include private notes. Classroom worksheets stay in memory until you print or download a copy. These four tools run locally in the browser and award no XP.
+
+The atlas, translation studio, rehearsal tool and reading circle each use their own versioned browser storage. Reading-room handoffs carry only the selected edition line numbers. Translation project JSON includes private annotations. Reading-circle minutes include public outcomes and parked questions, and the separate facilitator debrief includes private notes and participation details. Recitation uses visual timing and manual feedback, with no microphone or audio upload.
 
 ## Optional AI configuration
 
