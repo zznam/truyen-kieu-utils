@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useLibrary } from '@/components/library-provider'
 import { useLocalStore } from '@/hooks/use-local-store'
@@ -32,6 +32,21 @@ export function AtlasDesk() {
   const sharedId = params.get('scene')
   const shared =
     sharedId && /^\d+$/.test(sharedId) ? scenes.find(s => s.id === Number(sharedId)) : undefined
+  const rememberedLink = useRef<number | null>(null)
+  useEffect(() => {
+    if (!shared) {
+      rememberedLink.current = null
+      return
+    }
+    if (!ready || shared.end > state.through || rememberedLink.current === shared.id) return
+    // Record an allowed incoming link once. Later changes from another tab keep their place.
+    rememberedLink.current = shared.id
+    update(current =>
+      current.through >= shared.end && current.last !== shared.id
+        ? { ...current, last: shared.id }
+        : current
+    )
+  }, [ready, shared, state.through, update])
   const [section, setSection] = useState<Section>('Cảnh truyện')
   const available = visibleScenes(state.through)
   const active =

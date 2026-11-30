@@ -56,16 +56,36 @@ test('navigate character threads, compare two sources, and review missed chronol
 test('the selected reading-room excerpt prefills each activity without creating any work', async ({
   page,
 }) => {
+  await page.goto('/reading-room?from=129&to=132&at=131')
+  const recall = page.getByLabel('Đoạn thơ bạn nhớ')
+  await recall.fill('Lời đang nhớ chưa gửi')
+  await page.getByText('Dùng đoạn dòng 129–132 cho hoạt động khác').click()
   for (const [path, label, first, last] of [
     ['translation', 'Mở đoạn trong xưởng đối dịch', 'Dòng đầu', 'Dòng cuối'],
     ['recitation', 'Tập ngâm đoạn đã chọn', 'Từ dòng', 'Đến dòng'],
     ['reading-circle', 'Thảo luận đoạn đã chọn', 'Từ dòng', 'Đến dòng'],
   ]) {
-    await page.goto('/reading-room?from=129&to=132&at=131')
-    await page.getByText('Dùng đoạn dòng 129–132 cho hoạt động khác').click()
+    const opened = page.waitForEvent('popup')
     await page.getByRole('link', { name: label }).click()
-    await expect(page).toHaveURL(new RegExp(path + '\\?from=129&to=132$'))
-    await expect(page.getByRole('spinbutton', { name: first, exact: true })).toHaveValue('129')
-    await expect(page.getByRole('spinbutton', { name: last, exact: true })).toHaveValue('132')
+    const companion = await opened
+    await expect(companion).toHaveURL(
+      url => url.pathname === '/' + path && url.search === '?from=129&to=132'
+    )
+    await expect(companion.getByRole('spinbutton', { name: first, exact: true })).toHaveValue('129')
+    await expect(companion.getByRole('spinbutton', { name: last, exact: true })).toHaveValue('132')
+    await companion.close()
+    await expect(recall).toHaveValue('Lời đang nhớ chưa gửi')
   }
+})
+
+test('an unlocked scene opened by link resumes after visiting its source excerpt', async ({
+  page,
+}) => {
+  await page.goto('/atlas?scene=140')
+  const detail = page.getByRole('article', { name: 'Cảnh đang đọc' })
+  await expect(detail.getByRole('heading')).toHaveText('Khách xuống ngựa')
+  await detail.getByRole('link', { name: 'Mở đoạn trong phòng đọc' }).click()
+  await expect(page).toHaveURL(/from=140&to=149/)
+  await page.goto('/atlas')
+  await expect(detail.getByRole('heading')).toHaveText('Khách xuống ngựa')
 })

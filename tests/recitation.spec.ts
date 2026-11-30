@@ -32,7 +32,7 @@ test('the automatic schedule pauses during count-in, resumes and saves an attrib
 }) => {
   await page.clock.install()
   await page.goto('/recitation')
-  await page.getByLabel('Chuyển dòng', { exact: true }).selectOption('auto')
+  await page.getByRole('combobox', { name: 'Chuyển dòng', exact: true }).selectOption('auto')
   await page.getByLabel('Đếm ngược trước khi đọc').selectOption('10')
   await page.getByRole('button', { name: 'Bắt đầu tập' }).click()
   await expect(page.getByRole('heading', { name: 'Chuẩn bị' })).toBeVisible()
