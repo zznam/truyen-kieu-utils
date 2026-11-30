@@ -38,13 +38,14 @@ export function Header() {
       menuToggle.current?.focus()
     }
     const desktop = window.matchMedia('(min-width: 1001px)')
-    const dismissOnDesktop = () => {
-      if (desktop.matches) setOpen(false)
+    const dismissOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
     }
     document.addEventListener('pointerdown', dismissOutside)
     document.addEventListener('focusin', dismissOutside)
     document.addEventListener('keydown', dismissWithEscape)
     desktop.addEventListener('change', dismissOnDesktop)
+    if (desktop.matches) setOpen(false)
     return () => {
       document.removeEventListener('pointerdown', dismissOutside)
       document.removeEventListener('focusin', dismissOutside)
