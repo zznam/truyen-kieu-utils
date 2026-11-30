@@ -27,6 +27,8 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Worksheet generation and printable editions                 | `lib/classroom.ts`, `components/classroom/`                                                   |
 | Story atlas scenes and spoiler limits                       | `lib/atlas-scenes.ts`, `lib/atlas.ts`                                                         |
 | Translation alignment, recitation timing, group discussion  | `lib/translation.ts`, `lib/recitation.ts`, `lib/reading-circle.ts`                            |
+| Textual witnesses and word-level annotation                 | `lib/collation.ts`, `lib/marginalia.ts`                                                       |
+| Essay evidence and reading schedules                        | `lib/essay.ts`, `lib/reading-plan.ts`                                                         |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 
 ## Make changes easy to follow

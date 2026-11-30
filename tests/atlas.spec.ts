@@ -64,6 +64,10 @@ test('the selected reading-room excerpt prefills each activity without creating 
     ['translation', 'Mở đoạn trong xưởng đối dịch', 'Dòng đầu', 'Dòng cuối'],
     ['recitation', 'Tập ngâm đoạn đã chọn', 'Từ dòng', 'Đến dòng'],
     ['reading-circle', 'Thảo luận đoạn đã chọn', 'Từ dòng', 'Đến dòng'],
+    ['marginalia', 'Chú giải cụm thơ', 'Từ dòng', 'Đến dòng'],
+    ['collation', 'Đối chiếu dị bản của đoạn', 'Từ dòng', 'Đến dòng'],
+    ['essay', 'Dùng đoạn làm dẫn chứng', 'Dòng trích đầu', 'Dòng trích cuối'],
+    ['reading-plan', 'Lập lịch đọc cho đoạn', 'Từ dòng', 'Đến dòng'],
   ]) {
     const opened = page.waitForEvent('popup')
     await page.getByRole('link', { name: label }).click()
