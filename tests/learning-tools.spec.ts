@@ -5,6 +5,10 @@ const destinations = [
   ['/anthologies', 'Tuyển tập của tôi'],
   ['/workshop', 'Sổ viết lục bát'],
   ['/classroom', 'Phiếu học Kiều'],
+  ['/atlas', 'Bản đồ truyện Kiều'],
+  ['/translation', 'Xưởng đối dịch Kiều'],
+  ['/recitation', 'Sân tập ngâm Kiều'],
+  ['/reading-circle', 'Vòng đọc Kiều'],
 ]
 
 for (const width of [320, 768, 1280]) {

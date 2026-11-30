@@ -1,0 +1,126 @@
+.circle-desk {
+  max-width: 1080px;
+  overflow-wrap: anywhere;
+}
+.circle-desk [hidden] {
+  display: none !important;
+}
+.circle-card,
+.circle-panels,
+.circle-desk form {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+.circle-card {
+  margin-block: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.circle-desk h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.circle-desk h3 {
+  font-size: 1.25rem;
+}
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.circle-actions,
+.circle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.circle-row {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding-block: 0.75rem;
+}
+.circle-row > div:first-child {
+  flex: 1 1 15rem;
+}
+.circle-desk label {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.circle-desk :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  font-weight: 400;
+}
+.circle-desk textarea {
+  resize: vertical;
+}
+.circle-desk input[type='number'] {
+  width: 6rem;
+}
+.circle-desk button {
+  justify-self: start;
+  height: auto;
+  min-height: 2.5rem;
+  white-space: normal;
+}
+.circle-row label.circle-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.circle-source,
+.circle-prompt {
+  background: var(--soft);
+  padding: 1rem;
+  border-left: 3px solid var(--clay);
+}
+.circle-source p:last-child {
+  margin-block-start: 0.65rem;
+}
+.circle-desk blockquote {
+  font: 1.18rem/1.75 var(--serif);
+}
+.circle-stage {
+  position: relative;
+  border-top: 3px solid var(--clay);
+}
+.circle-stage blockquote {
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+}
+.circle-clock {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  color: var(--clay);
+}
+.circle-clock output {
+  font: 2rem var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.circle-projecting .circle-stage {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.circle-desk summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.circle-panels {
+  gap: 0;
+}
+@media print {
+  body:has(.circle-projecting) :is(.site-header, footer, .circle-actions, .skip-link) {
+    display: none !important;
+  }
+}

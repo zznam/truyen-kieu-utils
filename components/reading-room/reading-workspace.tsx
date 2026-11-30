@@ -171,6 +171,38 @@ export function ReadingWorkspace() {
           {focus ? 'Rời chế độ tập trung' : 'Chế độ tập trung'}
         </button>
       </div>
+      <details className="room-secondary room-handoff">
+        <summary>
+          Dùng đoạn dòng {range.start}–{range.end} cho hoạt động khác
+        </summary>
+        <p className="muted small">Hoạt động mở trong thẻ mới để giữ bài đang viết ở phòng đọc.</p>
+        <div className="room-actions">
+          <Link
+            className="text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`/translation?from=${range.start}&to=${range.end}`}
+          >
+            Mở đoạn trong xưởng đối dịch
+          </Link>
+          <Link
+            className="text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`/recitation?from=${range.start}&to=${range.end}`}
+          >
+            Tập ngâm đoạn đã chọn
+          </Link>
+          <Link
+            className="text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`/reading-circle?from=${range.start}&to=${range.end}`}
+          >
+            Thảo luận đoạn đã chọn
+          </Link>
+        </div>
+      </details>
       <div className="room-tabs room-secondary" role="tablist" aria-label="Hoạt động phòng đọc">
         {tabs.map((item, tabIndex) => (
           <button
