@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+
+const destinations = [
+  ['/research', 'Bàn tra cứu Kiều'],
+  ['/anthologies', 'Tuyển tập của tôi'],
+  ['/workshop', 'Sổ viết lục bát'],
+  ['/classroom', 'Phiếu học Kiều'],
+]
+
+for (const width of [320, 768, 1280]) {
+  test(`home links reach each learning tool at ${width}px in dark mode`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    const errors: string[] = []
+    page.on('pageerror', e => errors.push(e.message))
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Bật giao diện tối' }).click()
+    for (const [path, name] of destinations) {
+      const link = page.locator('#cong-cu').getByRole('link', { name: new RegExp(name) })
+      await expect(link).toHaveAttribute('href', path)
+      await link.click()
+      await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
+      await expect(page.locator('html')).toHaveClass(/dark/)
+      await page.evaluate(() => document.fonts.ready)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width
+      )
+      await page.getByRole('contentinfo').getByRole('link', { name: 'Bàn học Kiều' }).click()
+      await expect(page.locator('#cong-cu')).toBeInViewport()
+    }
+    expect(errors).toEqual([])
+  })
+}
+
+test('a reader bookmark supplies the same cited passage to an anthology and a classroom handout', async ({
+  page,
+}) => {
+  await page.goto('/full?line=1')
+  await page.getByRole('button', { name: 'Lưu đoạn dòng 1', exact: true }).click()
+  await page.locator('.saved-link').click()
+  await page.getByRole('link', { name: /Biên soạn tuyển tập/ }).click()
+  await page.getByLabel('Tên tuyển tập mới').fill('Dẫn chứng cho lớp')
+  await page.getByRole('button', { name: 'Tạo tuyển tập', exact: true }).click()
+  await page.getByRole('button', { name: 'Thêm từ dấu trang (1)', exact: true }).click()
+  await expect(page.getByRole('article', { name: 'Đoạn dòng 1', exact: true })).toContainText(
+    'Trăm năm'
+  )
+  await page.goto('/classroom')
+  await page.getByLabel('Chỉ lấy từ dấu trang của tôi').check()
+  await page.getByRole('button', { name: 'Tạo phiếu từ lựa chọn' }).click()
+  const questions = page.locator('.classroom-paper li')
+  await expect(questions).toHaveCount(1)
+  await expect(questions.getByRole('link')).toHaveAttribute('href', '/full?line=1')
+})

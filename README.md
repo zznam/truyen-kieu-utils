@@ -35,6 +35,11 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
+- **Bàn học Kiều** on the home page opens four tools with 126 documented capabilities:
+  - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
+  - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
+  - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
+  - [Printable worksheets](docs/CLASSROOM.md) at `/classroom` for generating exercises and teacher keys from selected passages and editing them for a class.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -58,6 +63,8 @@ The adventure uses its own `kieu-adventure-v1` storage key and XP rules, documen
 Flashcard decks, notes and schedules, expedition routes and checkpoint history, and arena personal bests stay in the separate versioned browser stores described in [the expansion inventory](GAMIFICATION-EXPANSION.md). They are independent of adventure backup/reset. Self-rated flashcard recall and expedition claims add no scored XP; completed arena runs follow the adventure scoring rules.
 
 An active expedition can be stopped after confirmation to choose another route. This discards only the unfinished attempt and its checkpoints; completed attempts, reading activity and XP remain intact.
+
+The research evidence shelf, anthologies and original verse notebook each have an independent browser store. Research links reproduce the search settings. Evidence text exports, anthology JSON and full verse-notebook backups can include private notes. Classroom worksheets stay in memory until you print or download a copy. These four tools run locally in the browser and award no XP.
 
 ## Optional AI configuration
 

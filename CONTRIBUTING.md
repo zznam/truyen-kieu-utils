@@ -22,6 +22,9 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Arcade questions and completed sessions                     | `lib/arcade.ts`, `components/arcade-session.tsx`                                              |
 | Flashcards, expeditions and arena rules                     | `lib/studio.ts`, `lib/expeditions.ts`, `lib/arena.ts`                                         |
 | Validated browser stores for those learning areas           | `hooks/use-local-store.ts`                                                                    |
+| Research queries and evidence, anthology editing            | `lib/research.ts`, `lib/research-shelf.ts`, `lib/anthologies.ts`                              |
+| Original verse drafting and written-form feedback           | `lib/workshop.ts`, `lib/workshop-analysis.ts`                                                 |
+| Worksheet generation and printable editions                 | `lib/classroom.ts`, `components/classroom/`                                                   |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 
 ## Make changes easy to follow

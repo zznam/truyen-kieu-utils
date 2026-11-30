@@ -150,6 +150,40 @@ export default function Home() {
           Thử tài nhớ Kiều <ArrowRight size={18} />
         </span>
       </Link>
+      <section className="home-learning" id="cong-cu" aria-labelledby="learning-title">
+        <h2 id="learning-title">Bàn học Kiều</h2>
+        <div className="home-learning-grid">
+          {[
+            [
+              '/research',
+              'Bàn tra cứu Kiều',
+              'Đối chiếu từ ngữ và tìm dẫn chứng trong nguyên tác.',
+            ],
+            [
+              '/anthologies',
+              'Tuyển tập của tôi',
+              'Chọn đoạn thơ, xếp thứ tự và viết lời bình cho tuyển tập.',
+            ],
+            [
+              '/workshop',
+              'Sổ viết lục bát',
+              'Viết câu thơ của riêng bạn rồi xem lại số tiếng, thanh và vần.',
+            ],
+            [
+              '/classroom',
+              'Phiếu học Kiều',
+              'Soạn bài từ câu Kiều và in phiếu học kèm hướng dẫn chấm.',
+            ],
+          ].map(([href, name, description]) => (
+            <Link key={href} href={href} className="home-learning-link">
+              <h3>
+                {name} <ArrowUpRight size={16} aria-hidden="true" />
+              </h3>
+              <p>{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="daily-section">
         <div className="daily-intro">
           <div className="eyebrow">

@@ -1854,3 +1854,37 @@ textarea {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
+
+.home-learning {
+  margin: 36px 0;
+  scroll-margin-top: 110px;
+}
+.home-learning h2 {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 3vw, 36px);
+}
+.home-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px 22px;
+}
+.home-learning-link {
+  display: block;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.home-learning-link h3 {
+  font-size: 20px;
+}
+.home-learning-link svg {
+  display: inline;
+  color: var(--clay);
+}
+.home-learning-link p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--muted-ink);
+}
+.home-learning-link:hover h3 {
+  text-decoration: underline;
+}
