@@ -36,6 +36,9 @@ export default function Saved() {
         <div className="eyebrow">MỘT GÓC CỦA RIÊNG BẠN</div>
         <h1>Những câu thơ ở lại.</h1>
         <p>Lưu một câu hay, giữ một cảm xúc. Bộ sưu tập được lưu trên trình duyệt này.</p>
+        <Link className="text-link" href="/anthologies">
+          Biên soạn tuyển tập từ dấu trang <ArrowRight size={16} />
+        </Link>
       </header>
       {!ready ? (
         <p role="status">Đang mở bộ sưu tập…</p>

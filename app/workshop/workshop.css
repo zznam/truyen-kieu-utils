@@ -1,0 +1,221 @@
+.workshop {
+  max-width: 1120px;
+  padding-bottom: 72px;
+}
+.workshop-heading,
+.workshop-row,
+.workshop-actions,
+.workshop-fields {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.workshop-heading {
+  align-items: flex-start;
+  margin: 0 0 36px;
+}
+.workshop-heading > svg {
+  flex: 0 0 auto;
+  color: var(--clay);
+  margin-top: 16px;
+}
+.workshop-heading p {
+  color: var(--muted-ink);
+  max-width: 62ch;
+  margin-top: 8px;
+}
+.workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.76fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+.workshop-library,
+.workshop-main,
+.workshop-extras,
+.workshop-panel,
+.workshop-lines {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.workshop-panel {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: clamp(16px, 2.5vw, 30px);
+  overflow-wrap: anywhere;
+}
+.workshop h2 {
+  font-size: clamp(23px, 3vw, 30px);
+}
+.workshop h3 {
+  font: 600 14px/1.6 var(--sans);
+}
+.workshop-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.workshop label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.workshop input:not([type='checkbox']):not([hidden]),
+.workshop select,
+.workshop textarea {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+.workshop textarea {
+  resize: vertical;
+}
+.workshop .workshop-paper {
+  font: clamp(18px, 2vw, 23px) / 1.85 var(--serif);
+  background: var(--paper);
+  padding: 16px;
+}
+.workshop .workshop-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.workshop input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.workshop-fields,
+.workshop-actions {
+  flex-wrap: wrap;
+}
+.workshop-fields {
+  align-items: end;
+}
+.workshop-fields label {
+  flex: 1 1 100px;
+}
+.workshop .button {
+  white-space: normal;
+  text-align: center;
+  min-height: 44px;
+}
+.workshop [aria-pressed='true'] {
+  background: var(--soft);
+}
+.workshop-drafts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.workshop-drafts button {
+  text-align: left;
+  width: 100%;
+  display: grid;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  gap: 2px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.workshop-drafts button[aria-pressed='true'] {
+  border-color: var(--green);
+}
+.workshop small,
+.workshop-caption {
+  color: var(--muted-ink);
+  font-size: 12px;
+}
+.workshop details > summary {
+  cursor: pointer;
+  color: var(--green);
+  min-height: 44px;
+  align-content: center;
+  font-weight: 600;
+}
+.workshop details[open] > * + * {
+  margin-top: 12px;
+}
+.workshop details > summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+.workshop details.workshop-panel {
+  display: block;
+}
+.workshop-line {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--rule);
+}
+.workshop-verse {
+  font: 19px/1.9 var(--serif);
+  white-space: pre-wrap;
+}
+.workshop-line ul,
+.workshop-lookup ul {
+  list-style: disc;
+  padding-inline-start: 20px;
+}
+.workshop-prompt,
+.workshop-preview {
+  padding: 16px;
+  background: var(--paper);
+  border-left: 2px solid var(--clay);
+}
+.workshop-preview > * + * {
+  margin-top: 12px;
+}
+.workshop-diff {
+  max-height: 350px;
+  overflow: auto;
+}
+.workshop-diff article {
+  padding: 8px;
+  border-top: 1px solid var(--rule);
+}
+.workshop-diff strong {
+  color: var(--muted-ink);
+  font-size: 12px;
+}
+.workshop-status:not(:empty),
+.workshop-warning {
+  margin-block: 16px;
+  padding: 12px;
+  background: var(--soft);
+}
+.workshop-focus .workshop-layout {
+  display: block;
+  max-width: 800px;
+  margin-inline: auto;
+}
+.workshop-focus .workshop-library,
+.workshop-focus .workshop-extras {
+  display: none;
+}
+.workshop-focus .workshop-paper {
+  min-height: 45vh;
+}
+@media (max-width: 760px) {
+  .workshop-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .workshop-library,
+  .workshop-main {
+    width: 100%;
+  }
+  .workshop-library {
+    order: 2;
+  }
+  .workshop-layout > .workshop-panel {
+    width: 100%;
+  }
+}
