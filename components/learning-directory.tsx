@@ -87,6 +87,21 @@ const tools = [
     'Sổ mô-típ Kiều',
     'Lần theo một hình ảnh hoặc mô-típ qua nhiều đoạn và ghi lại sự biến đổi.',
   ],
+  [
+    '/jigsaw',
+    'Lớp ghép mảnh Kiều',
+    'Chia văn bản cho nhóm chuyên gia rồi ghép nhóm để cùng giải thích đoạn thơ.',
+  ],
+  [
+    '/narrative-time',
+    'Thời gian tự sự trong Kiều',
+    'Đối chiếu thứ tự kể và thời điểm của những sự việc trong truyện.',
+  ],
+  [
+    '/ebooks',
+    'Ấn bản đọc ngoại tuyến',
+    'Đóng toàn văn, dấu trang hoặc tuyển tập thành sách EPUB và HTML.',
+  ],
 ]
 const pathsByActivity = {
   'Đọc và tìm hiểu': [
@@ -98,6 +113,8 @@ const pathsByActivity = {
     '/sources',
     '/word-patterns',
     '/motifs',
+    '/narrative-time',
+    '/ebooks',
   ],
   'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay', '/adaptation'],
   'Chuẩn bị cho lớp': [
@@ -107,6 +124,7 @@ const pathsByActivity = {
     '/study-path',
     '/rubrics',
     '/cloze',
+    '/jigsaw',
   ],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation', '/captions'],
 }

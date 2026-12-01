@@ -44,6 +44,9 @@ export default function Saved() {
         <Link className="text-link" href="/anthologies">
           Biên soạn tuyển tập từ dấu trang <ArrowRight size={16} />
         </Link>
+        <Link className="text-link" href="/ebooks?source=saved">
+          Đọc dấu trang ngoại tuyến
+        </Link>
       </header>
       {ready && <BookmarkImport />}
       {!ready ? (

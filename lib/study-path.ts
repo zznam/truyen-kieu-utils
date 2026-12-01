@@ -25,6 +25,15 @@ export const activities = {
     'Theo dấu mô-típ',
     'Đánh dấu nơi một hình ảnh trở lại và đối chiếu với lần xuất hiện trước.',
   ],
+  jigsaw: [
+    'Học theo nhóm ghép mảnh',
+    'Chuẩn bị phần của nhóm chuyên gia rồi chia sẻ trong nhóm ghép.',
+  ],
+  'narrative-time': [
+    'Đối chiếu thời gian tự sự',
+    'Phân biệt thứ tự kể với thứ tự diễn ra của sự việc.',
+  ],
+  ebooks: ['Đóng ấn bản đọc', 'Giữ đoạn thơ thành một cuốn sách có thể mở ngoại tuyến.'],
 } as const
 
 export type Activity = keyof typeof activities

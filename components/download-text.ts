@@ -1,7 +1,11 @@
 'use client'
 
 export function downloadText(text: string, filename: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
+  downloadFile(new Blob([text], { type }), filename)
+}
+
+export function downloadFile(file: Blob, filename: string) {
+  const url = URL.createObjectURL(file)
   const anchor = document.createElement('a')
   anchor.href = url
   anchor.download = filename

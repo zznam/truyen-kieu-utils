@@ -23,6 +23,9 @@ const destinations = [
   ['/captions', 'Phụ đề ngâm Kiều'],
   ['/cloze', 'Xưởng điền khuyết Kiều'],
   ['/motifs', 'Sổ mô-típ Kiều'],
+  ['/jigsaw', 'Lớp ghép mảnh Kiều'],
+  ['/narrative-time', 'Thời gian tự sự trong Kiều'],
+  ['/ebooks', 'Ấn bản đọc ngoại tuyến'],
 ]
 
 for (const width of [320, 768, 1280]) {
@@ -109,6 +112,9 @@ test('study tool handoffs carry the selected edition references', async ({ page 
     ['Căn phụ đề cho đoạn ngâm', 'captions'],
     ['Soạn bài điền khuyết từ đoạn', 'cloze'],
     ['Ghi mô-típ từ đoạn này', 'motifs'],
+    ['Chia đoạn cho lớp ghép mảnh', 'jigsaw'],
+    ['Đặt sự việc lên trục thời gian', 'narrative-time'],
+    ['Đóng đoạn thành sách điện tử', 'ebooks'],
   ]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute(
       'href',

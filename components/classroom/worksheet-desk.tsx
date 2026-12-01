@@ -53,6 +53,9 @@ export function WorksheetDesk() {
           Chọn ngữ liệu, soạn bài và in phiếu đọc cho lớp. Mã đề giúp tạo lại cùng bộ bài khi giữ
           nguyên các lựa chọn.
         </p>
+        <Link className="text-link" href="/jigsaw">
+          Tổ chức lớp ghép mảnh
+        </Link>
       </div>
       <div className="classroom-layout">
         <RecipeForm onGenerate={replaceSheet} />

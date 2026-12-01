@@ -18,3 +18,5 @@ The versioned `kieu-study-path-v1` browser store keeps the most recent 30 marked
 The activity picker also includes word-pattern analysis, stage adaptation and rubric assessment. Each opens the path’s original passage range.
 
 Studying a performance can start from the **Ngâm và ôn lại** sequence, which combines rehearsal, caption timing and a cloze exercise. **Theo dấu hình ảnh** links a motif sighting, a word-level annotation and an essay. Both use the chosen edition range throughout.
+
+A path can also send the same range to the classroom jigsaw, narrative-time notebook or offline edition builder. Pupil assignments, timeline interpretations and ebook settings belong to their individual tools.
