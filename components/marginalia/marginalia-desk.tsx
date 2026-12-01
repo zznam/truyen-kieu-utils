@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLocalStore } from '@/hooks/use-local-store'
 import { useSuggestedExcerpt } from '@/hooks/use-suggested-excerpt'
 import { getPassage } from '@/lib/kieu'
@@ -40,7 +40,8 @@ export function MarginaliaDesk() {
   const [lineId, setLineId] = useState(range.start)
   const [layer, setLayer] = useState<Layer>('A')
   const [initial, setInitial] = useState<Mark | Anchor | null>(null)
-  const [dirty, setDirty] = useState(false)
+  // Event handlers consult the current draft before switching line, layer or excerpt.
+  const dirty = useRef(false)
   const [revision, setRevision] = useState(0)
   const [message, setMessage] = useState('')
   const [incoming, setIncoming] = useState<Mark[] | null>(null)
@@ -53,7 +54,7 @@ export function MarginaliaDesk() {
   const unmarked = lines.filter(l => !scoped.some(m => m.line === l.id))
   const candidate = { start: Number(from), end: Number(to) }
   function mayLeaveDraft() {
-    return !dirty || window.confirm('Bỏ thay đổi chưa lưu trong chú giải đang viết?')
+    return !dirty.current || window.confirm('Bỏ thay đổi chưa lưu trong chú giải đang viết?')
   }
   function selectLine(id: number) {
     if (id === line.id || !mayLeaveDraft()) return
@@ -61,7 +62,7 @@ export function MarginaliaDesk() {
     resetEditor(null)
   }
   function resetEditor(anchor: Anchor | Mark | null) {
-    setDirty(false)
+    dirty.current = false
     setInitial(anchor)
     setRevision(n => n + 1)
   }
@@ -296,7 +297,9 @@ export function MarginaliaDesk() {
               marks={state.marks}
               layer={layer}
               initial={initial}
-              onDirty={setDirty}
+              onDirty={value => {
+                dirty.current = value
+              }}
               onSave={(m, original) =>
                 update(book => (original ? reviseMark(book, original, m) : addMark(book, m)))
               }
