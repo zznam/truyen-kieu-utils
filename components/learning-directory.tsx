@@ -102,6 +102,21 @@ const tools = [
     'Ấn bản đọc ngoại tuyến',
     'Đóng toàn văn, dấu trang hoặc tuyển tập thành sách EPUB và HTML.',
   ],
+  [
+    '/character-web',
+    'Mạng nhân vật Kiều',
+    'Nối các nhân vật bằng dẫn chứng và tìm đường liên hệ giữa hai người.',
+  ],
+  [
+    '/exit-tickets',
+    'Phiếu ra khỏi lớp',
+    'Thu phản hồi ẩn danh về đoạn thơ để chuẩn bị bài dạy tiếp theo.',
+  ],
+  [
+    '/erasure',
+    'Xưởng thơ lược chữ Kiều',
+    'Tạo bài thơ mới bằng cách giữ lại những tiếng đã chọn trong nguyên tác.',
+  ],
 ]
 const pathsByActivity = {
   'Đọc và tìm hiểu': [
@@ -115,8 +130,16 @@ const pathsByActivity = {
     '/motifs',
     '/narrative-time',
     '/ebooks',
+    '/character-web',
   ],
-  'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay', '/adaptation'],
+  'Viết và biên tập': [
+    '/workshop',
+    '/translation',
+    '/collation',
+    '/essay',
+    '/adaptation',
+    '/erasure',
+  ],
   'Chuẩn bị cho lớp': [
     '/classroom',
     '/anthologies',
@@ -125,6 +148,7 @@ const pathsByActivity = {
     '/rubrics',
     '/cloze',
     '/jigsaw',
+    '/exit-tickets',
   ],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation', '/captions'],
 }

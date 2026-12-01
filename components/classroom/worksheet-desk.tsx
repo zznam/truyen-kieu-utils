@@ -149,6 +149,14 @@ export function WorksheetDesk() {
                         >
                           Soạn bài điền khuyết cho đoạn ↗
                         </Link>
+                        <Link
+                          className="text-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={`/exit-tickets?from=${q.source[0].id}&to=${q.source[q.source.length - 1].id}`}
+                        >
+                          Soạn phiếu ra khỏi lớp ↗
+                        </Link>
                       </div>
                     </div>
                   ) : (

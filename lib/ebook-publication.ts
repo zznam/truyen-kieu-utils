@@ -2,7 +2,7 @@ import { lineIndex, type Chapter, type Ebook, type EditionStyle } from './ebook'
 import { storedArchive } from './epub-zip'
 
 const credit = 'Nguyễn Du · Truyện Kiều · số dòng theo bản văn trong ứng dụng.'
-function xml(text: string) {
+export function escapeEditionText(text: string) {
   return text
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -20,7 +20,7 @@ function styles(style: EditionStyle) {
 function chapterBody(chapter: Chapter, options: EditionStyle) {
   return (
     '<h2>' +
-    xml(chapter.title) +
+    escapeEditionText(chapter.title) +
     '</h2>' +
     chapter.lines
       .map(
@@ -29,7 +29,7 @@ function chapterBody(chapter: Chapter, options: EditionStyle) {
           v.id +
           '">' +
           (options.numbers ? '<span class="lineno">' + v.id + '</span> ' : '') +
-          xml(v.text) +
+          escapeEditionText(v.text) +
           '</p>'
       )
       .join('\n')
@@ -38,7 +38,7 @@ function chapterBody(chapter: Chapter, options: EditionStyle) {
 function front(book: Ebook) {
   return (
     '<h1>' +
-    xml(book.title) +
+    escapeEditionText(book.title) +
     '</h1><p>' +
     credit +
     '</p><p>' +
@@ -46,7 +46,9 @@ function front(book: Ebook) {
     ' phần · ' +
     book.lineCount +
     ' dòng</p>' +
-    (book.preface.trim() ? '<h2>Lời tựa</h2><p class="preface">' + xml(book.preface) + '</p>' : '')
+    (book.preface.trim()
+      ? '<h2>Lời tựa</h2><p class="preface">' + escapeEditionText(book.preface) + '</p>'
+      : '')
   )
 }
 function toc(book: Ebook, single: boolean, withIndex: boolean) {
@@ -55,7 +57,7 @@ function toc(book: Ebook, single: boolean, withIndex: boolean) {
       '<li><a href="' +
       (single ? '#chapter-' + (i + 1) : chapterFile(i)) +
       '">' +
-      xml(c.title) +
+      escapeEditionText(c.title) +
       '</a></li>'
   )
   if (withIndex)
@@ -85,7 +87,7 @@ function indexBody(book: Ebook, single: boolean) {
 function xhtml(title: string, content: string) {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="vi" xml:lang="vi"><head><title>' +
-    xml(title) +
+    escapeEditionText(title) +
     '</title><link rel="stylesheet" href="style.css" type="text/css"/></head><body>' +
     content +
     '</body></html>'
@@ -94,7 +96,7 @@ function xhtml(title: string, content: string) {
 export function offlineHtml(book: Ebook, style: EditionStyle) {
   return (
     '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    xml(book.title) +
+    escapeEditionText(book.title) +
     '</title><style>' +
     styles(style) +
     '</style></head><body><header>' +
@@ -155,9 +157,9 @@ export function ebookFiles(book: Ebook, style: EditionStyle, uuid: string, modif
       name: 'EPUB/book.opf',
       text:
         '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="vi"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:' +
-        xml(uuid) +
+        escapeEditionText(uuid) +
         '</dc:identifier><dc:title>' +
-        xml(book.title) +
+        escapeEditionText(book.title) +
         '</dc:title><dc:language>vi</dc:language><dc:creator>Nguyễn Du</dc:creator><meta property="dcterms:modified">' +
         modifiedTime +
         '</meta></metadata><manifest><item id="css" href="style.css" media-type="text/css"/>' +

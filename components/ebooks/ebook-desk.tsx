@@ -9,6 +9,7 @@ import { useLocalStore } from '@/hooks/use-local-store'
 import { ANTHOLOGY_KEY, emptyShelf, parseShelf, type Anthology } from '@/lib/anthologies'
 import { verses } from '@/lib/kieu'
 import { prepareEbook, type EditionStyle, type EbookSource } from '@/lib/ebook'
+import { VerseCardPrinter } from './verse-card-printer'
 import { createEpub, offlineHtml } from '@/lib/ebook-publication'
 
 export function EbookDesk() {
@@ -313,6 +314,7 @@ function Editor({
           </p>
         )}
       </section>
+      <VerseCardPrinter book={edition} />
     </div>
   )
 }

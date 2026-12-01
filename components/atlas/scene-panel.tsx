@@ -46,6 +46,9 @@ export function SceneCard({ scene }: { scene: Scene }) {
         <Link className="text-link" href={`/narrative-time?from=${scene.id}&to=${scene.end}`}>
           Xếp thời gian của cảnh
         </Link>
+        <Link className="text-link" href={`/character-web?from=${scene.id}&to=${scene.end}`}>
+          Khảo sát liên hệ nhân vật trong cảnh
+        </Link>
       </div>
     </div>
   )

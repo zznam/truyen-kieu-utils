@@ -20,3 +20,5 @@ The activity picker also includes word-pattern analysis, stage adaptation and ru
 Studying a performance can start from the **Ngâm và ôn lại** sequence, which combines rehearsal, caption timing and a cloze exercise. **Theo dấu hình ảnh** links a motif sighting, a word-level annotation and an essay. Both use the chosen edition range throughout.
 
 A path can also send the same range to the classroom jigsaw, narrative-time notebook or offline edition builder. Pupil assignments, timeline interpretations and ebook settings belong to their individual tools.
+
+The activity picker includes character relationships, erasure poetry and exit tickets. Each receives the selected passage. A shared path includes the activity names and line numbers. Teachers exchange pupil tickets separately.
