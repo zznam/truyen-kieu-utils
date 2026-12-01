@@ -26,30 +26,39 @@ const destinations = [
   ['/jigsaw', 'Lớp ghép mảnh Kiều'],
   ['/narrative-time', 'Thời gian tự sự trong Kiều'],
   ['/ebooks', 'Ấn bản đọc ngoại tuyến'],
+  ['/character-web', 'Mạng nhân vật Kiều'],
+  ['/exit-tickets', 'Phiếu ra khỏi lớp'],
+  ['/erasure', 'Xưởng thơ lược chữ Kiều'],
 ]
 
-for (const width of [320, 768, 1280]) {
-  test(`home links reach each learning tool at ${width}px in dark mode`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 850 })
-    const errors: string[] = []
-    page.on('pageerror', e => errors.push(e.message))
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Bật giao diện tối' }).click()
-    for (const [path, name] of destinations) {
-      const link = page.locator('#cong-cu').getByRole('link', { name: new RegExp(name) })
-      await expect(link).toHaveAttribute('href', path)
-      await link.click()
-      await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
-      await expect(page.locator('html')).toHaveClass(/dark/)
-      await page.evaluate(() => document.fonts.ready)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-        width
-      )
-      await page.getByRole('contentinfo').getByRole('link', { name: 'Bàn học Kiều' }).click()
-      await expect(page.locator('#cong-cu')).toBeInViewport()
-    }
-    expect(errors).toEqual([])
-  })
+// Small groups also exercise a cold local development server, which compiles routes on demand.
+for (let start = 0; start < destinations.length; start += 7) {
+  const group = destinations.slice(start, start + 7)
+  for (const width of [320, 768, 1280]) {
+    test(`home links from ${group[0][0]} through ${group[group.length - 1][0]} at ${width}px in dark mode`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 850 })
+      const errors: string[] = []
+      page.on('pageerror', e => errors.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Bật giao diện tối' }).click()
+      for (const [path, name] of group) {
+        const link = page.locator('#cong-cu').getByRole('link', { name: new RegExp(name) })
+        await expect(link).toHaveAttribute('href', path)
+        await link.click()
+        await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
+        await expect(page.locator('html')).toHaveClass(/dark/)
+        await page.evaluate(() => document.fonts.ready)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width
+        )
+        await page.getByRole('contentinfo').getByRole('link', { name: 'Bàn học Kiều' }).click()
+        await expect(page.locator('#cong-cu')).toBeInViewport()
+      }
+      expect(errors).toEqual([])
+    })
+  }
 }
 
 test('a reader bookmark supplies the same cited passage to an anthology and a classroom handout', async ({
@@ -79,7 +88,7 @@ test('readers can narrow the learning directory by activity and Vietnamese searc
   await page.goto('/#cong-cu')
   const directory = page.locator('#cong-cu')
   await directory.getByRole('combobox', { name: 'Hoạt động' }).selectOption('Viết và biên tập')
-  await expect(directory.getByRole('link')).toHaveCount(5)
+  await expect(directory.getByRole('link')).toHaveCount(6)
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('di ban')
   await expect(directory.getByRole('link')).toHaveAttribute('href', '/collation')
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('12345')
@@ -115,6 +124,9 @@ test('study tool handoffs carry the selected edition references', async ({ page 
     ['Chia đoạn cho lớp ghép mảnh', 'jigsaw'],
     ['Đặt sự việc lên trục thời gian', 'narrative-time'],
     ['Đóng đoạn thành sách điện tử', 'ebooks'],
+    ['Nối nhân vật bằng dẫn chứng trong đoạn', 'character-web'],
+    ['Soạn phiếu ra khỏi lớp từ đoạn', 'exit-tickets'],
+    ['Lược chữ thành bài thơ mới', 'erasure'],
   ]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute(
       'href',
@@ -130,6 +142,9 @@ test('an atlas scene, worksheet source and rehearsal range open the correspondin
   const atlasLink = page.getByRole('link', { name: 'Ghi mô-típ của cảnh' }).first()
   const target = await atlasLink.getAttribute('href')
   expect(target).toMatch(/^\/motifs\?from=\d+&to=\d+$/)
+  await expect(
+    page.getByRole('link', { name: 'Khảo sát liên hệ nhân vật trong cảnh' }).first()
+  ).toHaveAttribute('href', target!.replace('/motifs', '/character-web'))
   await atlasLink.click()
   await expect(page.getByRole('heading', { level: 1, name: 'Sổ mô-típ Kiều' })).toBeVisible()
   await page.goto('/classroom')
@@ -141,6 +156,10 @@ test('an atlas scene, worksheet source and rehearsal range open the correspondin
   await expect(firstQuestion.getByRole('link', { name: /Soạn bài điền khuyết/ })).toHaveAttribute(
     'href',
     rubricUrl!.replace('/rubrics', '/cloze')
+  )
+  await expect(firstQuestion.getByRole('link', { name: /Soạn phiếu ra khỏi lớp/ })).toHaveAttribute(
+    'href',
+    rubricUrl!.replace('/rubrics', '/exit-tickets')
   )
   await page.goto('/recitation?from=129&to=130')
   await expect(page.getByRole('link', { name: 'Soạn phụ đề cho đoạn đã chọn' })).toHaveAttribute(

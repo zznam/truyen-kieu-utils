@@ -83,6 +83,15 @@ test('both performance and motif itineraries retain all three destinations and t
   assert.deepEqual(studyPresets.motif, ['motifs', 'marginalia', 'essay'])
 })
 
+test('new in-class and creative activities round-trip through a shareable study path', () => {
+  const path: StudyPath = {
+    start: 129,
+    end: 129,
+    steps: ['character-web', 'erasure', 'exit-tickets'],
+  }
+  assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)
+})
+
 test('the expert lesson, story chronology and offline edition can share an exact source range', () => {
   const path: StudyPath = { start: 129, end: 130, steps: ['jigsaw', 'narrative-time', 'ebooks'] }
   assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)

@@ -1,0 +1,132 @@
+.exit-page {
+  max-width: 1120px;
+  padding-bottom: 3rem;
+}
+.exit-board,
+.exit-card,
+.exit-columns,
+.exit-pair {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+}
+.exit-board {
+  padding: 0;
+  border: 0;
+}
+.exit-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.exit-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  overflow-wrap: anywhere;
+}
+.exit-card h2,
+.exit-card h3 {
+  margin: 0;
+}
+.exit-card h3 {
+  font-size: 1.15rem;
+}
+.exit-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.exit-card label {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  font-weight: 550;
+}
+.exit-card :is(select, textarea, input:not([type='checkbox'])) {
+  min-width: 0;
+  width: 100%;
+  padding: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 0.4rem;
+}
+.exit-card textarea {
+  min-height: 4rem;
+}
+.exit-row,
+.exit-card .exit-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+.exit-card .button {
+  min-height: 44px;
+  white-space: normal;
+  justify-self: start;
+}
+.exit-prompt,
+.exit-card details {
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+}
+.exit-prompt .exit-row {
+  margin-top: 0.5rem;
+}
+.exit-card summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.4rem 0;
+}
+.exit-card details[open] > * + *,
+details.exit-card[open] > * + * {
+  margin-top: 0.65rem;
+}
+.exit-card blockquote {
+  font: 1.1rem/1.65 var(--serif);
+  border-inline-start: 3px solid var(--clay);
+  padding-inline-start: 0.8rem;
+}
+.exit-card small {
+  font: 0.85rem var(--sans);
+  color: var(--green);
+}
+.exit-card a,
+.exit-card summary {
+  color: var(--green);
+}
+.exit-card a {
+  text-decoration: underline;
+}
+.exit-card iframe {
+  width: 100%;
+  min-width: 0;
+  height: 32rem;
+  border: 1px solid var(--rule);
+}
+.exit-session,
+.exit-message {
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-left: 3px solid var(--green);
+}
+.exit-counts {
+  list-style: none;
+  padding: 0;
+}
+.exit-counts li {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.4rem 0;
+}
+@media (max-width: 720px) {
+  .exit-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,153 @@
+.er-desk {
+  max-width: 1180px;
+  padding-bottom: 72px;
+}
+.er-heading,
+.er-fields,
+.er-actions,
+.er-tokens {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.er-heading {
+  align-items: baseline;
+  flex-wrap: nowrap;
+  margin-bottom: 28px;
+}
+.er-heading svg {
+  align-self: flex-start;
+  flex: none;
+  margin-top: 12px;
+  color: var(--clay);
+}
+.er-heading p,
+.er-card small {
+  color: var(--muted-ink);
+}
+.er-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.6fr);
+  gap: 20px;
+  align-items: start;
+}
+.er-card,
+.er-stack,
+.er-card label,
+.er-saved,
+.er-line {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 12px;
+}
+.er-card {
+  padding: clamp(16px, 2.5vw, 27px);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.er-card h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.er-card h3 {
+  font-size: 18px;
+}
+.er-card input,
+.er-card select,
+.er-card textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.er-card textarea {
+  resize: vertical;
+}
+.er-card label {
+  gap: 4px;
+}
+.er-fields label {
+  flex: 1 1 100px;
+}
+.er-card button,
+.er-card summary {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.er-card summary {
+  color: var(--green);
+  font-weight: 600;
+  align-content: center;
+  cursor: pointer;
+}
+.er-card details[open] > * + * {
+  margin-top: 10px;
+}
+.er-line,
+.er-saved {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.er-tokens {
+  gap: 4px;
+  font: 18px/1.6 var(--serif);
+}
+.er-word {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.er-word.er-held {
+  background: var(--green);
+  color: var(--surface);
+}
+.er-word.er-match {
+  outline: 2px solid var(--clay);
+  outline-offset: 1px;
+}
+.er-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.er-poem,
+.er-print {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 18px/1.8 var(--serif);
+}
+.er-poem {
+  padding: 14px;
+  background: var(--soft);
+}
+.er-print {
+  display: none;
+}
+@media (max-width: 730px) {
+  .er-layout,
+  .er-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.er-desk)
+    :is(.site-header, .site-footer, .skip-link, .er-screen, [data-sonner-toaster]) {
+    display: none !important;
+  }
+  .er-desk {
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    color: black;
+    background: white;
+  }
+  .er-print {
+    display: block;
+  }
+}

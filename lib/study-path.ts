@@ -34,6 +34,15 @@ export const activities = {
     'Phân biệt thứ tự kể với thứ tự diễn ra của sự việc.',
   ],
   ebooks: ['Đóng ấn bản đọc', 'Giữ đoạn thơ thành một cuốn sách có thể mở ngoại tuyến.'],
+  'character-web': [
+    'Nối quan hệ nhân vật',
+    'Dùng đoạn thơ làm căn cứ cho một liên hệ giữa hai nhân vật.',
+  ],
+  'exit-tickets': [
+    'Phản hồi cuối buổi',
+    'Chọn một dòng thơ và ghi lại điều đã hiểu hoặc còn băn khoăn.',
+  ],
+  erasure: ['Viết thơ lược chữ', 'Giữ lại những tiếng trong nguyên tác để lập một bài thơ mới.'],
 } as const
 
 export type Activity = keyof typeof activities

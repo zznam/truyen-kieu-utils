@@ -37,6 +37,10 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Motif evidence and quotation recovery                       | `lib/motifs.ts`, `lib/motifs-trail.ts`, `lib/quote-finder.ts`                                 |
 | Classroom jigsaw and narrative chronology                   | `lib/jigsaw.ts`, `lib/narrative-time.ts`, `lib/narrative-time-order.ts`                       |
 | Offline edition selection, XHTML and EPUB packaging         | `lib/ebook.ts`, `lib/ebook-publication.ts`, `lib/epub-zip.ts`                                 |
+| Printable two-sided verse cards                             | `lib/verse-cards.ts`, `lib/verse-cards-print.ts`, `components/ebooks/verse-card-printer.tsx`  |
+| Cited character relationships and graph comparisons         | `lib/character-web.ts`, `lib/character-web-graph.ts`                                          |
+| Anonymous classroom exit tickets                            | `lib/exit-ticket.ts`, `lib/exit-ticket-handout.ts`                                            |
+| Source-based erasure poetry and saved variants              | `lib/erasure.ts`, `components/erasure/`                                                       |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 | Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 

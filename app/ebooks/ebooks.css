@@ -79,3 +79,41 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.verse-card-printer {
+  grid-column: 1 / -1;
+}
+.verse-card-printer summary {
+  font: 600 1.1rem var(--serif);
+  cursor: pointer;
+}
+.verse-card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+}
+.verse-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0.75rem 0;
+  max-width: 44rem;
+}
+.verse-card-grid > div {
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px dashed var(--muted);
+}
+.verse-card-grid p {
+  margin: 0.2rem 0;
+  font-family: var(--serif);
+}
+.verse-card-grid small,
+.verse-card-grid strong {
+  display: block;
+}
+.verse-card-grid small {
+  color: var(--muted);
+}
+.verse-card-grid hr {
+  margin: 1rem 0;
+  border-color: var(--muted);
+}

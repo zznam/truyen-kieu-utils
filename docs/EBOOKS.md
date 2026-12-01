@@ -18,3 +18,18 @@ Open **Ấn bản đọc ngoại tuyến** at `/ebooks` to prepare a book for a 
 14. Export the same edition as one self-contained HTML file with chapter navigation and source anchors. It opens in a browser without network access.
 
 The downloadable EPUB uses a ZIP container, XHTML content documents and a navigation document. It packages its stylesheet and needs no network requests. The EPUB package and HTML reader escape user-provided titles and prefaces before placing them in the markup. [W3C EPUB specification](https://www.w3.org/TR/epub-33/).
+
+## Two-sided paper cards
+
+Open **In thẻ thơ hai mặt** after choosing your source. The printable HTML file opens offline. Print at 100% with browser headers and footers turned off. Each cut card carries Nguyễn Du’s attribution and a serial number on both sides.
+
+1. Rehearse a couplet from its opening line and check the full text on the reverse. A single selected line, including the combined entry, uses its first two words as the cue.
+2. Identify where quoted words occur in the edition, then turn the card to reveal its source reference.
+3. Prepare close-reading cards with a quotation on the front and writing space for a personal interpretation on the back.
+4. Make a cut sheet sized for A4 or US Letter, with four larger cards or eight smaller ones.
+5. Match fronts to backs for long-edge or short-edge duplex printing. Empty positions keep their places when the last sheet is incomplete.
+6. Export the fronts and backs in separate passes for a manually fed printer. Both passes use ascending sheet numbers; feed each numbered sheet according to the printer’s paper path.
+7. Turn over any sheet in the on-screen preview to check the wording, positions and answer pairing before printing.
+8. Reprint a single sheet using its original card numbers.
+
+Cards use the selected source lines in their edition order or the anthology’s curated order. Only the chosen public book title and the original passages go into the card file.

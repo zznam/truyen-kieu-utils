@@ -198,6 +198,9 @@ export function ReadingWorkspace() {
             ['/jigsaw', 'Chia đoạn cho lớp ghép mảnh'],
             ['/narrative-time', 'Đặt sự việc lên trục thời gian'],
             ['/ebooks', 'Đóng đoạn thành sách điện tử'],
+            ['/character-web', 'Nối nhân vật bằng dẫn chứng trong đoạn'],
+            ['/exit-tickets', 'Soạn phiếu ra khỏi lớp từ đoạn'],
+            ['/erasure', 'Lược chữ thành bài thơ mới'],
           ].map(([href, label]) => (
             <Link
               key={href}
