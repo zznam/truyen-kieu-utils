@@ -53,11 +53,23 @@ const tools = [
     'Bàn lập luận Kiều',
     'Xây dựng luận điểm, chọn dẫn chứng và viết thành bài nghị luận.',
   ],
+  ['/prosody', 'Phòng khảo sát thi luật', 'Theo dõi vần, thanh và khuôn nhịp trong nguyên tác.'],
+  ['/lexicon', 'Sổ tay từ Kiều', 'Lập mục từ, phân nghĩa và đối chiếu cách dùng qua câu thơ.'],
+  [
+    '/sources',
+    'Tủ sách tham khảo',
+    'Quản lý thư mục, đối chiếu ấn bản và lưu dẫn chứng từ tài liệu.',
+  ],
+  [
+    '/study-path',
+    'Lộ trình đọc một đoạn Kiều',
+    'Xếp hoạt động theo đoạn thơ và chia sẻ trình tự học với bạn đọc.',
+  ],
 ]
 const pathsByActivity = {
-  'Đọc và tìm hiểu': ['/research', '/atlas', '/marginalia'],
+  'Đọc và tìm hiểu': ['/research', '/atlas', '/marginalia', '/prosody', '/lexicon', '/sources'],
   'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay'],
-  'Chuẩn bị cho lớp': ['/classroom', '/anthologies', '/reading-circle'],
+  'Chuẩn bị cho lớp': ['/classroom', '/anthologies', '/reading-circle', '/study-path'],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation'],
 }
 type Activity = keyof typeof pathsByActivity | ''

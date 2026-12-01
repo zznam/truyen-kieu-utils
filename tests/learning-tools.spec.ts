@@ -13,6 +13,10 @@ const destinations = [
   ['/marginalia', 'Sổ chú giải Kiều'],
   ['/collation', 'Bàn đối chiếu dị bản'],
   ['/essay', 'Bàn lập luận Kiều'],
+  ['/prosody', 'Phòng khảo sát thi luật'],
+  ['/lexicon', 'Sổ tay từ Kiều'],
+  ['/sources', 'Tủ sách tham khảo'],
+  ['/study-path', 'Lộ trình đọc một đoạn Kiều'],
 ]
 
 for (const width of [320, 768, 1280]) {
@@ -72,5 +76,5 @@ test('readers can narrow the learning directory by activity and Vietnamese searc
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('12345')
   await expect(directory.getByRole('status')).toContainText('Chưa tìm thấy')
   await directory.getByRole('button', { name: 'Xóa bộ lọc' }).click()
-  await expect(directory.getByRole('link')).toHaveCount(12)
+  await expect(directory.getByRole('link')).toHaveCount(destinations.length)
 })

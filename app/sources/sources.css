@@ -1,0 +1,154 @@
+.bs-desk {
+  max-width: 1140px;
+  padding-bottom: 72px;
+}
+.bs-heading,
+.bs-actions,
+.bs-fields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bs-heading {
+  margin-bottom: 30px;
+  align-items: baseline;
+  flex-wrap: nowrap;
+}
+.bs-heading svg {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 12px;
+  color: var(--clay);
+}
+.bs-heading p,
+.bs-panel small {
+  color: var(--muted-ink);
+}
+.bs-suggestion,
+.bs-notice:not(:empty) {
+  padding: 12px 16px;
+  background: var(--soft);
+  margin-bottom: 12px;
+}
+.bs-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.76fr) minmax(0, 2fr);
+  gap: 22px;
+  align-items: start;
+}
+.bs-stack,
+.bs-panel,
+.bs-panel label {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.bs-panel {
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.bs-panel h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.bs-fields {
+  align-items: end;
+}
+.bs-fields label {
+  flex: 1 1 145px;
+}
+.bs-panel label {
+  gap: 5px;
+}
+.bs-panel input:not([type='checkbox']),
+.bs-panel select,
+.bs-panel textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.bs-panel textarea {
+  resize: vertical;
+}
+.bs-panel button,
+.bs-panel summary {
+  min-height: 44px;
+  white-space: normal;
+  height: auto;
+}
+.bs-panel button {
+  padding-block: 8px;
+}
+.bs-panel summary {
+  align-content: center;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.bs-panel details[open] > * + * {
+  margin-top: 12px;
+}
+.bs-panel .bs-result {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border-inline-start: 3px solid var(--rule);
+  padding: 8px 12px;
+}
+.bs-result[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--soft);
+}
+.bs-reference,
+.bs-panel blockquote {
+  font: 18px/1.7 var(--serif);
+  background: var(--soft);
+  padding: 12px 16px;
+  white-space: pre-wrap;
+}
+.bs-slip {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+.bs-panel legend {
+  padding-block: 8px;
+}
+.bs-panel .bs-checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.bs-panel caption {
+  text-align: left;
+  font-weight: 600;
+}
+.bs-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.bs-panel td,
+.bs-panel th {
+  text-align: start;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+@media (max-width: 720px) {
+  .bs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bs-result {
+    width: 100%;
+  }
+}

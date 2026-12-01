@@ -35,7 +35,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
-- **Bàn học Kiều** on the home page opens twelve tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
+- **Bàn học Kiều** on the home page opens sixteen tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
   - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
   - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
   - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
@@ -50,6 +50,11 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
   - [Word-level annotations](docs/MARGINALIA.md) at `/marginalia` for marking exact words, exchanging independent readings and finding where two readers’ selections overlap.
   - [Textual collation](docs/COLLATION.md) at `/collation` for aligning separately attributed witnesses, reviewing added or omitted lines and exporting editorial decisions.
   - [Literary essays](docs/ESSAY.md) at `/essay` for developing an argument, answering objections and assembling a manuscript with source-checked quotations.
+- Four tools add 77 capabilities for studying and teaching a passage:
+  - [Prosody lab](docs/PROSODY.md) at `/prosody` for examining written tones, comparing rhyme links and practising with examples from the imported edition.
+  - [Personal lexicon](docs/LEXICON.md) at `/lexicon` for distinguishing attested spellings, comparing senses and publishing a glossary with cited examples.
+  - [Bibliography desk](docs/BIBLIOGRAPHY.md) at `/sources` for comparing editions, recording quotations and locators, and exporting references as text or RIS.
+  - [Shareable study paths](docs/STUDY-PATH.md) at `/study-path` for sending a class through an ordered sequence of tools with the same excerpt, a printable activity sheet and individual progress.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -79,6 +84,8 @@ The research evidence shelf, anthologies and original verse notebook each have a
 The atlas, translation studio, rehearsal tool and reading circle each use their own versioned browser storage. Reading-room handoffs carry only the selected edition line numbers. Translation project JSON includes private annotations. Reading-circle minutes include public outcomes and parked questions, and the separate facilitator debrief includes private notes and participation details. Recitation uses visual timing and manual feedback, with no microphone or audio upload.
 
 The reading calendar, annotation notebook, collation dossiers and essay desk use separate browser stores. Their reading-room links contain the public source range. Calendar exports omit session notes. Annotation exchange files include the selected layer’s comments, and editable essays include the writer’s revision assignments. Consult each feature inventory for the contents of its public and editable exports.
+
+Prosody pins, lexicon entries, bibliographies and study-path checklists are stored separately in this browser. Shareable study paths carry only edition line IDs and activity choices. Lexicon and bibliography backups include private research material. You can select a glossary or bibliographic export when preparing material for others.
 
 ## Optional AI configuration
 
