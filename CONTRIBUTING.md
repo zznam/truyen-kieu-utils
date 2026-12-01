@@ -33,6 +33,8 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Bibliographic sources and excerpt study paths               | `lib/bibliography.ts`, `lib/study-path.ts`                                                    |
 | Corpus word patterns, anonymous assessments and scripts     | `lib/word-patterns.ts`, `lib/rubric.ts`, `lib/adaptation.ts`                                  |
 | Bookmark exchange and edition-safe collection imports       | `lib/bookmark-exchange.ts`, `components/saved/`                                               |
+| Verse captions and teacher-authored cloze activities        | `lib/captions.ts`, `lib/captions-exchange.ts`, `lib/cloze.ts`                                 |
+| Motif evidence and quotation recovery                       | `lib/motifs.ts`, `lib/motifs-trail.ts`, `lib/quote-finder.ts`                                 |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 
 ## Make changes easy to follow

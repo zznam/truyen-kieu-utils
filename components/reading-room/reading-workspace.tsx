@@ -192,6 +192,9 @@ export function ReadingWorkspace() {
             ['/word-patterns', 'Tra mẫu từ trong đoạn'],
             ['/rubrics', 'Đánh giá bài đọc về đoạn'],
             ['/adaptation', 'Chuyển đoạn thành cảnh diễn'],
+            ['/captions', 'Căn phụ đề cho đoạn ngâm'],
+            ['/cloze', 'Soạn bài điền khuyết từ đoạn'],
+            ['/motifs', 'Ghi mô-típ từ đoạn này'],
           ].map(([href, label]) => (
             <Link
               key={href}

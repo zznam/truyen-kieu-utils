@@ -20,6 +20,9 @@ const destinations = [
   ['/word-patterns', 'Mẫu từ trong Kiều'],
   ['/rubrics', 'Bảng tiêu chí đọc Kiều'],
   ['/adaptation', 'Xưởng chuyển thể Kiều'],
+  ['/captions', 'Phụ đề ngâm Kiều'],
+  ['/cloze', 'Xưởng điền khuyết Kiều'],
+  ['/motifs', 'Sổ mô-típ Kiều'],
 ]
 
 for (const width of [320, 768, 1280]) {
@@ -103,10 +106,41 @@ test('study tool handoffs carry the selected edition references', async ({ page 
     ['Tra mẫu từ trong đoạn', 'word-patterns'],
     ['Đánh giá bài đọc về đoạn', 'rubrics'],
     ['Chuyển đoạn thành cảnh diễn', 'adaptation'],
+    ['Căn phụ đề cho đoạn ngâm', 'captions'],
+    ['Soạn bài điền khuyết từ đoạn', 'cloze'],
+    ['Ghi mô-típ từ đoạn này', 'motifs'],
   ]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute(
       'href',
       '/' + route + '?from=129&to=129'
     )
   }
+})
+
+test('an atlas scene, worksheet source and rehearsal range open the corresponding new tools', async ({
+  page,
+}) => {
+  await page.goto('/atlas')
+  const atlasLink = page.getByRole('link', { name: 'Ghi mô-típ của cảnh' }).first()
+  const target = await atlasLink.getAttribute('href')
+  expect(target).toMatch(/^\/motifs\?from=\d+&to=\d+$/)
+  await atlasLink.click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Sổ mô-típ Kiều' })).toBeVisible()
+  await page.goto('/classroom')
+  await page.getByRole('button', { name: 'Hướng dẫn chấm' }).click()
+  const firstQuestion = page.locator('.classroom-paper li').first()
+  const rubricUrl = await firstQuestion
+    .getByRole('link', { name: /Chấm bài theo tiêu chí/ })
+    .getAttribute('href')
+  await expect(firstQuestion.getByRole('link', { name: /Soạn bài điền khuyết/ })).toHaveAttribute(
+    'href',
+    rubricUrl!.replace('/rubrics', '/cloze')
+  )
+  await page.goto('/recitation?from=129&to=130')
+  await expect(page.getByRole('link', { name: 'Soạn phụ đề cho đoạn đã chọn' })).toHaveAttribute(
+    'href',
+    '/captions?from=129&to=130'
+  )
+  await page.getByRole('spinbutton', { name: 'Đến dòng', exact: true }).fill('99999')
+  await expect(page.getByRole('link', { name: 'Soạn phụ đề cho đoạn đã chọn' })).toHaveCount(0)
 })

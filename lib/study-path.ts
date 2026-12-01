@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { excerpt, type ReadingRange } from './reading-room'
 
-// Every destination accepts public edition IDs and validates them with useSuggestedExcerpt.
+// Destinations receive only the public line IDs of the selected edition range.
 export const activities = {
   prosody: ['Khảo sát thi luật', 'Tìm hai tiếng nối vần và đối chiếu dấu thanh trong đoạn.'],
   lexicon: ['Lập mục từ', 'Chọn một từ cần giải nghĩa và giữ lại câu thơ làm ví dụ.'],
@@ -19,6 +19,12 @@ export const activities = {
     'Chuyển thể đoạn thơ',
     'Viết một cảnh diễn rồi ghi lại quyết định chuyển thể từ nguyên tác.',
   ],
+  captions: ['Căn phụ đề', 'Chia đoạn thành lượt phụ đề và đặt thời điểm xuất hiện.'],
+  cloze: ['Soạn bài điền khuyết', 'Chọn những tiếng cần nhớ và thử điền lại đoạn thơ.'],
+  motifs: [
+    'Theo dấu mô-típ',
+    'Đánh dấu nơi một hình ảnh trở lại và đối chiếu với lần xuất hiện trước.',
+  ],
 } as const
 
 export type Activity = keyof typeof activities
@@ -28,6 +34,8 @@ const presets = {
   sound: ['prosody', 'recitation'],
   meaning: ['lexicon', 'marginalia', 'translation'],
   argument: ['marginalia', 'sources', 'essay'],
+  performance: ['recitation', 'captions', 'cloze'],
+  motif: ['motifs', 'marginalia', 'essay'],
 } satisfies Record<string, Activity[]>
 export const studyPresets = presets
 export const defaultPath: StudyPath = { start: 1, end: 4, steps: presets.sound }

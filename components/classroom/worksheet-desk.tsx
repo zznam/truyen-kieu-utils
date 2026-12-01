@@ -124,19 +124,29 @@ export function WorksheetDesk() {
                     <div className="classroom-answer">
                       <strong>{q.open ? 'Tiêu chí' : 'Đáp án'}</strong>
                       <p>{q.answer}</p>
-                      <Link
-                        className="text-link classroom-controls"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={
-                          '/rubrics?from=' +
-                          q.source[0].id +
-                          '&to=' +
-                          q.source[q.source.length - 1].id
-                        }
-                      >
-                        Chấm bài theo tiêu chí ↗
-                      </Link>
+                      <div className="classroom-actions classroom-controls">
+                        <Link
+                          className="text-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={
+                            '/rubrics?from=' +
+                            q.source[0].id +
+                            '&to=' +
+                            q.source[q.source.length - 1].id
+                          }
+                        >
+                          Chấm bài theo tiêu chí ↗
+                        </Link>
+                        <Link
+                          className="text-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={`/cloze?from=${q.source[0].id}&to=${q.source[q.source.length - 1].id}`}
+                        >
+                          Soạn bài điền khuyết cho đoạn ↗
+                        </Link>
+                      </div>
                     </div>
                   ) : (
                     ruled && (

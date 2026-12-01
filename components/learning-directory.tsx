@@ -80,6 +80,13 @@ const tools = [
     'Xưởng chuyển thể Kiều',
     'Chuyển đoạn thơ thành cảnh diễn với nhân vật, lời thoại và chỉ dẫn sân khấu.',
   ],
+  ['/captions', 'Phụ đề ngâm Kiều', 'Căn thời gian câu thơ theo bản ngâm và xuất tệp phụ đề.'],
+  ['/cloze', 'Xưởng điền khuyết Kiều', 'Chọn tiếng cần ẩn trong đoạn thơ để soạn bài tập cho lớp.'],
+  [
+    '/motifs',
+    'Sổ mô-típ Kiều',
+    'Lần theo một hình ảnh hoặc mô-típ qua nhiều đoạn và ghi lại sự biến đổi.',
+  ],
 ]
 const pathsByActivity = {
   'Đọc và tìm hiểu': [
@@ -90,10 +97,18 @@ const pathsByActivity = {
     '/lexicon',
     '/sources',
     '/word-patterns',
+    '/motifs',
   ],
   'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay', '/adaptation'],
-  'Chuẩn bị cho lớp': ['/classroom', '/anthologies', '/reading-circle', '/study-path', '/rubrics'],
-  'Lập lịch và tập đọc': ['/reading-plan', '/recitation'],
+  'Chuẩn bị cho lớp': [
+    '/classroom',
+    '/anthologies',
+    '/reading-circle',
+    '/study-path',
+    '/rubrics',
+    '/cloze',
+  ],
+  'Lập lịch và tập đọc': ['/reading-plan', '/recitation', '/captions'],
 }
 type Activity = keyof typeof pathsByActivity | ''
 export function LearningDirectory() {

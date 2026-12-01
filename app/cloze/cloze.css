@@ -1,0 +1,181 @@
+.cz-desk {
+  max-width: 1140px;
+  padding-bottom: 72px;
+}
+.cz-heading,
+.cz-actions,
+.cz-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.cz-heading {
+  align-items: baseline;
+  flex-wrap: nowrap;
+  margin-bottom: 28px;
+}
+.cz-heading svg {
+  align-self: flex-start;
+  color: var(--clay);
+  flex: none;
+  margin-top: 12px;
+}
+.cz-heading p,
+.cz-panel small {
+  color: var(--muted-ink);
+}
+.cz-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.5fr);
+  gap: 20px;
+  align-items: start;
+}
+.cz-panel,
+.cz-stack,
+.cz-panel label {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.cz-panel {
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  align-content: start;
+}
+.cz-panel label {
+  gap: 4px;
+}
+.cz-panel .cz-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.cz-fields label {
+  flex: 1 1 100px;
+}
+.cz-panel input:not([type='checkbox']),
+.cz-panel select,
+.cz-panel textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.cz-panel textarea {
+  resize: vertical;
+}
+.cz-panel button,
+.cz-panel summary {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.cz-panel summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  align-content: center;
+}
+.cz-panel details[open] > * + * {
+  margin-top: 12px;
+}
+.cz-panel h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.cz-toolbar {
+  margin-bottom: 20px;
+}
+.cz-paper-tools {
+  margin-top: 20px;
+}
+.cz-excerpt {
+  max-height: 260px;
+  overflow: auto;
+}
+.cz-excerpt,
+.cz-poem,
+.cz-review blockquote,
+.cz-bank {
+  padding: 12px 16px;
+  background: var(--soft);
+}
+.cz-poem-line {
+  border-block-start: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.cz-word {
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  margin: 1px;
+}
+.cz-word[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--surface);
+}
+.cz-poem-line p,
+.cz-poem p,
+.cz-review blockquote,
+.cz-excerpt {
+  font: 18px/1.85 var(--serif);
+}
+.cz-poem p {
+  margin-top: 7px;
+}
+.cz-poem .cz-answer {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+  vertical-align: baseline;
+}
+.cz-answer span {
+  font-size: 0.75em;
+  color: var(--muted-ink);
+}
+.cz-poem .cz-answer input {
+  width: 6.4em;
+  max-width: 100%;
+}
+.cz-review {
+  display: grid;
+  gap: 12px;
+}
+.cz-screen pre,
+.cz-print {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 17px/1.65 var(--serif);
+}
+.cz-print {
+  display: none;
+}
+@media (max-width: 720px) {
+  .cz-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.cz-desk)
+    :is(.site-header, .site-footer, .skip-link, .cz-screen, [data-sonner-toaster]) {
+    display: none !important;
+  }
+  .cz-print {
+    display: block;
+  }
+  .cz-desk {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+  }
+}

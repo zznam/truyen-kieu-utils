@@ -63,6 +63,12 @@ export function PathBuilder({ initial }: { initial: StudyPath }) {
           <button className="button secondary" onClick={() => setSteps(studyPresets.argument)}>
             Nghị luận
           </button>
+          <button className="button secondary" onClick={() => setSteps(studyPresets.performance)}>
+            Ngâm và ôn lại
+          </button>
+          <button className="button secondary" onClick={() => setSteps(studyPresets.motif)}>
+            Theo dấu hình ảnh
+          </button>
         </div>
         <ol className="path-edit-list">
           {steps.map((id, index) => (

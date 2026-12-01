@@ -1,0 +1,57 @@
+.reader-quote-finder {
+  margin-block: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+}
+.reader-quote-finder summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.quote-finder form,
+.quote-finder form > label {
+  display: grid;
+  gap: 0.5rem;
+}
+.quote-finder form {
+  margin-block: 1rem;
+}
+.quote-finder textarea,
+.quote-finder select {
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.4rem;
+  padding: 0.5rem;
+  max-width: 100%;
+}
+.quote-finder textarea {
+  resize: vertical;
+  min-width: 0;
+  font: inherit;
+}
+.quote-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+}
+.quote-controls label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.quote-match {
+  border-top: 1px solid hsl(var(--border));
+  padding-block: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.quote-match blockquote {
+  margin: 0.55rem 0;
+  font-family: var(--serif);
+  line-height: 1.7;
+}
+.quote-match h3 {
+  font-size: 1rem;
+}
