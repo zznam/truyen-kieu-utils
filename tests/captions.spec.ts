@@ -148,13 +148,11 @@ test('frame sampling reveals a short cue between native timeupdate events', asyn
       { start: 1010, end: 1018, until: 14 },
     ],
   }
-  await page
-    .getByLabel('Khôi phục dự án JSON')
-    .setInputFiles({
-      name: 'ngan.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(project)),
-    })
+  await page.getByLabel('Khôi phục dự án JSON').setInputFiles({
+    name: 'ngan.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(project)),
+  })
   await expect(page.getByRole('status').filter({ hasText: 'Đã mở tệp' })).toBeVisible()
   await page
     .getByLabel('Bản ngâm trên thiết bị')
