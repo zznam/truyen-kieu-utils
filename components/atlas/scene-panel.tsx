@@ -43,6 +43,9 @@ export function SceneCard({ scene }: { scene: Scene }) {
         <Link className="text-link" href={`/motifs?from=${scene.id}&to=${scene.end}`}>
           Ghi mô-típ của cảnh
         </Link>
+        <Link className="text-link" href={`/narrative-time?from=${scene.id}&to=${scene.end}`}>
+          Xếp thời gian của cảnh
+        </Link>
       </div>
     </div>
   )

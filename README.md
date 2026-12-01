@@ -36,7 +36,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
-- **Bàn học Kiều** on the home page opens twenty-two tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
+- **Bàn học Kiều** on the home page opens twenty-five tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
   - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
   - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
   - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
@@ -66,6 +66,10 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
   - [Cloze authoring](docs/CLOZE.md) at `/cloze` for choosing individual words to blank, distributing a pupil exercise, retrying missed words and printing a teacher key.
   - [Motif trails](docs/MOTIFS.md) at `/motifs` for grounding motifs in exact words, comparing their appearances and sharing an attributed route through the poem.
   - [Quotation finder](docs/QUOTE-FINDER.md) in `/full` for recovering multiline quotations, checking a possible transcription error or an omission, and downloading the original wording with a citation.
+- Three more tools add 58 capabilities for teaching, interpreting narrative time and reading offline.
+  - [Classroom jigsaw](docs/JIGSAW.md) at `/jigsaw` divides a passage among expert groups and home groups, checks coverage, and exchanges pupil packets and cited responses.
+  - [Narrative time](docs/NARRATIVE-TIME.md) at `/narrative-time` distinguishes the order in which events are told from a reader’s proposed chronology. Readers can inspect simultaneous events, missing relations and contradictions.
+  - [Offline reading editions](docs/EBOOKS.md) at `/ebooks` exports the full poem, source ranges, bookmarks or a personal anthology as a navigable EPUB or standalone HTML book.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -103,6 +107,8 @@ Prosody pins, lexicon entries, bibliographies and study-path checklists are stor
 Word-pattern analysis uses the bundled edition. Assessment and adaptation projects use independent browser stores. Editable backups include private teacher or writer notes. Learner reports, performance scripts and actor cue sheets have separate exports. Bookmark links and files carry edition references, and opening one previews the proposed additions before modifying the collection.
 
 Caption timing stays in the tab. Export the editable project before leaving and choose the audio file again when restoring it. Cloze teacher drafts and motif notebooks use separate browser stores. The cloze pupil file excludes teacher notes and previous responses. Public motif trails carry positional references and relationship types. The quotation finder works locally and keeps pasted text out of links.
+
+Jigsaw classrooms stay in the current tab and can be saved to a private class file. Narrative-time notebooks use their own versioned browser store. Offline editions contain original verse and attribution. A reader can explicitly add an anthology’s preface and chapter headings when publishing it.
 
 ## Optional AI configuration
 

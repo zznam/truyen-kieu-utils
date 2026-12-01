@@ -195,6 +195,9 @@ export function ReadingWorkspace() {
             ['/captions', 'Căn phụ đề cho đoạn ngâm'],
             ['/cloze', 'Soạn bài điền khuyết từ đoạn'],
             ['/motifs', 'Ghi mô-típ từ đoạn này'],
+            ['/jigsaw', 'Chia đoạn cho lớp ghép mảnh'],
+            ['/narrative-time', 'Đặt sự việc lên trục thời gian'],
+            ['/ebooks', 'Đóng đoạn thành sách điện tử'],
           ].map(([href, label]) => (
             <Link
               key={href}

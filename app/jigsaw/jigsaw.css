@@ -1,0 +1,137 @@
+.jigsaw {
+  max-width: 1150px;
+  padding-bottom: 60px;
+}
+.jg-board,
+.jg-card {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.jg-card {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: clamp(16px, 2.5vw, 30px);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  align-content: start;
+}
+.jg-columns,
+.jg-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.jg-card h2 {
+  font: 500 clamp(23px, 3vw, 30px) / 1.35 var(--serif);
+}
+.jg-card h3 {
+  font-weight: 650;
+}
+.jigsaw label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  min-width: 0;
+}
+.jigsaw input:not([type='checkbox']),
+.jigsaw textarea,
+.jigsaw select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.jg-row,
+.jigsaw .jg-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.jigsaw .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.jigsaw summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--green);
+  padding-block: 10px;
+}
+.jigsaw details[open] > * + *,
+.jg-card form > * + * {
+  margin-top: 12px;
+}
+.jg-poem,
+.jg-paper {
+  border-inline-start: 3px solid var(--clay);
+  background: var(--paper);
+  padding: 12px;
+  font: 18px/1.65 var(--serif);
+  white-space: pre-wrap;
+}
+.jg-poem a,
+.jg-poem small {
+  font: 13px var(--sans);
+  color: var(--green);
+}
+.jg-poem a {
+  text-decoration: underline;
+}
+.jg-table {
+  overflow: auto;
+  max-width: 100%;
+}
+.jg-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.jg-table th,
+.jg-table td {
+  padding: 5px;
+  text-align: center;
+  border: 1px solid var(--rule);
+}
+.jg-table td[data-missing='true'] {
+  color: var(--clay);
+  font-weight: 600;
+}
+.jg-print {
+  display: none;
+}
+@media (max-width: 740px) {
+  .jg-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 450px) {
+  .jg-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.jg-print)
+    :is(.site-header, .site-footer, .skip-link, .jg-board, .jigsaw > .page-heading) {
+    display: none !important;
+  }
+  .jigsaw:has(.jg-print) {
+    padding: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .jg-print {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: black;
+    background: white;
+    font: 12pt/1.6 serif;
+  }
+}

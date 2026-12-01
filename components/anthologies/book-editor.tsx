@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { downloadText } from '@/components/download-text'
 
 import { useRef, useState } from 'react'
@@ -32,6 +33,10 @@ type EditorProps = {
   notify: (message: string) => void
 }
 
+const AnthologyEdition = dynamic(() =>
+  import('@/components/ebooks/ebook-desk').then(module => module.AnthologyEdition)
+)
+
 export function BookEditor({
   book,
   books,
@@ -42,6 +47,7 @@ export function BookEditor({
   notify,
 }: EditorProps) {
   const openReader = useRef<HTMLButtonElement>(null)
+  const [ebookOpen, setEbookOpen] = useState(false)
   const [reading, setReading] = useState(false)
   const [settings, setSettings] = useState<Pick<Anthology, 'title' | 'preface'> | null>(null)
   const [query, setQuery] = useState('')
@@ -247,7 +253,15 @@ export function BookEditor({
             >
               Tải bản sao JSON có ghi chú
             </Button>
+            <Button
+              variant="outline"
+              aria-expanded={ebookOpen}
+              onClick={() => setEbookOpen(value => !value)}
+            >
+              Đóng tuyển tập thành sách điện tử
+            </Button>
           </div>
+          {ebookOpen && <AnthologyEdition book={book} />}
         </details>
       </div>
       {reading && book.entries.length > 0 && (

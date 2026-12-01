@@ -35,6 +35,8 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Bookmark exchange and edition-safe collection imports       | `lib/bookmark-exchange.ts`, `components/saved/`                                               |
 | Verse captions and teacher-authored cloze activities        | `lib/captions.ts`, `lib/captions-exchange.ts`, `lib/cloze.ts`                                 |
 | Motif evidence and quotation recovery                       | `lib/motifs.ts`, `lib/motifs-trail.ts`, `lib/quote-finder.ts`                                 |
+| Classroom jigsaw and narrative chronology                   | `lib/jigsaw.ts`, `lib/narrative-time.ts`, `lib/narrative-time-order.ts`                       |
+| Offline edition selection, XHTML and EPUB packaging         | `lib/ebook.ts`, `lib/ebook-publication.ts`, `lib/epub-zip.ts`                                 |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 | Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 
