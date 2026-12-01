@@ -36,6 +36,7 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Verse captions and teacher-authored cloze activities        | `lib/captions.ts`, `lib/captions-exchange.ts`, `lib/cloze.ts`                                 |
 | Motif evidence and quotation recovery                       | `lib/motifs.ts`, `lib/motifs-trail.ts`, `lib/quote-finder.ts`                                 |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
+| Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 
 ## Make changes easy to follow
 
