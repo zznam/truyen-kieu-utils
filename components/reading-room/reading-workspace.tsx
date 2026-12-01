@@ -171,6 +171,43 @@ export function ReadingWorkspace() {
           {focus ? 'Rời chế độ tập trung' : 'Chế độ tập trung'}
         </button>
       </div>
+      <details className="room-secondary room-handoff">
+        <summary>
+          Dùng đoạn dòng {range.start}–{range.end} cho hoạt động khác
+        </summary>
+        <p className="muted small">Hoạt động mở trong thẻ mới để giữ bài đang viết ở phòng đọc.</p>
+        <div className="room-actions">
+          {[
+            ['/translation', 'Mở đoạn trong xưởng đối dịch'],
+            ['/recitation', 'Tập ngâm đoạn đã chọn'],
+            ['/reading-circle', 'Thảo luận đoạn đã chọn'],
+            ['/marginalia', 'Chú giải cụm thơ'],
+            ['/collation', 'Đối chiếu dị bản của đoạn'],
+            ['/essay', 'Dùng đoạn làm dẫn chứng'],
+            ['/reading-plan', 'Lập lịch đọc cho đoạn'],
+            ['/prosody', 'Khảo sát thi luật của đoạn'],
+            ['/lexicon', 'Lập mục từ trong đoạn'],
+            ['/sources', 'Gắn đoạn với tài liệu tham khảo'],
+            ['/study-path', 'Soạn lộ trình cho đoạn'],
+            ['/word-patterns', 'Tra mẫu từ trong đoạn'],
+            ['/rubrics', 'Đánh giá bài đọc về đoạn'],
+            ['/adaptation', 'Chuyển đoạn thành cảnh diễn'],
+            ['/captions', 'Căn phụ đề cho đoạn ngâm'],
+            ['/cloze', 'Soạn bài điền khuyết từ đoạn'],
+            ['/motifs', 'Ghi mô-típ từ đoạn này'],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={href + '?from=' + range.start + '&to=' + range.end}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </details>
       <div className="room-tabs room-secondary" role="tablist" aria-label="Hoạt động phòng đọc">
         {tabs.map((item, tabIndex) => (
           <button

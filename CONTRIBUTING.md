@@ -22,6 +22,19 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Arcade questions and completed sessions                     | `lib/arcade.ts`, `components/arcade-session.tsx`                                              |
 | Flashcards, expeditions and arena rules                     | `lib/studio.ts`, `lib/expeditions.ts`, `lib/arena.ts`                                         |
 | Validated browser stores for those learning areas           | `hooks/use-local-store.ts`                                                                    |
+| Research queries and evidence, anthology editing            | `lib/research.ts`, `lib/research-shelf.ts`, `lib/anthologies.ts`                              |
+| Original verse drafting and written-form feedback           | `lib/workshop.ts`, `lib/workshop-analysis.ts`                                                 |
+| Worksheet generation and printable editions                 | `lib/classroom.ts`, `components/classroom/`                                                   |
+| Story atlas scenes and spoiler limits                       | `lib/atlas-scenes.ts`, `lib/atlas.ts`                                                         |
+| Translation alignment, recitation timing, group discussion  | `lib/translation.ts`, `lib/recitation.ts`, `lib/reading-circle.ts`                            |
+| Textual witnesses and word-level annotation                 | `lib/collation.ts`, `lib/marginalia.ts`                                                       |
+| Essay evidence and reading schedules                        | `lib/essay.ts`, `lib/reading-plan.ts`                                                         |
+| Corpus prosody and word senses                              | `lib/prosody.ts`, `lib/lexicon.ts`, `lib/lexicon-source.ts`                                   |
+| Bibliographic sources and excerpt study paths               | `lib/bibliography.ts`, `lib/study-path.ts`                                                    |
+| Corpus word patterns, anonymous assessments and scripts     | `lib/word-patterns.ts`, `lib/rubric.ts`, `lib/adaptation.ts`                                  |
+| Bookmark exchange and edition-safe collection imports       | `lib/bookmark-exchange.ts`, `components/saved/`                                               |
+| Verse captions and teacher-authored cloze activities        | `lib/captions.ts`, `lib/captions-exchange.ts`, `lib/cloze.ts`                                 |
+| Motif evidence and quotation recovery                       | `lib/motifs.ts`, `lib/motifs-trail.ts`, `lib/quote-finder.ts`                                 |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 | Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 

@@ -1,0 +1,165 @@
+.atlas [hidden] {
+  display: none !important;
+}
+.atlas-box {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.atlas-box h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  margin-bottom: 10px;
+}
+.atlas-box h3 {
+  font-size: 21px;
+  margin-block: 18px 6px;
+}
+.atlas-box p {
+  margin-block: 10px;
+}
+.atlas-limits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  border-left: 4px solid var(--clay);
+}
+.atlas label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 14px;
+  margin-block: 10px;
+}
+.atlas input:not([type='checkbox']),
+.atlas select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.atlas .atlas-check,
+.atlas-actions,
+.atlas-nav,
+.atlas-limits form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.atlas-limits form {
+  align-items: end;
+  margin: 0;
+}
+.atlas-limits form label {
+  margin: 0;
+}
+.atlas-limits input {
+  max-width: 170px;
+}
+.atlas .atlas-nav {
+  margin-block: 22px;
+}
+.atlas button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.atlas-nav .button,
+.atlas-actions .button {
+  white-space: normal;
+}
+.atlas-columns {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 18px;
+}
+.atlas-fields,
+.atlas-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+}
+.atlas-pair > div {
+  min-width: 0;
+}
+.atlas-list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.atlas-list button {
+  display: block;
+  text-align: left;
+  background: var(--soft);
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.atlas-list small,
+.atlas-plan small {
+  display: block;
+  font-size: 12px;
+}
+.atlas-source {
+  color: var(--muted-ink);
+  font-size: 13px;
+}
+.atlas-actions {
+  margin-block: 12px;
+}
+.atlas blockquote {
+  white-space: pre-line;
+  font: 18px/1.75 var(--serif);
+  border-left: 2px solid var(--clay);
+  padding-left: 15px;
+  margin: 12px 0;
+}
+.atlas blockquote small {
+  font: 12px var(--sans);
+  color: var(--muted-ink);
+}
+.atlas summary {
+  cursor: pointer;
+  color: var(--clay);
+}
+.atlas .atlas-progress,
+.atlas-plan {
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 18px;
+}
+.atlas .atlas-progress progress {
+  display: block;
+  max-width: 100%;
+  width: 240px;
+  accent-color: var(--green);
+}
+.atlas-plan {
+  list-style: decimal;
+}
+.atlas-plan .atlas-actions button {
+  text-decoration: underline;
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  .atlas-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-limits {
+    display: grid;
+    justify-content: stretch;
+  }
+  .atlas-list {
+    max-height: 320px;
+    overflow: auto;
+  }
+}

@@ -67,16 +67,16 @@
 .workshop-controls > .workshop-checkbox {
   align-self: center;
 }
-.workshop-actions {
+.composition-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
 }
-.workshop-actions > h2 {
+.composition-actions > h2 {
   flex: 1 1 200px;
 }
-.workshop-actions .button,
+.composition-actions .button,
 .workshop-card .button {
   white-space: normal;
 }
@@ -159,10 +159,10 @@
 .workshop-stanza .source-links {
   flex-wrap: wrap;
 }
-.workshop-preview .workshop-edit-actions {
+.composition-preview .workshop-edit-actions {
   display: none;
 }
-.workshop-preview mark {
+.composition-preview mark {
   background: none;
   color: inherit;
 }

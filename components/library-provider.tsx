@@ -12,6 +12,7 @@ import {
 } from '@/lib/library'
 import { useLocalStore } from '@/hooks/use-local-store'
 import { useGamification } from './gamification-provider'
+import { mergeBookmarks } from '@/lib/bookmark-exchange'
 
 const STORAGE_KEY = 'kieu-library-v1'
 export { parseLibrary } from '@/lib/library'
@@ -20,12 +21,14 @@ const LibraryContext = createContext<{
   library: Library
   ready: boolean
   toggleSaved: (id: number) => void
+  importBookmarks: (ids: number[]) => number
   setProgress: (id: number) => void
   setFontSize: (size: number) => void
 }>({
   library: defaults,
   ready: false,
   toggleSaved: () => {},
+  importBookmarks: () => 0,
   setProgress: () => {},
   setFontSize: () => {},
 })
@@ -84,6 +87,17 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         library,
         ready,
         toggleSaved,
+        importBookmarks: ids => {
+          if (!ready) return 0
+          let added = 0
+          update(current => {
+            const merged = mergeBookmarks(current, ids)
+            added = merged.saved.length - current.saved.length
+            if (added) savedAction.current = true
+            return merged
+          })
+          return added
+        },
         setProgress: id => update(current => changeLibraryProgress(current, id)),
         setFontSize: fontSize => update(current => changeLibraryFontSize(current, fontSize)),
       }}

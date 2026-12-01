@@ -1,0 +1,141 @@
+.patterns {
+  max-width: 1080px;
+  padding-bottom: 60px;
+}
+.patterns-layout,
+.patterns-card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.patterns-card {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.patterns-card h2 {
+  font: 500 clamp(23px, 3vw, 30px) / 1.35 var(--serif);
+}
+.patterns-card h3 {
+  font-weight: 650;
+}
+.patterns-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 12px;
+}
+.patterns label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-weight: 550;
+}
+.patterns input:not([type='checkbox']),
+.patterns select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.patterns .patterns-check,
+.patterns-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.patterns .patterns-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.patterns .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.patterns-note,
+.patterns small {
+  color: var(--muted-ink);
+  font-size: 14px;
+}
+.patterns-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.patterns-choice {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--rule);
+  padding: 12px;
+  text-align: left;
+  border-radius: 6px;
+}
+.patterns-choice strong {
+  font: 550 19px/1.6 var(--serif);
+}
+.patterns-choice span {
+  font-size: 13px;
+}
+.patterns-choice[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--soft);
+}
+.patterns a {
+  text-decoration: underline;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+.patterns summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+  min-height: 44px;
+  align-content: center;
+}
+.patterns-quotes {
+  list-style: none;
+  padding: 0;
+}
+.patterns-quotes li {
+  border-top: 1px solid var(--rule);
+  padding-block: 12px;
+}
+.patterns-quotes blockquote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  gap: 0.45em;
+  padding: 6px 0;
+  font: 18px/1.6 var(--serif);
+}
+.patterns-quotes blockquote > :first-child {
+  text-align: right;
+}
+.patterns-quotes mark {
+  color: var(--ink);
+  background: var(--soft);
+  font-weight: 650;
+}
+.patterns [hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  .patterns-quotes blockquote {
+    display: block;
+    white-space: pre-wrap;
+  }
+  .patterns-quotes mark {
+    padding-inline: 2px;
+  }
+}

@@ -1,0 +1,211 @@
+.recitation-desk {
+  max-width: 1100px;
+  overflow-wrap: anywhere;
+}
+.recitation-desk .page-heading {
+  text-align: left;
+}
+.rec-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 1.4rem;
+}
+.rec-card {
+  min-width: 0;
+  padding: clamp(1rem, 2.7vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.rec-card legend,
+.rec-card h2 {
+  font: 1.5rem/1.4 var(--serif);
+}
+.rec-card legend {
+  padding-inline: 0.5rem;
+}
+.rec-settings,
+.rec-sheet,
+.rec-stage,
+.rec-report {
+  display: grid;
+  gap: 1rem;
+}
+.recitation-desk label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted-ink);
+  font-size: 0.85rem;
+}
+.recitation-desk input:not([type='checkbox']),
+.recitation-desk select {
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 8px;
+  min-height: 42px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.recitation-desk input[type='range'] {
+  padding: 0;
+  accent-color: var(--green);
+}
+.recitation-desk button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.rec-inline {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+form.rec-inline {
+  align-items: end;
+}
+form.rec-inline label {
+  flex: 1 1 90px;
+}
+.rec-card .rec-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+.rec-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  flex: none;
+}
+.rec-grid,
+.rec-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.rec-cues,
+.rec-splits,
+.rec-history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rec-cues > li,
+.rec-splits > li,
+.rec-history li {
+  border-top: 1px solid var(--rule);
+  padding-block: 0.75rem;
+}
+.rec-cues summary {
+  cursor: pointer;
+  padding: 0.6rem 0;
+  color: var(--green);
+}
+.rec-cues summary:focus-visible,
+.rec-screen:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.rec-cues summary span {
+  display: block;
+  color: var(--ink);
+  font: 1.1rem/1.7 var(--serif);
+}
+.rec-history {
+  margin-top: 1.4rem;
+}
+.rec-history li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rec-screen {
+  background: var(--paper);
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  padding: clamp(1.1rem, 4vw, 3.5rem);
+}
+.rec-screen > div {
+  display: grid;
+  gap: 1.35rem;
+}
+.rec-mirror {
+  transform: scaleX(-1);
+}
+.rec-stage-info,
+.rec-meter {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted-ink);
+}
+.rec-count {
+  font: clamp(3rem, 10vw, 6rem) var(--serif);
+}
+.rec-verse {
+  font: clamp(1.7rem, 5vw, 3.5rem) / 1.6 var(--serif);
+}
+.rec-current-beat {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--clay);
+}
+.rec-breath,
+.rec-stage-note {
+  color: var(--clay);
+}
+.rec-meter {
+  align-items: center;
+}
+.rec-meter progress {
+  width: min(100%, 14rem);
+  accent-color: var(--green);
+}
+.rec-next {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8rem;
+  color: var(--muted-ink);
+}
+.rec-report > button {
+  justify-self: start;
+}
+.rec-stats {
+  margin: 0;
+}
+.rec-stats > div {
+  padding: 0.75rem;
+  background: var(--soft);
+  border-radius: 5px;
+}
+.rec-stats dt,
+.rec-splits li > span,
+.rec-splits small {
+  font-size: 0.83rem;
+  color: var(--muted-ink);
+}
+.rec-stats dd {
+  font: 1.25rem var(--serif);
+  margin: 0.35rem 0 0;
+}
+.rec-splits small {
+  display: block;
+}
+@media (max-width: 720px) {
+  .rec-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .rec-grid,
+  .rec-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

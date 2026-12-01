@@ -12,6 +12,7 @@ import {
   Bookmark,
   Flower2,
 } from 'lucide-react'
+import { LearningDirectory } from '@/components/learning-directory'
 import { Landscape } from '@/components/landscape'
 import { PassageCard } from '@/components/passage-card'
 import { useLibrary } from '@/components/library-provider'
@@ -150,6 +151,7 @@ export default function Home() {
           Thử tài nhớ Kiều <ArrowRight size={18} />
         </span>
       </Link>
+      <LearningDirectory />
       <section className="daily-section">
         <div className="daily-intro">
           <div className="eyebrow">

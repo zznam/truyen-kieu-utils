@@ -1,0 +1,161 @@
+.es-desk {
+  max-width: 1140px;
+  padding-bottom: 72px;
+}
+.es-heading,
+.es-actions,
+.es-fields {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.es-heading {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 32px;
+}
+.es-heading > svg {
+  flex-shrink: 0;
+  margin-top: 14px;
+  color: var(--clay);
+}
+.es-heading p {
+  max-width: 62ch;
+  color: var(--muted-ink);
+  margin-top: 8px;
+}
+.es-layout {
+  display: grid;
+  grid-template-columns: minmax(205px, 0.7fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 22px;
+}
+.es-sidebar,
+.es-main,
+.es-group,
+.es-panel,
+.es-item {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.es-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: clamp(16px, 2.5vw, 28px);
+  overflow-wrap: anywhere;
+}
+.es-panel h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.es-panel h3 {
+  font-size: 19px;
+}
+.es-panel small {
+  color: var(--muted-ink);
+}
+.es-panel label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.es-fields {
+  align-items: end;
+}
+.es-fields > label {
+  flex: 1 1 140px;
+}
+.es-panel input:not([type='checkbox']),
+.es-panel select,
+.es-panel textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+.es-panel textarea {
+  resize: vertical;
+}
+.es-panel .es-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.es-panel input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+}
+.es-desk .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.es-desk .text-button,
+.es-desk summary {
+  min-height: 44px;
+}
+.es-desk summary {
+  align-content: center;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.es-desk summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+.es-desk details.es-panel {
+  display: block;
+}
+.es-desk details[open] > * + * {
+  margin-top: 12px;
+}
+.es-item {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.es-source,
+.es-preview,
+.es-note {
+  padding: 12px 16px;
+  background: var(--soft);
+  border-radius: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.es-source,
+.es-preview {
+  font: 18px/1.85 var(--serif);
+  margin: 0;
+}
+.es-preview {
+  max-height: 65vh;
+  overflow: auto;
+}
+.es-hits {
+  display: grid;
+}
+.es-hits button,
+.es-issues button {
+  text-align: left;
+}
+.es-issues {
+  list-style: disc;
+  padding-inline-start: 18px;
+}
+.es-desk [aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--green);
+}
+.es-desk [role='status']:empty {
+  display: none;
+}
+@media (max-width: 740px) {
+  .es-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

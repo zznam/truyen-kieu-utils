@@ -419,3 +419,24 @@ for (const width of [320, 768, 1280]) {
     }
   })
 }
+
+test('original writing and Lẩy Kiều arrangements keep independent saved drafts in one browser', async ({
+  page,
+}) => {
+  await page.goto('/workshop')
+  await page.getByLabel('Tên bài', { exact: true }).fill('Bản tự viết')
+  await page.getByRole('textbox', { name: 'Lời thơ', exact: true }).fill('Tôi tự viết câu này')
+  await page.goto(workshopPath + '?pairs=1-2')
+  await page.getByLabel('Tên bài ghép').fill('Bản ghép riêng')
+  await page.getByRole('button', { name: 'Lưu bản nháp', exact: true }).click()
+  await expect(page.locator('.workshop-message')).toHaveText('Đã lưu bản nháp.')
+  await page.goto('/workshop')
+  await expect(page.getByLabel('Tên bài', { exact: true })).toHaveValue('Bản tự viết')
+  await expect(page.getByRole('textbox', { name: 'Lời thơ', exact: true })).toHaveValue(
+    'Tôi tự viết câu này'
+  )
+  await page.goto(workshopPath)
+  await openDrafts(page)
+  await expect(page.locator('.workshop-saved-draft')).toContainText('Bản ghép riêng')
+  await expect(page.locator('.workshop-saved-draft')).not.toContainText('Bản tự viết')
+})

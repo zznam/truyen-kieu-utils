@@ -1,5 +1,7 @@
 'use client'
 
+import { downloadText } from '@/components/download-text'
+
 import { useRef, useState } from 'react'
 import {
   AlertDialog,
@@ -25,15 +27,6 @@ import {
 } from '@/lib/reading-room'
 
 type UpdateNotebook = (recipe: (current: ReadingRoomState) => ReadingRoomState) => boolean
-
-function downloadNotebook(text: string, filename: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = filename
-  anchor.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 
 function EntryEditor({ entry, update }: { entry: ReadingEntry; update: UpdateNotebook }) {
   const [title, setTitle] = useState(entry.title)
@@ -217,7 +210,7 @@ export function NotebookPanel({
           className="button secondary"
           disabled={!ready || !state.entries.length}
           onClick={() =>
-            downloadNotebook(readingRoomText(state), 'so-doc-kieu.txt', 'text/plain;charset=utf-8')
+            downloadText(readingRoomText(state), 'so-doc-kieu.txt', 'text/plain;charset=utf-8')
           }
         >
           Xuất sổ đọc có nguồn
@@ -226,7 +219,7 @@ export function NotebookPanel({
           className="button secondary"
           disabled={!ready}
           onClick={() =>
-            downloadNotebook(JSON.stringify(state, null, 2), 'so-doc-kieu.json', 'application/json')
+            downloadText(JSON.stringify(state, null, 2), 'so-doc-kieu.json', 'application/json')
           }
         >
           Sao lưu sổ đọc

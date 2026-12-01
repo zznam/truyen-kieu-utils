@@ -1,0 +1,220 @@
+.anthologies [hidden],
+.anth-print {
+  display: none !important;
+}
+.anth-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.78fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.anthologies {
+  overflow-wrap: anywhere;
+}
+.anthologies .page-heading {
+  margin-bottom: 2rem;
+}
+.anth-card,
+.anth-empty {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+.anth-card,
+.anth-editor,
+.anth-work,
+.anth-settings,
+.anth-screen,
+.anthologies form {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+.anth-shelf {
+  border-top: 3px solid var(--clay);
+}
+.anth-shelf h2,
+.anth-entry-top,
+.anth-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.anthologies h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.anthologies h3 {
+  font-size: 1.35rem;
+}
+.anthologies h4 {
+  font: 600 1rem var(--serif);
+}
+.anth-shelf h2 small,
+.anthologies small {
+  font: 0.8rem var(--sans);
+  color: var(--muted-ink);
+}
+.anth-shelf h2 small {
+  margin-left: auto;
+}
+.anthologies label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.anthologies label input,
+.anthologies label select,
+.anthologies label textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  font-weight: normal;
+}
+.anthologies textarea {
+  resize: vertical;
+}
+.anthologies button {
+  white-space: normal;
+  height: auto;
+  min-height: 2.5rem;
+}
+.anth-shelf-list {
+  display: grid;
+  gap: 0.25rem;
+}
+.anth-spine {
+  text-align: left;
+  width: 100%;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--rule);
+}
+.anth-spine svg {
+  display: inline;
+}
+.anth-spine[aria-current] {
+  border-color: var(--clay);
+  background: var(--soft);
+}
+.anth-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding-block: 4rem;
+  text-align: center;
+}
+.anth-empty svg,
+.anth-tag,
+.anth-entry-top .icon-button {
+  color: var(--clay);
+}
+.anth-status,
+.anth-note,
+.anth-preface {
+  padding: 0.75rem 1rem;
+  background: var(--soft);
+  border-radius: 0.3rem;
+  white-space: pre-wrap;
+}
+.anth-preface {
+  background: none;
+  border-left: 2px solid var(--clay);
+  font-family: var(--serif);
+}
+.anth-entry,
+.anth-settings {
+  display: grid;
+  gap: 0.6rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.15rem;
+}
+.anth-entry-top {
+  justify-content: space-between;
+}
+.anth-entry blockquote,
+.anth-reader blockquote {
+  font: 1.2rem/1.8 var(--serif);
+}
+.anth-matches li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.anth-matches li button {
+  flex-shrink: 0;
+}
+.anth-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+}
+.anthologies summary {
+  cursor: pointer;
+  font: 1.25rem var(--serif);
+}
+.anthologies details[open] > :not(summary) {
+  margin-top: 0.75rem;
+}
+.anthologies details {
+  display: block;
+}
+.anth-page {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.anth-page blockquote {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+@media (max-width: 760px) {
+  .anth-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.anth-print)
+    :is(
+      .site-header,
+      footer,
+      .skip-link,
+      .anth-reader,
+      .anth-editor,
+      .anthologies [role='alert'],
+      .anth-shelf,
+      .page-heading,
+      .anth-status,
+      [data-sonner-toaster]
+    ) {
+    display: none !important;
+  }
+  .anthologies:has(.anth-print),
+  .anthologies:has(.anth-print) :is(.anth-layout, .anth-work, .anth-print) {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: white;
+    color: black;
+  }
+  .anth-print article {
+    break-inside: avoid;
+    margin-top: 1.5rem;
+  }
+  .anth-print p {
+    white-space: pre-wrap;
+  }
+}

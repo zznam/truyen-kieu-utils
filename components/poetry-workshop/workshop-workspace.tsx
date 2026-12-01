@@ -303,7 +303,7 @@ export function WorkshopWorkspace() {
             · {content.stanzas.length}/16 cặp
           </span>
         </div>
-        <div className="workshop-actions">
+        <div className="composition-actions">
           <button
             className="button primary"
             disabled={!ready || !content.title.trim()}
@@ -496,7 +496,7 @@ export function WorkshopWorkspace() {
             Cảm nhận chỉ nằm trong bản nháp và tệp bạn xuất. Liên kết chia sẻ chỉ chứa các câu
             nguồn, không có tên bài hoặc cảm nhận riêng.
           </p>
-          <div className="workshop-actions">
+          <div className="composition-actions">
             <button
               className="button secondary"
               disabled={!content.stanzas.length}

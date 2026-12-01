@@ -64,7 +64,7 @@ export function DraftLibrary({
             <p className="muted small">
               {draft.stanzas.length} cặp câu · Phiên bản {draft.revision + 1}
             </p>
-            <div className="workshop-actions">
+            <div className="composition-actions">
               <button className="button secondary" onClick={() => onOpen(draft)}>
                 Mở bản nháp
               </button>
@@ -131,7 +131,7 @@ export function DraftLibrary({
             <strong>Xem trước:</strong> thêm {additions} bản mới, giữ nguyên{' '}
             {pending.drafts.length - additions} bản trùng mã.
           </p>
-          <div className="workshop-actions">
+          <div className="composition-actions">
             <button
               className="button primary"
               disabled={!additions}

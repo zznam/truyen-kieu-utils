@@ -103,8 +103,7 @@ base('Vietnamese reading fonts load locally and remain available offline', async
   expect(fonts.italic).toBeGreaterThan(0)
   expect(fontUrls.length).toBeGreaterThan(0)
   expect(fontUrls.every(url => new URL(url).origin === new URL(page.url()).origin)).toBe(true)
-  // Finish speculative route prefetches before isolating offline font behavior.
-  // Otherwise an unrelated canceled RSC request races the console-error assertion.
+  // Finish in-flight route prefetches before testing offline use of the loaded reader.
   await page.waitForLoadState('networkidle')
   await page.context().setOffline(true)
   await page.getByLabel('Cỡ chữ').selectOption('30')
@@ -223,7 +222,8 @@ test('mobile navigation supports keyboard dismissal and route changes', async ({
   await expect(navigation).toBeHidden()
   await toggle.click()
   await page.setViewportSize({ width: 1280, height: 844 })
-  await expect(navigation).toBeHidden()
+  // CSS hides the menu before the breakpoint change event closes it.
+  await expect(page.locator('#mobile-nav')).toHaveCount(0)
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await toggle.click()

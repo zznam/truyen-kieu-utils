@@ -22,10 +22,10 @@ export function PoemEditor({
   const [preview, setPreview] = useState(false)
   return (
     <section
-      className={`workshop-card workshop-poem ${preview ? 'workshop-preview' : ''}`}
+      className={`workshop-card workshop-poem ${preview ? 'composition-preview' : ''}`}
       aria-labelledby="workshop-poem-title"
     >
-      <div className="workshop-actions">
+      <div className="composition-actions">
         <h2 id="workshop-poem-title">{title || 'Bài ghép của bạn'}</h2>
         <button
           className="button secondary"
@@ -82,7 +82,7 @@ export function PoemEditor({
                 Vần chữ: “{rhyme.sixWord}” ↔ “{rhyme.eightWord}” · âm vần “{rhyme.key}”
               </p>
             )}
-            <div className="workshop-actions workshop-edit-actions">
+            <div className="composition-actions workshop-edit-actions">
               <button
                 className="button secondary"
                 aria-label={`${stanza.locked ? 'Mở khóa' : 'Khóa'} cặp ${index + 1}`}

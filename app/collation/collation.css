@@ -1,0 +1,170 @@
+.collation-desk {
+  max-width: 1180px;
+  overflow-wrap: anywhere;
+}
+.collation-desk .page-heading {
+  text-align: left;
+}
+.col-layout {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.63fr) minmax(0, 1.6fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+.col-card {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.col-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.collation-desk h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+.collation-desk h3 {
+  font-size: 1.25rem;
+}
+.col-grid,
+.col-preview li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.collation-desk label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--muted-ink);
+}
+.collation-desk input,
+.collation-desk select,
+.collation-desk textarea {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.collation-desk textarea {
+  resize: vertical;
+}
+.collation-desk button {
+  height: auto;
+  min-height: 42px;
+  white-space: normal;
+}
+.col-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+.col-tools label {
+  flex: 1 1 150px;
+}
+.col-dossier [role='tablist'] {
+  max-width: 100%;
+  height: auto;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.col-tab {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+.col-tab[data-state='inactive'] {
+  display: none;
+}
+.col-preview {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow: auto;
+}
+.col-preview li {
+  font-family: var(--serif);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0;
+  white-space: pre-wrap;
+}
+.col-locus dl {
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.col-locus dl > div {
+  background: var(--paper);
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.col-locus dt {
+  font-size: 0.8rem;
+  color: var(--muted-ink);
+}
+.col-locus dd {
+  font: 1.1rem/1.8 var(--serif);
+  white-space: pre-wrap;
+  margin: 0.4rem 0 0;
+}
+.col-locus a {
+  color: var(--green);
+  text-decoration: underline;
+}
+.col-diff,
+.col-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.col-diff {
+  font: 1.15rem/1.8 var(--serif);
+  padding: 0.75rem;
+  background: var(--paper);
+}
+.col-diff ins {
+  color: var(--green);
+  text-decoration-style: double;
+}
+.col-diff del {
+  color: var(--clay);
+}
+.col-output {
+  font: 1rem/1.7 var(--serif);
+  max-height: 65vh;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.8rem;
+}
+.collation-desk summary {
+  cursor: pointer;
+  padding-block: 0.6rem;
+  color: var(--green);
+}
+.collation-desk summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .col-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 430px) {
+  .col-grid,
+  .col-locus dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
