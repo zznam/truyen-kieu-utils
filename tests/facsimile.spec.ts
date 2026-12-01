@@ -63,7 +63,17 @@ test('rotated drag, responsive placement and explicit relink keep the public man
   await expect(page.getByRole('button', { name: '1. Cột phải · dòng 129–130' })).toBeVisible()
   await page.setViewportSize({ width: 320, height: 750 })
   await page.getByLabel('Độ phóng đại').selectOption('2')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  // Resizing a desktop page and applying zoom can settle on different rendering frames.
+  // The image should become twice the scroll frame width without widening the page.
+  await expect
+    .poll(() =>
+      frame.evaluate(el => {
+        const image = el.querySelector('svg')!
+        return image.getBoundingClientRect().width / el.clientWidth
+      })
+    )
+    .toBeCloseTo(2, 1)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   const ratio = await svg.evaluate(el => {
     const marked = el.querySelector('.fa-selected rect')!.getBoundingClientRect()
     const rect = el.getBoundingClientRect()

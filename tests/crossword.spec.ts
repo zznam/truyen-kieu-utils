@@ -156,3 +156,37 @@ test('first-time readers can solve the four-clue example and return without repl
   await expect(page.getByRole('heading', { name: 'Lượt cần giữ' })).toBeVisible()
   await expect(first).toHaveValue('Trăm')
 })
+
+test('selected crossword tabs stay legible when hovered in both reading themes', async ({
+  page,
+}) => {
+  await page.goto('/crosswords')
+  for (const dark of [false, true]) {
+    if (dark) await page.getByRole('button', { name: 'Bật giao diện tối' }).click()
+    for (const name of ['Bàn soạn', 'Bàn giải']) {
+      const tab = page.getByRole('button', { name, exact: true })
+      await tab.click()
+      await expect(tab).toHaveAttribute('aria-pressed', 'true')
+      await expect
+        .poll(() =>
+          tab.evaluate(el => {
+            function luminance(cssColor: string) {
+              const channels = cssColor
+                .match(/\d+/g)!
+                .slice(0, 3)
+                .map(value => {
+                  const c = Number(value) / 255
+                  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+                })
+              return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+            }
+            const style = getComputedStyle(el)
+            const fg = luminance(style.color),
+              bg = luminance(style.backgroundColor)
+            return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+          })
+        )
+        .toBeGreaterThanOrEqual(4.5)
+    }
+  }
+})

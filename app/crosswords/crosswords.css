@@ -25,10 +25,6 @@
 .cross-tabs {
   margin-bottom: 16px;
 }
-.cross-tabs [aria-pressed='true'] {
-  background: var(--green);
-  color: white;
-}
 .cross-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);

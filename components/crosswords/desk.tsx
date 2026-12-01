@@ -45,14 +45,14 @@ export function CrosswordDesk() {
         <>
           <div className="cross-tabs" aria-label="Chọn bàn làm việc">
             <button
-              className="button secondary"
+              className={tab === 'author' ? 'button primary' : 'button secondary'}
               aria-pressed={tab === 'author'}
               onClick={() => setTab('author')}
             >
               Bàn soạn
             </button>
             <button
-              className="button secondary"
+              className={tab === 'pupil' ? 'button primary' : 'button secondary'}
               aria-pressed={tab === 'pupil'}
               onClick={() => setTab('pupil')}
             >
