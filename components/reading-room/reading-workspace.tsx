@@ -185,6 +185,10 @@ export function ReadingWorkspace() {
             ['/collation', 'Đối chiếu dị bản của đoạn'],
             ['/essay', 'Dùng đoạn làm dẫn chứng'],
             ['/reading-plan', 'Lập lịch đọc cho đoạn'],
+            ['/prosody', 'Khảo sát thi luật của đoạn'],
+            ['/lexicon', 'Lập mục từ trong đoạn'],
+            ['/sources', 'Gắn đoạn với tài liệu tham khảo'],
+            ['/study-path', 'Soạn lộ trình cho đoạn'],
           ].map(([href, label]) => (
             <Link
               key={href}

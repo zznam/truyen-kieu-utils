@@ -1,0 +1,200 @@
+.prosody {
+  max-width: 1120px;
+  padding-bottom: 70px;
+}
+.prosody-desk,
+.prosody-card,
+.prosody-stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.prosody .prosody-nav {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: var(--soft);
+  width: fit-content;
+  height: auto;
+  padding: 5px;
+}
+.prosody-nav button {
+  min-height: 44px;
+  padding-inline: 13px;
+}
+.prosody-nav [data-state='active'] {
+  background: var(--surface);
+  color: var(--ink);
+}
+.prosody-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.prosody-card {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: clamp(16px, 2.5vw, 30px);
+  overflow-wrap: anywhere;
+}
+.prosody-card h2 {
+  font: 500 clamp(22px, 3vw, 30px) / 1.35 var(--serif);
+}
+.prosody-card h3 {
+  font-weight: 650;
+}
+.prosody-poem {
+  font: 500 clamp(20px, 2.4vw, 28px) / 1.65 var(--serif);
+  color: var(--green);
+  border-left: 3px solid var(--clay);
+  padding-inline-start: 16px;
+  white-space: pre-line;
+}
+.prosody-caption,
+.prosody small {
+  font: 400 13px/1.6 var(--sans);
+  color: var(--muted-ink);
+}
+.prosody-poem small,
+.prosody-table small {
+  display: block;
+}
+.prosody-tape {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.prosody-tape li {
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  background: var(--soft);
+  border-top: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 6px 8px;
+  min-width: 53px;
+}
+.prosody-tape [data-family='trắc'] {
+  border-color: var(--clay);
+}
+.prosody-tape strong,
+.prosody-hit p {
+  font: 500 18px/1.6 var(--serif);
+}
+.prosody-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prosody-row label {
+  flex: 1 1 100px;
+}
+.prosody-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.prosody label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-weight: 550;
+}
+.prosody input,
+.prosody select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 9px;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.prosody .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.prosody .prosody-link,
+.prosody-hit {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.prosody-link > * + * {
+  margin-top: 6px;
+}
+.prosody-jump,
+.prosody a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prosody-jump {
+  text-align: left;
+  min-height: 44px;
+}
+.prosody-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prosody-table caption {
+  text-align: left;
+  color: var(--muted-ink);
+}
+.prosody-table :is(th, td) {
+  text-align: left;
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--rule);
+}
+.prosody-spectrum > div,
+.prosody-spectrum dd,
+.prosody-endings li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.prosody-spectrum dd {
+  font-variant-numeric: tabular-nums;
+}
+.prosody-spectrum meter {
+  width: 75px;
+}
+.prosody-endings {
+  list-style: none;
+  padding: 0;
+}
+.prosody summary {
+  cursor: pointer;
+  color: var(--green);
+  padding-block: 10px;
+  font-weight: 600;
+}
+.prosody [hidden] {
+  display: none;
+}
+@media (max-width: 720px) {
+  .prosody-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prosody .prosody-nav {
+    width: 100%;
+  }
+  .prosody .prosody-nav button {
+    flex: 1 1 42%;
+  }
+}
+@media (max-width: 450px) {
+  .prosody-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prosody-table {
+    font-size: 13px;
+  }
+}

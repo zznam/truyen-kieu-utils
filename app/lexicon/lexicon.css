@@ -1,0 +1,192 @@
+.lex-shell {
+  max-width: 1150px;
+  padding-bottom: 60px;
+}
+.lex-header {
+  max-width: 62ch;
+  margin-bottom: 28px;
+}
+.lex-header h1,
+.lex-title h2 {
+  font: 500 clamp(34px, 5vw, 56px) / 1.2 var(--serif);
+  margin-bottom: 8px;
+}
+.lex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+.lex-layout aside,
+.lex-workspace,
+.lex-panel,
+.lex-panel form,
+.lex-rule,
+.lex-panel label {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.lex-layout aside,
+.lex-workspace {
+  gap: 20px;
+}
+.lex-panel {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: clamp(16px, 2vw, 26px);
+  overflow-wrap: anywhere;
+}
+.lex-shell h2,
+.lex-shell h3,
+.lex-shell h4 {
+  font-family: var(--serif);
+}
+.lex-panel h2 {
+  font-size: 25px;
+}
+.lex-panel h3 {
+  font-size: 23px;
+}
+.lex-panel h4 {
+  font-size: 19px;
+}
+.lex-panel label {
+  gap: 5px;
+}
+.lex-panel :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px;
+  border-radius: 4px;
+  min-height: 42px;
+}
+.lex-panel textarea {
+  resize: vertical;
+}
+.lex-panel button {
+  justify-self: start;
+  white-space: normal;
+}
+.lex-shell small,
+.lex-credit {
+  font: 14px/1.6 var(--sans);
+  color: var(--muted-ink);
+}
+.lex-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lex-list li + li,
+.lex-rule {
+  border-top: 1px solid var(--rule);
+  margin-top: 5px;
+  padding-top: 10px;
+}
+.lex-index-link {
+  padding: 8px 4px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 6px;
+  text-align: left;
+  color: var(--green);
+}
+.lex-index-link[aria-current='true'] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.lex-actions,
+.lex-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.lex-filters label {
+  flex: 1 1 115px;
+}
+.lex-panel label.lex-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lex-panel summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.lex-panel details > * + *,
+details.lex-panel > * + * {
+  margin-top: 12px;
+}
+.lex-panel blockquote {
+  margin: 0;
+  background: var(--soft);
+  border-left: 3px solid var(--clay);
+  padding: 9px 12px;
+  font: 20px/1.6 var(--serif);
+}
+.lex-panel mark {
+  background: transparent;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lex-example {
+  padding-block: clamp(24px, 5vw, 60px);
+  align-content: center;
+}
+.lex-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lex-compare > * {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.lex-delete {
+  justify-self: start;
+}
+.lex-credit {
+  margin-top: 24px;
+}
+.lex-print {
+  display: none;
+}
+@media (max-width: 720px) {
+  .lex-layout,
+  .lex-compare {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  body:has(.lex-print) :is(header, footer, .lex-screen) {
+    display: none !important;
+  }
+  .lex-print {
+    display: block;
+    white-space: pre-wrap;
+    color: black;
+    font: 12pt/1.65 serif;
+    overflow-wrap: anywhere;
+  }
+  .lex-shell {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.lex-shell [role='status']:empty {
+  display: none;
+}

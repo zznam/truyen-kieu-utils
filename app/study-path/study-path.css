@@ -1,0 +1,178 @@
+.study-path {
+  max-width: 1080px;
+  overflow-wrap: anywhere;
+}
+.study-path .page-heading {
+  margin-bottom: 1.5rem;
+}
+.path-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+.path-sheet h2 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.path-excerpt {
+  border-left: 3px solid var(--clay);
+  background: var(--soft);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.path-excerpt blockquote {
+  font: 1.2rem/1.85 var(--serif);
+  margin: 1rem 0;
+}
+.path-excerpt blockquote,
+.path-tasks li,
+.path-edit-list li {
+  overflow-wrap: anywhere;
+}
+.path-builder,
+.path-history {
+  border-block: 1px solid var(--rule);
+  padding: 0.85rem 0;
+}
+.path-history {
+  margin-top: 1.25rem;
+}
+.study-path summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.path-controls {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+  padding: 1rem;
+  margin-top: 0.7rem;
+  background: var(--surface);
+}
+.path-controls > .button {
+  justify-self: start;
+}
+.path-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.path-controls label,
+.path-share label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.study-path input:not([type='checkbox']),
+.study-path select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0.3rem;
+  padding: 0.5rem;
+}
+.path-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+.path-controls .path-buttons > span {
+  align-self: center;
+}
+.path-edit-list,
+.path-tasks {
+  list-style: decimal;
+  padding-left: 1.6rem;
+}
+.path-edit-list li,
+.path-tasks li,
+.path-history li {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.7rem 0;
+}
+.path-tasks li::marker {
+  font-family: var(--serif);
+  color: var(--clay);
+}
+.path-tasks h3 {
+  font-size: 1.2rem;
+}
+.path-tasks a,
+.path-history a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.path-tasks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  min-height: 2rem;
+}
+.study-path input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 1rem;
+  height: 1rem;
+}
+.path-share {
+  display: grid;
+  gap: 0.45rem;
+}
+.path-share [role='status']:empty {
+  display: none;
+}
+.path-history ul {
+  margin-top: 0.75rem;
+}
+.path-history small {
+  display: block;
+  color: var(--muted-ink);
+}
+@media (max-width: 700px) {
+  .path-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+@media print {
+  body:has(.study-path) :is(.site-header, .site-footer, .skip-link),
+  .study-path
+    :is(
+      .page-heading p,
+      .path-builder,
+      .path-share,
+      .path-history,
+      .path-sheet .text-button,
+      .path-tasks label,
+      [role='status']
+    ) {
+    display: none;
+  }
+  .study-path {
+    width: 100%;
+    padding: 0;
+  }
+  .path-sheet {
+    display: block;
+  }
+  .path-excerpt {
+    border: 0;
+    background: transparent;
+    padding: 0 0 1rem;
+  }
+  .path-tasks li {
+    break-inside: avoid;
+  }
+  .path-tasks a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .path-tasks li::after {
+    content: '□ Đã xong';
+  }
+}
