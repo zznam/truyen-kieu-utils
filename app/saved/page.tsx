@@ -4,10 +4,19 @@ import Link from 'next/link'
 import { Bookmark, ArrowRight, Download, Search, X } from 'lucide-react'
 import { useLibrary } from '@/components/library-provider'
 import { PassageCard } from '@/components/passage-card'
-import { getPassage, normalize, passageText } from '@/lib/kieu'
+import { getPassage, normalize } from '@/lib/kieu'
+import { bookmarkText } from '@/lib/bookmark-exchange'
+import { downloadText } from '@/components/download-text'
+import { BookmarkImport } from '@/components/saved/bookmark-import'
+import { BookmarkSelection } from '@/components/saved/bookmark-selection'
+import './saved.css'
 export default function Saved() {
   const { library, ready } = useLibrary()
   const [query, setQuery] = useState('')
+  const [selecting, setSelecting] = useState(false)
+  const [picked, setPicked] = useState<number[]>([])
+  const selection = new Set(picked)
+  const selectedIds = library.saved.filter(id => selection.has(id))
   const searchInput = useRef<HTMLInputElement>(null)
   const term = normalize(query.trim())
   const passages = library.saved
@@ -20,15 +29,11 @@ export default function Saved() {
     searchInput.current?.focus()
   }
   function download() {
-    const data = library.saved.map(id => passageText(getPassage(id))).join('\n\n')
-    const url = URL.createObjectURL(
-      new Blob([`BỘ SƯU TẬP KIỀU\n\n${data}`], { type: 'text/plain;charset=utf-8' })
+    downloadText(
+      bookmarkText(library.saved),
+      'nhung-cau-kieu-da-luu.txt',
+      'text/plain;charset=utf-8'
     )
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'nhung-cau-kieu-da-luu.txt'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   return (
     <div className="shell page-content saved-page">
@@ -40,6 +45,7 @@ export default function Saved() {
           Biên soạn tuyển tập từ dấu trang <ArrowRight size={16} />
         </Link>
       </header>
+      {ready && <BookmarkImport />}
       {!ready ? (
         <p role="status">Đang mở bộ sưu tập…</p>
       ) : library.saved.length ? (
@@ -64,13 +70,54 @@ export default function Saved() {
               <Download size={17} />
               Tải bộ sưu tập ({library.saved.length})
             </button>
+            <button
+              className="button secondary"
+              aria-pressed={selecting}
+              onClick={() => {
+                setSelecting(!selecting)
+                setPicked([])
+              }}
+            >
+              {selecting ? 'Kết thúc chọn đoạn' : 'Chọn đoạn để chia sẻ'}
+            </button>
           </div>
+          {selecting && (
+            <BookmarkSelection
+              ids={selectedIds}
+              hasVisible={passages.length > 0}
+              selectVisible={() =>
+                setPicked(previous => [
+                  ...new Set([...previous, ...passages.map(pair => pair[0].id)]),
+                ])
+              }
+              clear={() => setPicked([])}
+            />
+          )}
           <p className="muted small" role="status">
             {passages.length} / {library.saved.length} đoạn thơ
           </p>
           <div className="collection-grid">
             {passages.map(pair => (
-              <PassageCard key={pair[0].id} passage={pair} />
+              <PassageCard key={pair[0].id} passage={pair}>
+                {selecting && (
+                  <label className="bookmark-pick">
+                    <input
+                      type="checkbox"
+                      checked={selection.has(pair[0].id)}
+                      onChange={event => {
+                        const checked = event.target.checked
+                        const id = pair[0].id
+                        setPicked(previous =>
+                          checked
+                            ? [...new Set([...previous, id])]
+                            : previous.filter(other => other !== id)
+                        )
+                      }}
+                    />{' '}
+                    Chọn đoạn dòng {pair[0].id}
+                  </label>
+                )}
+              </PassageCard>
             ))}
           </div>
           {!passages.length && (

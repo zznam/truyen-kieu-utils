@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { useLocalStore } from '@/hooks/use-local-store'
 import {
@@ -54,6 +55,9 @@ export function RecitationDesk() {
       <header className="page-heading">
         <h1>Sân tập ngâm Kiều</h1>
         <p>Chia vai, đặt nhịp rồi đọc Truyện Kiều của Nguyễn Du theo máy nhắc lời.</p>
+        <Link className="text-link" href="/adaptation">
+          Viết kịch bản chuyển thể ↗
+        </Link>
       </header>
       {ready && !storageAvailable && (
         <p role="status">

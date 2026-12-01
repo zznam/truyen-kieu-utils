@@ -1,0 +1,76 @@
+.bookmark-import,
+.bookmark-selection {
+  margin-block: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  padding: 1rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.bookmark-import summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bookmark-import summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+.bookmark-import-controls,
+.bookmark-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+.bookmark-import-controls,
+.bookmark-import section,
+.bookmark-selection > * + * {
+  margin-top: 0.75rem;
+}
+.bookmark-import-controls label,
+.bookmark-selection label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.bookmark-import input,
+.bookmark-selection input {
+  max-width: 100%;
+  width: 100%;
+}
+.bookmark-import ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-block: 0.75rem;
+}
+.bookmark-import li {
+  padding-block: 0.3rem;
+}
+.bookmark-import li a {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.bookmark-import li small {
+  display: block;
+  color: var(--muted-ink);
+}
+.bookmark-import h2,
+.bookmark-selection h2 {
+  font-size: 1.2rem;
+}
+.bookmark-pick {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 0.6rem;
+}
+.bookmark-pick input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--green);
+}
+.bookmark-import p:empty {
+  display: none;
+}

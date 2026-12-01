@@ -189,6 +189,9 @@ export function ReadingWorkspace() {
             ['/lexicon', 'Lập mục từ trong đoạn'],
             ['/sources', 'Gắn đoạn với tài liệu tham khảo'],
             ['/study-path', 'Soạn lộ trình cho đoạn'],
+            ['/word-patterns', 'Tra mẫu từ trong đoạn'],
+            ['/rubrics', 'Đánh giá bài đọc về đoạn'],
+            ['/adaptation', 'Chuyển đoạn thành cảnh diễn'],
           ].map(([href, label]) => (
             <Link
               key={href}

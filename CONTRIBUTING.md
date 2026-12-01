@@ -31,6 +31,8 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Essay evidence and reading schedules                        | `lib/essay.ts`, `lib/reading-plan.ts`                                                         |
 | Corpus prosody and word senses                              | `lib/prosody.ts`, `lib/lexicon.ts`, `lib/lexicon-source.ts`                                   |
 | Bibliographic sources and excerpt study paths               | `lib/bibliography.ts`, `lib/study-path.ts`                                                    |
+| Corpus word patterns, anonymous assessments and scripts     | `lib/word-patterns.ts`, `lib/rubric.ts`, `lib/adaptation.ts`                                  |
+| Bookmark exchange and edition-safe collection imports       | `lib/bookmark-exchange.ts`, `components/saved/`                                               |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 
 ## Make changes easy to follow

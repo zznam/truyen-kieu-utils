@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
 import { downloadText } from '@/components/download-text'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -50,6 +51,13 @@ export function ResearchDesk() {
   const store = useLocalStore(SHELF_KEY, emptyShelf, parseShelf)
   const result = useMemo(() => searchCorpus(applied), [applied])
   const hits = useMemo(() => sortedHits(result.hits, sort), [result, sort])
+  // Distribution bins span all eligible source positions, including lines without a hit.
+  const firstBin = result.bins[0]
+  const lastBin = result.bins.at(-1)
+  const patternsLink =
+    (applied.from || applied.to) && firstBin && lastBin
+      ? `/word-patterns?from=${firstBin.from}&to=${lastBin.to}`
+      : '/word-patterns'
   function apply(query: ResearchQuery) {
     const problem = queryIssue(query)
     setIssue(problem)
@@ -81,6 +89,9 @@ export function ResearchDesk() {
           Tìm từng tiếng, đối chiếu hai cụm và lưu dẫn chứng từ bản Truyện Kiều của Nguyễn Du trong
           ứng dụng.
         </p>
+        <Link className="text-link" href={patternsLink}>
+          Khảo sát các mẫu từ lặp ↗
+        </Link>
       </header>
       <div className="research-layout">
         <aside>

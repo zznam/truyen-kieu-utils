@@ -10,6 +10,15 @@ export const activities = {
   recitation: ['Tập ngâm đoạn thơ', 'Chọn chỗ lấy hơi và thử một lượt ngâm thành tiếng.'],
   sources: ['Tra tài liệu tham khảo', 'Gắn một tài liệu đã đọc với những dòng thơ liên quan.'],
   essay: ['Viết lời lập luận', 'Dùng câu thơ trong đoạn làm dẫn chứng cho một luận điểm.'],
+  'word-patterns': [
+    'Khảo sát mẫu từ',
+    'Tìm một cụm lặp hoặc một tiếng thường đi cùng từ đang xét.',
+  ],
+  rubrics: ['Đánh giá bài đọc', 'Chọn tiêu chí và ghi nhận dẫn chứng cho nhận xét của mình.'],
+  adaptation: [
+    'Chuyển thể đoạn thơ',
+    'Viết một cảnh diễn rồi ghi lại quyết định chuyển thể từ nguyên tác.',
+  ],
 } as const
 
 export type Activity = keyof typeof activities

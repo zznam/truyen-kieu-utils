@@ -35,7 +35,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
-- **Bàn học Kiều** on the home page opens sixteen tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
+- **Bàn học Kiều** on the home page opens nineteen tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
   - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
   - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
   - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
@@ -55,6 +55,11 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
   - [Personal lexicon](docs/LEXICON.md) at `/lexicon` for distinguishing attested spellings, comparing senses and publishing a glossary with cited examples.
   - [Bibliography desk](docs/BIBLIOGRAPHY.md) at `/sources` for comparing editions, recording quotations and locators, and exporting references as text or RIS.
   - [Shareable study paths](docs/STUDY-PATH.md) at `/study-path` for sending a class through an ordered sequence of tools with the same excerpt, a printable activity sheet and individual progress.
+- Three study tools and the saved collection add 71 capabilities:
+  - [Word patterns](docs/WORD-PATTERNS.md) at `/word-patterns` for discovering recurring phrases, comparing their distribution in two passages, and examining their neighboring words.
+  - [Assessment rubrics](docs/RUBRICS.md) at `/rubrics` for scoring anonymous work samples on weighted criteria, comparing two marking passes and issuing individual feedback.
+  - [Stage adaptations](docs/ADAPTATION.md) at `/adaptation` for turning a passage into scenes, writing dialogue and stage directions, and printing a script or one actor’s cues.
+  - [Bookmark exchange](docs/BOOKMARK-EXCHANGE.md) at `/saved` for sharing selected passages, downloading attributed excerpts and restoring bookmarks from another browser.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -86,6 +91,8 @@ The atlas, translation studio, rehearsal tool and reading circle each use their 
 The reading calendar, annotation notebook, collation dossiers and essay desk use separate browser stores. Their reading-room links contain the public source range. Calendar exports omit session notes. Annotation exchange files include the selected layer’s comments, and editable essays include the writer’s revision assignments. Consult each feature inventory for the contents of its public and editable exports.
 
 Prosody pins, lexicon entries, bibliographies and study-path checklists are stored separately in this browser. Shareable study paths carry only edition line IDs and activity choices. Lexicon and bibliography backups include private research material. You can select a glossary or bibliographic export when preparing material for others.
+
+Word-pattern analysis uses the bundled edition. Assessment and adaptation projects use independent browser stores. Editable backups include private teacher or writer notes. Learner reports, performance scripts and actor cue sheets have separate exports. Bookmark links and files carry edition references, and opening one previews the proposed additions before modifying the collection.
 
 ## Optional AI configuration
 

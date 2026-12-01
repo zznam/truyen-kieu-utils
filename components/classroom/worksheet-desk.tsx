@@ -124,6 +124,19 @@ export function WorksheetDesk() {
                     <div className="classroom-answer">
                       <strong>{q.open ? 'Tiêu chí' : 'Đáp án'}</strong>
                       <p>{q.answer}</p>
+                      <Link
+                        className="text-link classroom-controls"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={
+                          '/rubrics?from=' +
+                          q.source[0].id +
+                          '&to=' +
+                          q.source[q.source.length - 1].id
+                        }
+                      >
+                        Chấm bài theo tiêu chí ↗
+                      </Link>
                     </div>
                   ) : (
                     ruled && (
