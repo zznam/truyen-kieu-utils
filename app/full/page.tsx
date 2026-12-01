@@ -3,6 +3,8 @@
 import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import './quote-finder.css'
 import { Search, ArrowLeft, ArrowRight, Bookmark, X, BookOpen, Sparkles } from 'lucide-react'
 import { verses, PAGE_SIZE, searchVerses, getPassage, normalize } from '@/lib/kieu'
 import { useLibrary } from '@/components/library-provider'
@@ -16,6 +18,10 @@ import {
 } from '@/components/ui/dialog'
 import { Interpretation } from '@/components/interpretation'
 import { ReadingQuest } from '@/components/reading-quest'
+
+const QuoteFinder = dynamic(() => import('@/components/reader/quote-finder'), {
+  loading: () => <p role="status">Đang mở công cụ dò trích dẫn…</p>,
+})
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const displayText = text.normalize('NFC')
@@ -38,6 +44,7 @@ function Reader() {
   const deferredQuery = useDeferredValue(query)
   const [page, setPage] = useState(0)
   const [jump, setJump] = useState('')
+  const [openedFinder, setOpenedFinder] = useState(false)
   const [jumpRequest, setJumpRequest] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [highlight, setHighlight] = useState<number | null>(null)
@@ -220,6 +227,15 @@ function Reader() {
               )}
             </div>
           </div>
+          <details
+            className="reader-quote-finder"
+            onToggle={e => {
+              if (e.currentTarget.open) setOpenedFinder(true)
+            }}
+          >
+            <summary>Dò nguồn một đoạn trích</summary>
+            {openedFinder && <QuoteFinder />}
+          </details>
           <div className="reader-meta" aria-live="polite">
             <span>
               {deferredQuery.trim()

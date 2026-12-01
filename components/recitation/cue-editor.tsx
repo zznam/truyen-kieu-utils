@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { excerpt } from '@/lib/reading-room'
 import { Button } from '@/components/ui/button'
 import { useSuggestedExcerpt } from '@/hooks/use-suggested-excerpt'
 import { downloadText } from '@/components/download-text'
@@ -25,6 +27,7 @@ export function CueEditor({ sheet, change, ready }: Props) {
   const [from, setFrom] = useState(() => (suggestion ? String(suggestion.start) : ''))
   const [to, setTo] = useState(() => (suggestion ? String(suggestion.end) : ''))
   const [notice, setNotice] = useState('')
+  const captionRange = { start: Number(from), end: Number(to || from) }
   function edit(id: number, patch: Partial<Omit<Cue, 'id'>>) {
     change(previous => ({
       ...previous,
@@ -81,6 +84,14 @@ export function CueEditor({ sheet, change, ready }: Props) {
         </label>
         <Button type="submit">Thêm đoạn</Button>
       </form>
+      {excerpt(captionRange).length > 0 && (
+        <Link
+          className="text-link"
+          href={`/captions?from=${captionRange.start}&to=${captionRange.end}`}
+        >
+          Soạn phụ đề cho đoạn đã chọn
+        </Link>
+      )}
       <p role="status">{notice}</p>
       <div className="rec-inline">
         <span>

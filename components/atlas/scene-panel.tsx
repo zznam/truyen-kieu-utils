@@ -40,6 +40,9 @@ export function SceneCard({ scene }: { scene: Scene }) {
         >
           Mở đoạn trong phòng đọc
         </Link>
+        <Link className="text-link" href={`/motifs?from=${scene.id}&to=${scene.end}`}>
+          Ghi mô-típ của cảnh
+        </Link>
       </div>
     </div>
   )

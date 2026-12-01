@@ -9,6 +9,7 @@ import {
   PATH_HISTORY_LIMIT,
   pathUrl,
   readPathQuery,
+  studyPresets,
   type StudyPath,
 } from '../lib/study-path'
 
@@ -71,4 +72,13 @@ test('history rejects invalid or foreign ticks and retains at most 30 recently m
   assert.equal(book.records.length, PATH_HISTORY_LIMIT)
   assert.equal(book.records.at(-1)?.path.start, 2)
   assert.equal(parsePathBook({ ...book, records: [book.records[0], book.records[0]] }), null)
+})
+
+test('both performance and motif itineraries retain all three destinations and the chosen source range', () => {
+  for (const steps of [studyPresets.performance, studyPresets.motif]) {
+    const path: StudyPath = { start: 129, end: 130, steps }
+    assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)
+  }
+  assert.deepEqual(studyPresets.performance, ['recitation', 'captions', 'cloze'])
+  assert.deepEqual(studyPresets.motif, ['motifs', 'marginalia', 'essay'])
 })
