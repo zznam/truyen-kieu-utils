@@ -157,6 +157,14 @@ export function WorksheetDesk() {
                         >
                           Soạn phiếu ra khỏi lớp ↗
                         </Link>
+                        <Link
+                          className="text-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={`/peer-review?from=${q.source[0].id}&to=${q.source[q.source.length - 1].id}`}
+                        >
+                          Giao bài góp ý cho bạn đọc ↗
+                        </Link>
                       </div>
                     </div>
                   ) : (

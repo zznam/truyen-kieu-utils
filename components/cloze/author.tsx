@@ -214,6 +214,14 @@ export function Author({
               >
                 Đọc đoạn trong ngữ cảnh
               </Link>
+              <Link
+                className="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={`/crosswords?from=${selected.start}&to=${selected.end}`}
+              >
+                Soạn ô chữ từ đoạn này ↗
+              </Link>
             </div>
             <p>Chọn một tiếng để tạo ô khuyết. Chọn lại để giữ tiếng ấy trong đề.</p>
             {excerpt(selected).map(line => (

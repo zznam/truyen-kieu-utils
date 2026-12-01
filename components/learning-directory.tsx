@@ -117,6 +117,17 @@ const tools = [
     'Xưởng thơ lược chữ Kiều',
     'Tạo bài thơ mới bằng cách giữ lại những tiếng đã chọn trong nguyên tác.',
   ],
+  [
+    '/facsimiles',
+    'Bàn đối chiếu ảnh bản Kiều',
+    'Gắn vùng trên ảnh trang sách với những dòng thơ trong bản đang đọc.',
+  ],
+  ['/crosswords', 'Ô chữ Truyện Kiều', 'Soạn và giải ô chữ từ những tiếng có trong đoạn thơ.'],
+  [
+    '/peer-review',
+    'Góp ý bài đọc ẩn danh',
+    'Phân công bạn đọc góp ý, đối chiếu dẫn chứng và trả nhận xét cho người viết.',
+  ],
 ]
 const pathsByActivity = {
   'Đọc và tìm hiểu': [
@@ -131,6 +142,7 @@ const pathsByActivity = {
     '/narrative-time',
     '/ebooks',
     '/character-web',
+    '/facsimiles',
   ],
   'Viết và biên tập': [
     '/workshop',
@@ -149,6 +161,8 @@ const pathsByActivity = {
     '/cloze',
     '/jigsaw',
     '/exit-tickets',
+    '/crosswords',
+    '/peer-review',
   ],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation', '/captions'],
 }

@@ -29,6 +29,9 @@ const destinations = [
   ['/character-web', 'Mạng nhân vật Kiều'],
   ['/exit-tickets', 'Phiếu ra khỏi lớp'],
   ['/erasure', 'Xưởng thơ lược chữ Kiều'],
+  ['/facsimiles', 'Bàn đối chiếu ảnh bản Kiều'],
+  ['/crosswords', 'Ô chữ Truyện Kiều'],
+  ['/peer-review', 'Góp ý bài đọc ẩn danh'],
 ]
 
 // Small groups also exercise a cold local development server, which compiles routes on demand.
@@ -127,6 +130,9 @@ test('study tool handoffs carry the selected edition references', async ({ page 
     ['Nối nhân vật bằng dẫn chứng trong đoạn', 'character-web'],
     ['Soạn phiếu ra khỏi lớp từ đoạn', 'exit-tickets'],
     ['Lược chữ thành bài thơ mới', 'erasure'],
+    ['Đối chiếu đoạn với ảnh trang sách', 'facsimiles'],
+    ['Soạn ô chữ từ đoạn thơ', 'crosswords'],
+    ['Giao đoạn cho nhóm góp ý', 'peer-review'],
   ]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute(
       'href',
@@ -160,6 +166,10 @@ test('an atlas scene, worksheet source and rehearsal range open the correspondin
   await expect(firstQuestion.getByRole('link', { name: /Soạn phiếu ra khỏi lớp/ })).toHaveAttribute(
     'href',
     rubricUrl!.replace('/rubrics', '/exit-tickets')
+  )
+  await expect(firstQuestion.getByRole('link', { name: /Giao bài góp ý/ })).toHaveAttribute(
+    'href',
+    rubricUrl!.replace('/rubrics', '/peer-review')
   )
   await page.goto('/recitation?from=129&to=130')
   await expect(page.getByRole('link', { name: 'Soạn phụ đề cho đoạn đã chọn' })).toHaveAttribute(

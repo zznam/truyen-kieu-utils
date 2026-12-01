@@ -37,7 +37,7 @@ export function risLibrary(sources: Source[]) {
         const lines = [
           ['TY', types[m.kind]],
           ['TI', m.title],
-          ['AU', m.author],
+          ...m.author.split('; ').map(author => ['AU', author]),
           ['PY', m.year],
           [m.kind === 'article' ? 'JO' : 'PB', m.venue],
           [m.kind === 'article' ? 'M1' : 'ET', m.edition],

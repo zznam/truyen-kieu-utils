@@ -201,6 +201,9 @@ export function ReadingWorkspace() {
             ['/character-web', 'Nối nhân vật bằng dẫn chứng trong đoạn'],
             ['/exit-tickets', 'Soạn phiếu ra khỏi lớp từ đoạn'],
             ['/erasure', 'Lược chữ thành bài thơ mới'],
+            ['/facsimiles', 'Đối chiếu đoạn với ảnh trang sách'],
+            ['/crosswords', 'Soạn ô chữ từ đoạn thơ'],
+            ['/peer-review', 'Giao đoạn cho nhóm góp ý'],
           ].map(([href, label]) => (
             <Link
               key={href}

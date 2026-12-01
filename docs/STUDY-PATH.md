@@ -22,3 +22,5 @@ Studying a performance can start from the **Ngâm và ôn lại** sequence, whic
 A path can also send the same range to the classroom jigsaw, narrative-time notebook or offline edition builder. Pupil assignments, timeline interpretations and ebook settings belong to their individual tools.
 
 The activity picker includes character relationships, erasure poetry and exit tickets. Each receives the selected passage. A shared path includes the activity names and line numbers. Teachers exchange pupil tickets separately.
+
+Paths also accept the facsimile desk, source-based crosswords, and peer review. Opening a step sends the selected line range. Images, answers and classroom assignments stay with their respective tools.

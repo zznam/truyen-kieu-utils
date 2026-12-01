@@ -92,6 +92,15 @@ test('new in-class and creative activities round-trip through a shareable study 
   assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)
 })
 
+test('image evidence, crossword and peer review paths retain the combined line', () => {
+  const path: StudyPath = {
+    start: 129,
+    end: 129,
+    steps: ['facsimiles', 'crosswords', 'peer-review'],
+  }
+  assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)
+})
+
 test('the expert lesson, story chronology and offline edition can share an exact source range', () => {
   const path: StudyPath = { start: 129, end: 130, steps: ['jigsaw', 'narrative-time', 'ebooks'] }
   assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -61,6 +62,14 @@ function DossierDesk({ d, edit }: { d: Dossier; edit: Edit }) {
         <p>
           Nguyễn Du, Truyện Kiều · dòng {d.start}–{d.end} theo bản trong ứng dụng
         </p>
+        <Link
+          className="text-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={`/facsimiles?from=${d.start}&to=${d.end}`}
+        >
+          Đối chiếu đoạn nền với ảnh trang sách ↗
+        </Link>
       </header>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList aria-label="Công việc khảo dị">
