@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import type { Verse } from '@/lib/kieu'
 import {
@@ -14,6 +14,8 @@ import {
   type Layer,
   type Mark,
 } from '@/lib/marginalia'
+
+type Draft = Pick<Mark, 'first' | 'last' | 'category' | 'note'>
 
 export function AnnotationEditor({
   line,
@@ -35,20 +37,16 @@ export function AnnotationEditor({
   onJump: (anchor: Anchor) => void
 }) {
   const original = initial && 'layer' in initial ? initial : null
-  const [first, setFirst] = useState(initial?.first ?? 0)
-  const [last, setLast] = useState(initial?.last ?? 0)
-  const [category, setCategory] = useState<Category>(original?.category ?? 'image')
-  const [note, setNote] = useState(original?.note ?? '')
+  const [draft, setDraft] = useState<Draft>({
+    first: initial?.first ?? 0,
+    last: initial?.last ?? 0,
+    category: original?.category ?? 'image',
+    note: original?.note ?? '',
+  })
+  const { first, last, category, note } = draft
   const [occurrences, setOccurrences] = useState<Anchor[] | null>(null)
   const [occurrencePage, setOccurrencePage] = useState(0)
   const [message, setMessage] = useState('')
-  const dirty = original
-    ? first !== original.first ||
-      last !== original.last ||
-      category !== original.category ||
-      note !== original.note
-    : !!note
-  useEffect(() => onDirty(dirty), [onDirty, dirty])
   const tokens = sourceWords(line.text)
   const anchor = { line: line.id, first, last }
   const quote = anchoredText(anchor)
@@ -62,9 +60,20 @@ export function AnnotationEditor({
   const duplicate = marks.some(
     m => markKey(m) === markKey(activeMark) && (!original || markKey(m) !== markKey(original))
   )
+  function changeDraft(patch: Partial<Draft>) {
+    const next = { ...draft, ...patch }
+    setDraft(next)
+    onDirty(
+      original
+        ? next.first !== original.first ||
+            next.last !== original.last ||
+            next.category !== original.category ||
+            next.note !== original.note
+        : !!next.note
+    )
+  }
   function chooseSpan(start: number, end: number) {
-    setFirst(start)
-    setLast(end)
+    changeDraft({ first: start, last: end })
     setOccurrences(null)
     setMessage('')
   }
@@ -75,7 +84,7 @@ export function AnnotationEditor({
     }
     if (original) onCancel()
     else {
-      setNote('')
+      changeDraft({ note: '' })
       setMessage('Đã lưu chú giải vào lớp ' + layer + '.')
     }
   }
@@ -133,7 +142,10 @@ export function AnnotationEditor({
       </div>
       <label>
         Nhãn chú giải
-        <select value={category} onChange={e => setCategory(e.target.value as Category)}>
+        <select
+          value={category}
+          onChange={e => changeDraft({ category: e.target.value as Category })}
+        >
           {Object.entries(categories).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
@@ -143,7 +155,12 @@ export function AnnotationEditor({
       </label>
       <label>
         Lời chú giải
-        <textarea rows={3} value={note} maxLength={1200} onChange={e => setNote(e.target.value)} />
+        <textarea
+          rows={3}
+          value={note}
+          maxLength={1200}
+          onChange={e => changeDraft({ note: e.target.value })}
+        />
       </label>
       <div className="margin-row">
         <button className="button primary" onClick={submit} disabled={duplicate}>

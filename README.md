@@ -36,7 +36,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Poetry arcade (`/play/arcade`): ten new learning games, an optional no-hint contract, focus view, combos and reward-free targeted retries.
 - Reading quests (`/full`) and spaced practice (`/play/mastery`): explicitly confirm pages read, complete pause-aware focus sessions, and revisit learned lines across different days to build mastery.
 - Personal flashcard studio (`/play/studio`), evidence-based expeditions (`/play/expeditions`) and an eight-mechanic challenge arena (`/play/arena`): [54 additional features](GAMIFICATION-EXPANSION.md) for self-directed learning and close reading.
-- **Bàn học Kiều** on the home page opens twenty-eight tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
+- **Bàn học Kiều** on the home page opens thirty-one tools, searchable by purpose and Vietnamese wording. The first four offer 126 documented capabilities:
   - [Corpus research desk](docs/RESEARCH.md) at `/research` for comparing Vietnamese words, inspecting distribution across the poem and keeping cited evidence.
   - [Personal anthologies](docs/ANTHOLOGIES.md) at `/anthologies` for arranging and annotating passages, presenting collections and printing attributed reader editions.
   - [Original verse notebook](docs/WORKSHOP.md) at `/workshop` for writing lục bát, checking syllables and written rhymes, and comparing saved drafts.
@@ -75,6 +75,11 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
   - [Exit tickets](docs/EXIT-TICKETS.md) at `/exit-tickets` gives pupils an offline form and helps teachers review cited responses and plan the following lesson.
   - [Erasure poetry](docs/ERASURE.md) at `/erasure` turns selected words from the original passage into a poem and compares two versions side by side.
   - [Two-sided verse cards](docs/EBOOKS.md#two-sided-paper-cards) in `/ebooks` produces printable recall, source-location and close-reading cards for the selected passages.
+- Three study tools and the bibliography importer add 67 capabilities for source work and classroom practice.
+  - [Facsimile alignment](docs/FACSIMILES.md) at `/facsimiles` connects regions of a local page image to the original verse and lets a reader follow them in reading order.
+  - [Source-based crosswords](docs/CROSSWORDS.md) at `/crosswords` builds interlocking clues from the poem. Each cell holds one Vietnamese syllable, including its tone marks.
+  - [Blind peer review](docs/PEER-REVIEW.md) at `/peer-review` distributes cited readings for review and lets a teacher release approved feedback to each writer.
+  - [RIS import](docs/BIBLIOGRAPHY.md#importing-a-ris-bibliography) at `/sources` previews a reference file, identifies duplicates and adds selected records to the private catalog.
 - Optional server-side Gemini interpretation with validated inputs, timeouts and useful unavailable/error states.
 
 ## Data and privacy
@@ -116,6 +121,8 @@ Caption timing stays in the tab. Export the editable project before leaving and 
 Jigsaw classrooms stay in the current tab and can be saved to a private class file. Narrative-time notebooks use their own versioned browser store. Offline editions contain original verse and attribution. A reader can explicitly add an anthology’s preface and chapter headings when publishing it.
 
 Character networks and saved erasure drafts have separate versioned stores. Teachers can download their exit-ticket project before closing the tab. Pupil forms and verse-card print sheets open offline. The teacher’s aggregate report contains prompt totals and cited line counts; individual answers and teaching notes belong to the private backup.
+
+Facsimile images are opened locally. To reopen an alignment, choose the original image again. The public manifest includes its fingerprint and the selected source regions. A peer-review round stays in the teacher’s tab until saved to a private backup. Crossword creator drafts and learner progress use separate local stores. A pupil crossword includes its source references, which can be used to recover the answers.
 
 ## Optional AI configuration
 

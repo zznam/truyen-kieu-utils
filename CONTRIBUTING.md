@@ -41,6 +41,10 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Cited character relationships and graph comparisons         | `lib/character-web.ts`, `lib/character-web-graph.ts`                                          |
 | Anonymous classroom exit tickets                            | `lib/exit-ticket.ts`, `lib/exit-ticket-handout.ts`                                            |
 | Source-based erasure poetry and saved variants              | `lib/erasure.ts`, `components/erasure/`                                                       |
+| Facsimile geometry, page identity and manifests             | `lib/facsimile.ts`, `lib/facsimile-image.ts`, `components/facsimiles/`                        |
+| Source-based crossword construction and play                | `lib/crossword.ts`, `lib/crossword-grid.ts`, `components/crosswords/`                         |
+| Blind peer-review assignments and offline forms             | `lib/peer-review.ts`, `lib/peer-review-form.ts`, `components/peer-review/`                    |
+| Public RIS catalog import                                   | `lib/bibliography-import.ts`, `components/sources/ris-import.tsx`                             |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 | Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 

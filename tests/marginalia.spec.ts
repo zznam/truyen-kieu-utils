@@ -76,3 +76,36 @@ test('selecting the same line and declining a move preserve an unsaved reading',
   await expect(draft).toHaveValue('Đang viết về thời gian')
   await expect(page.getByRole('link', { name: 'Nguyên tác · dòng 1' })).toBeVisible()
 })
+
+test('saving clears the discard guard immediately while an unsaved note still guards the layer switch', async ({
+  page,
+}) => {
+  await page.goto('/marginalia?from=2&to=3')
+  const layer = page.getByRole('combobox', { name: 'Lớp đang viết' })
+  const note = page.getByRole('textbox', { name: 'Lời chú giải' })
+  const save = page.getByRole('button', { name: 'Ghi vào lớp A' })
+  const confirmations: string[] = []
+  page.on('dialog', async dialog => {
+    confirmations.push(dialog.message())
+    await dialog.dismiss()
+  })
+  await note.fill('Đã ghi vào lớp A')
+  // Send both native controls in one turn, without a Playwright wait between actions.
+  await layer.evaluate(
+    (field, button) => {
+      const select = field as HTMLSelectElement
+      const submit = button as HTMLButtonElement
+      submit.click()
+      select.value = 'B'
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    },
+    await save.elementHandle()
+  )
+  await expect(layer).toHaveValue('B')
+  expect(confirmations).toEqual([])
+  await note.fill('Bản B đang viết')
+  await layer.selectOption('A')
+  await expect(layer).toHaveValue('B')
+  await expect(note).toHaveValue('Bản B đang viết')
+  expect(confirmations).toEqual(['Bỏ thay đổi chưa lưu trong chú giải đang viết?'])
+})

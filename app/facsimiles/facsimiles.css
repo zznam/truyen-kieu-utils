@@ -1,0 +1,158 @@
+.fa-desk {
+  max-width: 1200px;
+  padding-bottom: 60px;
+}
+.fa-head,
+.fa-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.fa-head {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 1.5rem;
+}
+.fa-head svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-top: 0.5rem;
+  color: var(--clay);
+}
+.fa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.5fr);
+  gap: 1rem;
+  align-items: start;
+  border: 0;
+  padding: 0;
+}
+.fa-stack,
+.fa-card,
+.fa-card label,
+.fa-card article,
+.fa-pair {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+.fa-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.fa-card h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+.fa-card h3 {
+  font-size: 1.1rem;
+}
+.fa-card label {
+  gap: 0.25rem;
+}
+.fa-card input,
+.fa-card textarea,
+.fa-card select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.3rem;
+}
+.fa-card fieldset {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+}
+.fa-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fa-desk .button,
+.fa-card summary {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  cursor: pointer;
+  justify-self: start;
+}
+.fa-card summary {
+  align-content: center;
+  font-weight: 600;
+}
+.fa-scroll {
+  width: 100%;
+  min-width: 0;
+  max-height: 64vh;
+  overflow: auto;
+  background: var(--soft);
+  outline-offset: 2px;
+}
+.fa-image {
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+.fa-draw {
+  touch-action: none;
+  cursor: crosshair;
+}
+.fa-zone rect {
+  fill: #00838e35;
+  stroke: #006c74;
+  stroke-width: 3px;
+  cursor: pointer;
+}
+.fa-draw .fa-zone {
+  pointer-events: none;
+}
+.fa-selected rect {
+  fill: #ff9a3833;
+  stroke: #a43e00;
+  stroke-width: 4px;
+}
+.fa-pending {
+  fill: none;
+  stroke: #f20084;
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+}
+.fa-index {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0;
+}
+.fa-index [aria-pressed='true'] {
+  outline: 2px solid var(--green);
+}
+.fa-empty {
+  min-height: 180px;
+  align-content: center;
+  background: var(--soft);
+  color: var(--ink);
+}
+.fa-card blockquote {
+  font: 1.08rem/1.55 var(--serif);
+  padding-left: 0.8rem;
+  border-inline-start: 3px solid var(--clay);
+}
+@media (max-width: 760px) {
+  .fa-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fa-head svg {
+    width: 25px;
+  }
+  .fa-stack {
+    min-width: 0;
+  }
+}

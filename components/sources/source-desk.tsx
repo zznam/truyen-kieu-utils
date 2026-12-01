@@ -26,6 +26,7 @@ import {
 } from '@/lib/bibliography'
 import { referenceLine, risLibrary } from '@/lib/bibliography-export'
 import type { SlipDraft } from './evidence-cards'
+import { RisImport } from './ris-import'
 import { CatalogForm } from './catalog-form'
 import { SourceRecord } from './source-record'
 
@@ -198,6 +199,7 @@ export function SourceDesk() {
             ))}
             {!!state.sources.length && !matches.length && <p>Không có nguồn phù hợp với bộ lọc.</p>}
           </section>
+          <RisImport sources={state.sources} ready={ready} update={update} />
           <section className="bs-panel">
             <h2>Xuất tủ sách</h2>
             <p>Xuất thông tin thư mục của {matches.length} nguồn đang lọc.</p>

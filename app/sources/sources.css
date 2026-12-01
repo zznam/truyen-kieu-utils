@@ -152,3 +152,21 @@
     width: 100%;
   }
 }
+.bs-ris-rows {
+  margin-block: 0.75rem;
+  padding-inline-start: 1.25rem;
+  max-height: 24rem;
+  overflow: auto;
+}
+.bs-ris-rows li {
+  margin-block: 0.75rem;
+}
+.bs-ris-rows label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.bs-ris-rows p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}

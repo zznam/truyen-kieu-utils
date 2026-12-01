@@ -43,6 +43,12 @@ export const activities = {
     'Chọn một dòng thơ và ghi lại điều đã hiểu hoặc còn băn khoăn.',
   ],
   erasure: ['Viết thơ lược chữ', 'Giữ lại những tiếng trong nguyên tác để lập một bài thơ mới.'],
+  facsimiles: [
+    'Đối chiếu ảnh bản',
+    'Khoanh vùng trên ảnh trang sách và nối với dòng thơ tương ứng.',
+  ],
+  crosswords: ['Giải ô chữ từ thơ', 'Tìm các tiếng trong nguyên tác để soạn hoặc giải ô chữ.'],
+  'peer-review': ['Góp ý cho bạn đọc', 'Đọc bài được giao và viết góp ý dựa trên một dòng thơ.'],
 } as const
 
 export type Activity = keyof typeof activities
