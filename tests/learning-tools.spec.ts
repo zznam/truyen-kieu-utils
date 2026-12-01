@@ -17,6 +17,9 @@ const destinations = [
   ['/lexicon', 'Sổ tay từ Kiều'],
   ['/sources', 'Tủ sách tham khảo'],
   ['/study-path', 'Lộ trình đọc một đoạn Kiều'],
+  ['/word-patterns', 'Mẫu từ trong Kiều'],
+  ['/rubrics', 'Bảng tiêu chí đọc Kiều'],
+  ['/adaptation', 'Xưởng chuyển thể Kiều'],
 ]
 
 for (const width of [320, 768, 1280]) {
@@ -70,11 +73,40 @@ test('readers can narrow the learning directory by activity and Vietnamese searc
   await page.goto('/#cong-cu')
   const directory = page.locator('#cong-cu')
   await directory.getByRole('combobox', { name: 'Hoạt động' }).selectOption('Viết và biên tập')
-  await expect(directory.getByRole('link')).toHaveCount(4)
+  await expect(directory.getByRole('link')).toHaveCount(5)
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('di ban')
   await expect(directory.getByRole('link')).toHaveAttribute('href', '/collation')
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('12345')
   await expect(directory.getByRole('status')).toContainText('Chưa tìm thấy')
   await directory.getByRole('button', { name: 'Xóa bộ lọc' }).click()
   await expect(directory.getByRole('link')).toHaveCount(destinations.length)
+})
+
+test('study tool handoffs carry the selected edition references', async ({ page }) => {
+  await page.goto('/research?from=129&to=132')
+  await expect(page.getByRole('link', { name: /Khảo sát các mẫu từ lặp/ })).toHaveAttribute(
+    'href',
+    '/word-patterns?from=129&to=132'
+  )
+  await page.goto('/classroom')
+  await page.getByRole('button', { name: 'Hướng dẫn chấm' }).click()
+  const question = page.locator('.classroom-paper li').first()
+  const source = await question.getByRole('link', { name: /^Dòng / }).innerText()
+  const [from, to] = source.replace('Dòng ', '').split('–')
+  await expect(question.getByRole('link', { name: /Chấm bài theo tiêu chí/ })).toHaveAttribute(
+    'href',
+    '/rubrics?from=' + from + '&to=' + to
+  )
+  await page.goto('/reading-room?from=129&to=129')
+  await page.getByText('Dùng đoạn dòng 129–129 cho hoạt động khác').click()
+  for (const [name, route] of [
+    ['Tra mẫu từ trong đoạn', 'word-patterns'],
+    ['Đánh giá bài đọc về đoạn', 'rubrics'],
+    ['Chuyển đoạn thành cảnh diễn', 'adaptation'],
+  ]) {
+    await expect(page.getByRole('link', { name })).toHaveAttribute(
+      'href',
+      '/' + route + '?from=129&to=129'
+    )
+  }
 })

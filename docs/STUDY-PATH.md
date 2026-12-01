@@ -14,3 +14,5 @@ A study path keeps a group working on the same edition excerpt across different 
 | 8   | Print a clean classroom handout with the excerpt, attribution, task prompts and blank checkboxes.                                                 |
 
 The versioned `kieu-study-path-v1` browser store keeps the most recent 30 marked paths. If persistence is unavailable, the current checklist works in memory. Learners mark their own progress. A study link carries neither completion records nor the contents of any tool’s private notebook.
+
+The activity picker also includes word-pattern analysis, stage adaptation and rubric assessment. Each opens the path’s original passage range.

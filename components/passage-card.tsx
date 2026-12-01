@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Bookmark, Check, Copy, ArrowUpRight, Link2 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { passageText, type Verse } from '@/lib/kieu'
 import { useLibrary } from './library-provider'
@@ -60,7 +60,15 @@ export function PassageActions({
     </div>
   )
 }
-export function PassageCard({ passage, label }: { passage: Verse[]; label?: string }) {
+export function PassageCard({
+  passage,
+  label,
+  children,
+}: {
+  passage: Verse[]
+  label?: string
+  children?: ReactNode
+}) {
   return (
     <article className="passage-card">
       <div className="eyebrow">{label || `DÒNG ${passage.map(verse => verse.id).join('–')}`}</div>
@@ -70,6 +78,7 @@ export function PassageCard({ passage, label }: { passage: Verse[]; label?: stri
         ))}
       </blockquote>
       <PassageActions passage={passage} />
+      {children}
     </article>
   )
 }

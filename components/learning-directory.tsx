@@ -65,11 +65,34 @@ const tools = [
     'Lộ trình đọc một đoạn Kiều',
     'Xếp hoạt động theo đoạn thơ và chia sẻ trình tự học với bạn đọc.',
   ],
+  [
+    '/word-patterns',
+    'Mẫu từ trong Kiều',
+    'Tìm cụm từ lặp, khảo sát những tiếng thường đi cùng và so sánh hai đoạn thơ.',
+  ],
+  [
+    '/rubrics',
+    'Bảng tiêu chí đọc Kiều',
+    'Lập thang đánh giá, đối chiếu hai lượt chấm và soạn phản hồi cho người học.',
+  ],
+  [
+    '/adaptation',
+    'Xưởng chuyển thể Kiều',
+    'Chuyển đoạn thơ thành cảnh diễn với nhân vật, lời thoại và chỉ dẫn sân khấu.',
+  ],
 ]
 const pathsByActivity = {
-  'Đọc và tìm hiểu': ['/research', '/atlas', '/marginalia', '/prosody', '/lexicon', '/sources'],
-  'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay'],
-  'Chuẩn bị cho lớp': ['/classroom', '/anthologies', '/reading-circle', '/study-path'],
+  'Đọc và tìm hiểu': [
+    '/research',
+    '/atlas',
+    '/marginalia',
+    '/prosody',
+    '/lexicon',
+    '/sources',
+    '/word-patterns',
+  ],
+  'Viết và biên tập': ['/workshop', '/translation', '/collation', '/essay', '/adaptation'],
+  'Chuẩn bị cho lớp': ['/classroom', '/anthologies', '/reading-circle', '/study-path', '/rubrics'],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation'],
 }
 type Activity = keyof typeof pathsByActivity | ''

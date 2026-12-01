@@ -45,6 +45,19 @@ test('completion is idempotent and specific to both the passage and activity ord
   assert.deepEqual(first.records[0].done, ['essay'])
 })
 
+test('new classroom tools and existing saved paths share the same stable source-link format', () => {
+  const path: StudyPath = {
+    start: 129,
+    end: 130,
+    steps: ['word-patterns', 'adaptation', 'rubrics'],
+  }
+  assert.deepEqual(readPathQuery(pathUrl(path).split('?')[1]), path)
+  assert.deepEqual(readPathQuery('from=129&to=130&steps=prosody,lexicon'), {
+    ...path,
+    steps: ['prosody', 'lexicon'],
+  })
+})
+
 test('history rejects invalid or foreign ticks and retains at most 30 recently marked paths', () => {
   assert.equal(parsePathBook({ version: 2, records: [] }), null)
   assert.equal(
