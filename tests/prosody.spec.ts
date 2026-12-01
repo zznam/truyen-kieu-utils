@@ -76,9 +76,11 @@ test('a narrow screen can investigate the unsplit line and validate unavailable 
   await expect(page.getByText('Bộ ghim đang dùng bộ nhớ của phiên này.')).toBeVisible()
   await page.getByLabel('Số dòng bản nhập').fill('9999')
   await page.getByRole('button', { name: 'Chọn dòng' }).click()
-  await expect(page.getByRole('alert')).toHaveText('Số dòng này không có trong bản văn.')
+  await expect(page.getByRole('tabpanel', { name: 'Soi dòng thơ' }).getByRole('alert')).toHaveText(
+    'Số dòng này không có trong bản văn.'
+  )
   await page.getByRole('tab', { name: 'Tra mẫu thanh' }).click()
-  await page.getByLabel('Độ dài', { exact: true }).selectOption('other')
+  await page.getByRole('combobox', { name: 'Độ dài', exact: true }).selectOption('other')
   await page.getByRole('button', { name: 'Tra mẫu', exact: true }).click()
   await page.getByRole('button', { name: 'Soi dòng 129' }).click()
   await expect(

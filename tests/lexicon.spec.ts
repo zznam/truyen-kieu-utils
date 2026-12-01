@@ -78,6 +78,13 @@ test('verification preserves a definition edited by a second tab before storage 
   page,
   context,
 }) => {
+  // Register before hydration. Window storage events target the window itself,
+  // so an already-installed store listener could otherwise observe the edit first.
+  await page.addInitScript(() => {
+    window.addEventListener('storage', event => {
+      if (event.key === 'kieu-personal-lexicon-v1') event.stopImmediatePropagation()
+    })
+  })
   await page.goto('/lexicon')
   await page.getByRole('button', { name: 'Lập mục “tài” từ dòng 2' }).click()
   await page.getByLabel('Lời giải cho nghĩa mới').fill('Cách đọc ở thẻ đầu')
@@ -86,32 +93,27 @@ test('verification preserves a definition edited by a second tab before storage 
   const other = await context.newPage()
   try {
     await other.goto('/lexicon')
-    await expect(other.getByLabel('Lời giải nghĩa', { exact: true })).toHaveValue(
+    await expect(other.getByRole('textbox', { name: 'Lời giải nghĩa', exact: true })).toHaveValue(
       'Cách đọc ở thẻ đầu'
     )
-    // Delay the notification, as can happen when a background tab resumes.
-    // The foregrounded writer must re-read storage before approving this draft.
-    await page.evaluate(() =>
-      window.addEventListener('storage', event => event.stopImmediatePropagation(), {
-        capture: true,
-      })
-    )
-    await other.getByLabel('Lời giải nghĩa', { exact: true }).fill('Cách đọc đã sửa ở thẻ hai')
-    await expect(page.getByLabel('Lời giải nghĩa', { exact: true })).toHaveValue(
+    await other
+      .getByRole('textbox', { name: 'Lời giải nghĩa', exact: true })
+      .fill('Cách đọc đã sửa ở thẻ hai')
+    await expect(page.getByRole('textbox', { name: 'Lời giải nghĩa', exact: true })).toHaveValue(
       'Cách đọc ở thẻ đầu'
     )
     await page.getByRole('button', { name: 'Xác nhận đã đối chứng' }).click()
     await expect(
       page.getByText('Nghĩa hoặc dẫn chứng đã thay đổi ở thẻ khác. Hãy đọc lại trước khi xác nhận.')
     ).toBeVisible()
-    await expect(page.getByLabel('Lời giải nghĩa', { exact: true })).toHaveValue(
+    await expect(page.getByRole('textbox', { name: 'Lời giải nghĩa', exact: true })).toHaveValue(
       'Cách đọc đã sửa ở thẻ hai'
     )
     await expect(page.getByRole('article', { name: 'Nghĩa 1', exact: true })).toContainText(
       'Tạm giải'
     )
     await page.reload()
-    await expect(page.getByLabel('Lời giải nghĩa', { exact: true })).toHaveValue(
+    await expect(page.getByRole('textbox', { name: 'Lời giải nghĩa', exact: true })).toHaveValue(
       'Cách đọc đã sửa ở thẻ hai'
     )
     await expect(page.getByRole('button', { name: 'Xác nhận đã đối chứng' })).toBeEnabled()
