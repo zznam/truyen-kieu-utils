@@ -12,6 +12,7 @@ import {
   type TermExplanation,
 } from '@/lib/kieu-explanations'
 import { notesForLine } from '@/lib/kieu-notes'
+import { SaveExplanation } from './notebook-provider'
 
 export function PlainCard({
   entry,
@@ -88,6 +89,9 @@ export function PlainCard({
                       <strong>Điển tích.</strong> {term.allusion}
                     </dd>
                   )}
+                  <dd>
+                    <SaveExplanation id={`term:${term.id}`} label={term.phrase} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -95,6 +99,10 @@ export function PlainCard({
         </div>
       </div>
       <div className="explanation-actions">
+        <SaveExplanation
+          id={`passage:${entry.first}`}
+          label={`đoạn ${entry.first}–${entry.last}`}
+        />
         {detailed ? (
           <>
             <Link href={`/reading-room?from=${entry.first}&to=${entry.last}`}>

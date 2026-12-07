@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { historicalCitation, historicalEdition, type HistoricalNote } from '@/lib/kieu-notes'
+import { SaveExplanation } from './notebook-provider'
 
 export function HistoricalCard({ note }: { note: HistoricalNote }) {
   async function copyCitation() {
@@ -27,6 +28,7 @@ export function HistoricalCard({ note }: { note: HistoricalNote }) {
         {note.line !== null && <Link href={`/full?line=${note.line}`}>Đọc dòng {note.line}</Link>}
         <a href={`${historicalEdition.url}#cite_note-${note.number}`}>Xem chú thích gốc</a>
         <Link href={`/explanations?note=${note.number}`}>Liên kết đến mục</Link>
+        <SaveExplanation id={`historical:${note.number}`} label={`chú thích ${note.number}`} />
         <button className="text-button" onClick={copyCitation}>
           Sao chép trích dẫn
         </button>

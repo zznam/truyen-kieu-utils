@@ -105,3 +105,34 @@
 .explanation-card details ul {
   margin-block-start: 0.5rem;
 }
+
+.explanation-save[aria-disabled='true'] {
+  color: var(--muted-ink);
+  cursor: default;
+}
+
+.explanation-prompt {
+  white-space: pre-line;
+}
+
+.explanation-file {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.explanation-file input {
+  width: 100%;
+}
+
+.explanation-memo {
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-block-start: 0.75rem;
+}
+
+@media (max-width: 460px) {
+  .explanation-memo {
+    grid-template-columns: 1fr;
+  }
+}
