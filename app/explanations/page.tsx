@@ -5,7 +5,8 @@ import './explanations.css'
 
 export const metadata: Metadata = {
   title: 'Giải nghĩa Truyện Kiều',
-  description: 'Tra từ khó và chú thích của Trương Vĩnh Ký trong bản in Truyện Kiều năm 1911.',
+  description:
+    'Tra từ khó, đọc diễn nghĩa tiếng Việt hiện đại và đối chiếu chú thích của Trương Vĩnh Ký năm 1911.',
 }
 
 export default function ExplanationsPage() {

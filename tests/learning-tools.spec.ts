@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const destinations = [
+  ['/explanations', 'Giải nghĩa Truyện Kiều'],
   ['/research', 'Bàn tra cứu Kiều'],
   ['/anthologies', 'Tuyển tập của tôi'],
   ['/workshop', 'Sổ viết lục bát'],

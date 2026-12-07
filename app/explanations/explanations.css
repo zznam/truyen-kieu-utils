@@ -70,3 +70,38 @@
 .explanation-stack button:disabled {
   opacity: 0.6;
 }
+
+.explanation-views a[aria-current] {
+  color: hsl(var(--primary));
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.explanation-parallel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1rem;
+}
+
+.explanation-parallel h4,
+.explanation-terms dt {
+  font-weight: 700;
+}
+
+.explanation-terms > div + div {
+  margin-block-start: 0.75rem;
+}
+
+.explanation-active-line {
+  background: hsl(var(--muted));
+  font-weight: 700;
+}
+
+.explanation-card summary {
+  cursor: pointer;
+}
+
+.explanation-card details ul {
+  margin-block-start: 0.5rem;
+}
