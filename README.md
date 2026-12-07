@@ -22,6 +22,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Self-hosted Noto Serif and Noto Sans with Vietnamese glyph coverage and real italics; no external font service is needed at runtime or build time.
 - Paginated reader with accent-insensitive Vietnamese search, exact line lookup, four text sizes, and a remembered reading position. Search links retain the query and result page when copied or reloaded.
 - Browser-local passage bookmarks, collections searchable by text or source line, text export, copy and direct source links. Either line of a couplet resolves to one saved passage.
+- [Giải nghĩa Truyện Kiều](docs/EXPLANATIONS.md) at `/explanations` provides attributed historical footnotes, word lookup and a downloadable database.
 - A daily passage based on the reader’s local calendar date.
 - Phòng đọc (`/reading-room`): [14 close-reading additions](READING-ROOM.md), including custom excerpts, context, focus view, guided reading, memorization, written recall, Vietnamese read-aloud, comparison, word concordance and a private notebook with validated backup recovery.
 - Topic discovery with Vietnamese words matched without conflating tones.
