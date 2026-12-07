@@ -5,7 +5,11 @@ import { ArrowUpRight } from 'lucide-react'
 import { normalize } from '@/lib/kieu'
 
 const tools = [
-  ['/explanations', 'Giải nghĩa Truyện Kiều', 'Tra từ khó và chú giải trong bản in năm 1911.'],
+  [
+    '/explanations',
+    'Giải nghĩa Truyện Kiều',
+    'Tra từ khó, đọc diễn nghĩa câu thơ và đối chiếu chú giải bản 1911.',
+  ],
   ['/research', 'Bàn tra cứu Kiều', 'Đối chiếu từ ngữ và tìm dẫn chứng trong nguyên tác.'],
   [
     '/anthologies',

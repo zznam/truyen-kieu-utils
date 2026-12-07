@@ -18,7 +18,7 @@ test('opens a footnote from the reader and returns to its actual edition line', 
 })
 
 test('searches the historical words and handles unaligned and empty matches', async ({ page }) => {
-  await page.goto('/explanations')
+  await page.goto('/explanations?view=archive')
   const search = page.getByRole('searchbox', { name: 'Từ, cụm từ hoặc số chú thích' })
   await search.fill('be dau')
   await page.getByLabel('Tìm trong').selectOption('verse')
@@ -36,7 +36,7 @@ test('searches the historical words and handles unaligned and empty matches', as
 
 test('downloads the archive and keeps original attribution at mobile width', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/explanations?line=15')
+  await page.goto('/explanations?view=archive&line=15')
   await expect(page.getByRole('heading', { name: 'Dòng 15 · bản trong ứng dụng' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Chú thích 7', exact: true })).toBeVisible()
   await expect(page.getByText('Trương Vĩnh Ký', { exact: false }).last()).toBeVisible()
@@ -44,4 +44,39 @@ test('downloads the archive and keeps original attribution at mobile width', asy
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Tải toàn bộ chú giải JSON' }).click()
   expect((await download).suggestedFilename()).toBe('chu-giai-kieu-1911.json')
+})
+
+test('reads a curated verse, opens its context and switches to the same historical line', async ({
+  page,
+}) => {
+  await page.goto('/explanations?line=3')
+  const passage = page
+    .locator('article')
+    .filter({ has: page.getByRole('heading', { name: 'Lời mở đầu: tài và mệnh' }) })
+  await expect(passage.getByText('Trong đời người', { exact: false })).toBeVisible()
+  await expect(passage.getByText('Cách nói gợi hình ảnh biển xanh', { exact: false })).toBeVisible()
+  await expect(passage.getByText('Lạ gì bỉ sắc tư phong', { exact: false })).toHaveCount(0)
+  await passage.getByRole('button', { name: 'Mở rộng ngữ cảnh' }).click()
+  await expect(passage.getByText('Lạ gì bỉ sắc tư phong', { exact: false })).toBeVisible()
+  await page.getByRole('checkbox', { name: 'Chỉ hiện đoạn kết thúc ở hoặc trước dòng 3' }).check()
+  await expect(passage).toHaveCount(0)
+  await page.getByRole('link', { name: 'Chú giải bản 1911' }).click()
+  await expect(page.getByRole('heading', { name: 'Chú thích 3', exact: true })).toBeVisible()
+})
+
+test('finds a classical allusion and exports its original passage and prose explanation', async ({
+  page,
+}) => {
+  await page.goto('/explanations')
+  await page.getByRole('searchbox', { name: 'Tìm từ, điển tích hoặc câu' }).fill('trang chu')
+  await page.getByLabel('Xem nội dung').selectOption('allusion')
+  await expect(page.getByRole('link', { name: 'hồ điệp · đọc dòng 3203' })).toBeVisible()
+  await page.getByRole('link', { name: 'Mở diễn nghĩa đoạn 3203–3215' }).click()
+  await expect(page.getByRole('link', { name: 'Đọc kỹ trong Phòng đọc' })).toHaveAttribute(
+    'href',
+    '/reading-room?from=3203&to=3215'
+  )
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải đoạn và diễn nghĩa' }).click()
+  expect((await download).suggestedFilename()).toBe('dien-nghia-kieu-3203.txt')
 })

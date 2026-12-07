@@ -28,6 +28,7 @@ for (const route of [
   '/reading-plan',
   '/collation',
   '/essay',
+  '/explanations',
   '/atlas',
   '/translation',
   '/recitation',

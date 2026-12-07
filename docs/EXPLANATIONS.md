@@ -26,3 +26,25 @@ Open [Giải nghĩa Truyện Kiều](/explanations) from Bàn học Kiều or fr
 The footnotes are by **Trương Vĩnh Ký** and come from [Kim, Vân, Kiều truyện (1911), Wikisource revision 206466](https://vi.wikisource.org/w/index.php?oldid=206466). The historical edition is marked public domain on [the scanned edition’s source page](https://vi.wikisource.org/wiki/Tập_tin:Kim_Van_Kieu_truyen_Truong_Vinh_Ky.pdf). The snapshot flattens markup and whitespace. It preserves historical spellings and reflects the pinned Wikisource transcription.
 
 Recreate the snapshot with `python3 scripts/download-kieu-notes.py`. The script verifies the published revision and continuous footnote numbering. The app keeps the verse corpus intact and attaches historical notes only where a unique line matches after case, punctuation and hyphenation normalization. The comparison preserves tone. There are 246 matched notes. All 698 remain searchable by their own edition wording, including notes without a unique match. The imported explanations reflect their period and may use unfamiliar or dated wording.
+
+## Modern Vietnamese explanations · 17 features
+
+19. Read an editorial plain-Vietnamese paraphrase for any of 27 selected passages.
+20. Look up 90 difficult phrases in the context of their original line.
+21. Study classical allusions with a brief account of their origin or image.
+22. Compare original verse and plain prose in a parallel layout.
+23. Expand the original by two nearby lines on each side where the edition allows.
+24. Search original verse, paraphrase, term and allusion text without accents.
+25. Focus results on difficult words, passage paraphrases or allusions.
+26. Filter explanations by one of three parts of the story.
+27. Set a line limit to hide passages that disclose later events.
+28. Focus modern and historical explanations on the same line and keep that line when switching sources.
+29. Read a short explanation and the couplet's glossary terms in the full reader dialogue.
+30. Follow term-level links back to the exact source verse.
+31. Open a nearby curated explanation when the requested line falls outside the selection.
+32. Share a modern passage by URL and step through adjacent curated passages.
+33. Follow an attributed parallel reading through to Phòng đọc with the same range.
+34. Copy or download the original, modern explanation and glossary with a citation.
+35. Cross-reference modern explanations with links to independently attributed 1911 footnotes.
+
+Modern explanations cover selected passages from the beginning, middle and end of the poem. They are editorial readings keyed to the app edition. The historical notes retain the 1911 wording and attribution.

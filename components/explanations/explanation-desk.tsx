@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { downloadText } from '@/components/download-text'
-import { verses } from '@/lib/kieu'
+import { appVersesById } from '@/lib/kieu-explanations'
 import {
   historicalArchiveJSON,
   historicalCitation,
@@ -16,18 +16,51 @@ import {
   type ArchiveField,
 } from '@/lib/kieu-notes'
 import { HistoricalCard } from './historical-card'
+import { PlainReading } from './plain-reading'
 
 const PAGE_LENGTH = 12
-const versesById = new Map(verses.map(verse => [verse.id, verse]))
 
 export function ExplanationDesk() {
   const params = useSearchParams()
+  const lineId = params.get('line')
+  const line = appVersesById.get(Number(lineId))
+  const number = params.get('note')
+  const archive = params.get('view') === 'archive' || number !== null
+  const lineQuery = line ? `line=${line.id}` : ''
   return (
-    <HistoricalArchive
-      key={params.toString()}
-      lineId={params.get('line')}
-      number={params.get('note')}
-    />
+    <main className="shell page-content explanation-desk">
+      <header className="explanation-heading">
+        <Link className="text-button" href="/full">
+          Đọc Truyện Kiều
+        </Link>
+        <h1>Giải nghĩa Truyện Kiều</h1>
+        <p>Đọc diễn nghĩa tiếng Việt hiện đại và đối chiếu chú thích của Trương Vĩnh Ký.</p>
+      </header>
+      <nav className="explanation-actions explanation-views" aria-label="Nguồn giải nghĩa">
+        <Link
+          aria-current={!archive ? 'page' : undefined}
+          href={lineQuery ? `/explanations?${lineQuery}` : '/explanations'}
+        >
+          Diễn nghĩa hiện đại
+        </Link>
+        <Link
+          aria-current={archive ? 'page' : undefined}
+          href={`/explanations?view=archive${lineQuery ? `&${lineQuery}` : ''}`}
+        >
+          Chú giải bản 1911
+        </Link>
+      </nav>
+      {archive ? (
+        <HistoricalArchive key={params.toString()} lineId={lineId} number={number} />
+      ) : (
+        <PlainReading
+          key={params.toString()}
+          lineId={lineId}
+          entryId={params.get('entry')}
+          initialQuery={params.get('q') ?? ''}
+        />
+      )}
+    </main>
   )
 }
 
@@ -37,7 +70,7 @@ function HistoricalArchive({ lineId, number }: { lineId: string | null; number: 
   const [alignment, setAlignment] = useState<ArchiveAlignment>('all')
   const [descending, setDescending] = useState(false)
   const [page, setPage] = useState(0)
-  const line = versesById.get(Number(lineId))
+  const line = appVersesById.get(Number(lineId))
   const selected = historicalNote(Number(number))
   const invalidLink = (lineId !== null && !line) || (number !== null && !selected)
   const matches = searchHistoricalNotes({ query, field, alignment, line: line?.id ?? null })
@@ -60,15 +93,7 @@ function HistoricalArchive({ lineId, number }: { lineId: string | null; number: 
   }
 
   return (
-    <main className="shell page-content explanation-desk">
-      <header className="explanation-heading">
-        <Link className="text-button" href="/full">
-          Đọc Truyện Kiều
-        </Link>
-        <h1>Giải nghĩa Truyện Kiều</h1>
-        <p>Tra từ khó trong câu thơ và đọc chú giải từ bản Trương Vĩnh Ký năm 1911.</p>
-      </header>
-
+    <>
       {invalidLink && (
         <p role="status">
           Không tìm thấy dòng hoặc chú thích trong liên kết. Bạn có thể tra cứu bên dưới.
@@ -80,7 +105,7 @@ function HistoricalArchive({ lineId, number }: { lineId: string | null; number: 
           <blockquote>{line.text}</blockquote>
           <div className="explanation-actions">
             <Link href={`/full?line=${line.id}`}>Về dòng {line.id}</Link>
-            <Link href="/explanations">Tra toàn bộ kho</Link>
+            <Link href="/explanations?view=archive">Tra toàn bộ kho</Link>
           </div>
         </section>
       )}
@@ -88,7 +113,7 @@ function HistoricalArchive({ lineId, number }: { lineId: string | null; number: 
         <h2 id="history-title">Chú giải lịch sử</h2>
         {selected ? (
           <>
-            <Link href="/explanations">Về danh mục chú giải</Link>
+            <Link href="/explanations?view=archive">Về danh mục chú giải</Link>
             <HistoricalCard note={selected} />
             <nav className="explanation-actions" aria-label="Các chú thích liền kề">
               {historicalNote(selected.number - 1) && (
@@ -223,6 +248,6 @@ function HistoricalArchive({ lineId, number }: { lineId: string | null; number: 
           </button>
         </div>
       </section>
-    </main>
+    </>
   )
 }
