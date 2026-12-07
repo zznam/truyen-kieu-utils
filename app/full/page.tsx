@@ -23,6 +23,10 @@ const QuoteFinder = dynamic(() => import('@/components/reader/quote-finder'), {
   loading: () => <p role="status">Đang mở công cụ dò trích dẫn…</p>,
 })
 
+const PassageNotes = dynamic(() => import('@/components/explanations/passage-notes'), {
+  loading: () => <p role="status">Đang mở chú giải…</p>,
+})
+
 function Highlight({ text, query }: { text: string; query: string }) {
   const displayText = text.normalize('NFC')
   const term = normalize(query.trim())
@@ -194,6 +198,9 @@ function Reader() {
               ))}
             </select>
           </div>
+          <Link className="text-button" href="/explanations">
+            Tra từ khó và chú giải
+          </Link>
           <div className="sidebar-tip">
             <Bookmark size={18} />
             <p>Chạm vào câu thơ để lưu, sao chép hoặc tìm hiểu thêm.</p>
@@ -354,7 +361,13 @@ function Reader() {
             <p>Đọc trong ngữ cảnh để cảm nhận trọn vẹn câu thơ.</p>
           </div>
           {selected !== null && (
-            <Interpretation key={selected} text={passage.map(verse => verse.text).join('\n')} />
+            <>
+              <Link className="text-button" href={`/explanations?line=${selected}`}>
+                Giải nghĩa dòng {selected}
+              </Link>
+              <PassageNotes lines={passage.map(verse => verse.id)} />
+              <Interpretation key={selected} text={passage.map(verse => verse.text).join('\n')} />
+            </>
           )}
         </DialogContent>
       </Dialog>
