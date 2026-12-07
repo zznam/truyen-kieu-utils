@@ -18,15 +18,19 @@ export function PlainCard({
   entry,
   terms,
   currentLine,
+  cutoff,
   detailed,
 }: {
   entry: PassageExplanation
   terms: TermExplanation[]
   currentLine?: number
+  cutoff?: number
   detailed: boolean
 }) {
   const [context, setContext] = useState(false)
-  const original = explanationVerses(entry, context)
+  const original = explanationVerses(entry, context).filter(
+    verse => cutoff === undefined || verse.id <= cutoff
+  )
   const notes = explanationVerses(entry).flatMap(verse => notesForLine(verse.id))
   async function copy() {
     try {

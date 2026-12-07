@@ -80,3 +80,11 @@ test('finds a classical allusion and exports its original passage and prose expl
   await page.getByRole('button', { name: 'Tải đoạn và diễn nghĩa' }).click()
   expect((await download).suggestedFilename()).toBe('dien-nghia-kieu-3203.txt')
 })
+
+test('expanding context respects the chosen line limit', async ({ page }) => {
+  await page.goto('/explanations')
+  await page.getByRole('textbox', { name: 'Chỉ xem đến dòng' }).fill('4')
+  await expect(page.getByText('1 đoạn có diễn nghĩa')).toBeVisible()
+  await page.getByRole('button', { name: 'Mở rộng ngữ cảnh' }).click()
+  await expect(page.getByText('Lạ gì bỉ sắc tư phong', { exact: false })).toHaveCount(0)
+})
