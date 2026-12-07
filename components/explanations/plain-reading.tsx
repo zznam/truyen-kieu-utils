@@ -163,6 +163,7 @@ export function PlainReading({
                   entry={entry}
                   terms={terms}
                   currentLine={line?.id}
+                  cutoff={cutoff}
                   detailed={!!line}
                 />
               ))}
