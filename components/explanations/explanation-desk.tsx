@@ -17,15 +17,26 @@ import {
 } from '@/lib/kieu-notes'
 import { HistoricalCard } from './historical-card'
 import { PlainReading } from './plain-reading'
+import { ExplanationNotebookView } from './explanation-notebook'
+import { NotebookProvider } from './notebook-provider'
 
 const PAGE_LENGTH = 12
 
 export function ExplanationDesk() {
+  return (
+    <NotebookProvider>
+      <Desk />
+    </NotebookProvider>
+  )
+}
+
+function Desk() {
   const params = useSearchParams()
   const lineId = params.get('line')
   const line = appVersesById.get(Number(lineId))
   const number = params.get('note')
-  const archive = params.get('view') === 'archive' || number !== null
+  const notebook = params.get('view') === 'notebook'
+  const archive = !notebook && (params.get('view') === 'archive' || number !== null)
   const lineQuery = line ? `line=${line.id}` : ''
   return (
     <main className="shell page-content explanation-desk">
@@ -38,7 +49,7 @@ export function ExplanationDesk() {
       </header>
       <nav className="explanation-actions explanation-views" aria-label="Nguồn giải nghĩa">
         <Link
-          aria-current={!archive ? 'page' : undefined}
+          aria-current={!archive && !notebook ? 'page' : undefined}
           href={lineQuery ? `/explanations?${lineQuery}` : '/explanations'}
         >
           Diễn nghĩa hiện đại
@@ -49,8 +60,13 @@ export function ExplanationDesk() {
         >
           Chú giải bản 1911
         </Link>
+        <Link aria-current={notebook ? 'page' : undefined} href="/explanations?view=notebook">
+          Sổ tự ôn
+        </Link>
       </nav>
-      {archive ? (
+      {notebook ? (
+        <ExplanationNotebookView />
+      ) : archive ? (
         <HistoricalArchive key={params.toString()} lineId={lineId} number={number} />
       ) : (
         <PlainReading

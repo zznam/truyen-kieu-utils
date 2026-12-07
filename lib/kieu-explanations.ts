@@ -13,8 +13,8 @@ export const explanations = plainReading.map(([first, last, title, plain, terms]
   title,
   plain,
   part: first < 573 ? 0 : first < 2739 ? 1 : 2,
-  terms: terms.map(([line, phrase, meaning, allusion], index) => ({
-    id: `${first}-${index + 1}`,
+  terms: terms.map(([line, phrase, meaning, allusion]) => ({
+    id: `${line}-${words(phrase.normalize('NFC').toLocaleLowerCase('vi')).join('-')}`,
     line,
     phrase,
     meaning,

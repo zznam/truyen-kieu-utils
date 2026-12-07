@@ -48,3 +48,23 @@ Recreate the snapshot with `python3 scripts/download-kieu-notes.py`. The script 
 35. Cross-reference modern explanations with links to independently attributed 1911 footnotes.
 
 Modern explanations cover selected passages from the beginning, middle and end of the poem. They are editorial readings keyed to the app edition. The historical notes retain the 1911 wording and attribution.
+
+## Private review notebook · 15 features
+
+36. Save individual glossary terms to the notebook.
+37. Save entire modern passage explanations.
+38. Save historical footnotes with their independent source references.
+39. Reopen an item in its source view from the notebook.
+40. Write and update a private memo for each saved item.
+41. Star important items and filter the notebook to starred items.
+42. Search saved terms, prose, historical notes and private memos without accents.
+43. Restrict the notebook to one kind of saved item.
+44. Sort the collection by save date, source line or review date.
+45. See due counts and filter to items that need review today.
+46. Start a recall session from the current selection and reveal answers one at a time.
+47. Rate recall, see session results and schedule another review using local calendar days.
+48. Remove a saved item with confirmation.
+49. Download a versioned JSON backup of the notebook.
+50. Preview and merge a validated backup, preserving existing notes and review dates.
+
+Sổ tự ôn lives in the current browser and works in memory if that browser blocks storage. A backup can contain private memos. The import stores missing items and keeps local records for duplicates.
