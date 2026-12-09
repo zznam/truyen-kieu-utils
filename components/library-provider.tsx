@@ -7,6 +7,7 @@ import {
   changeLibraryFontSize,
   changeLibraryProgress,
   emptyLibrary,
+  LIBRARY_STORAGE_KEY,
   parseLibrary,
   type Library,
 } from '@/lib/library'
@@ -14,7 +15,6 @@ import { useLocalStore } from '@/hooks/use-local-store'
 import { useGamification } from './gamification-provider'
 import { mergeBookmarks } from '@/lib/bookmark-exchange'
 
-const STORAGE_KEY = 'kieu-library-v1'
 export { parseLibrary } from '@/lib/library'
 const defaults = emptyLibrary()
 const LibraryContext = createContext<{
@@ -40,12 +40,12 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     ready,
     storageAvailable,
     update,
-  } = useLocalStore(STORAGE_KEY, emptyLibrary, parseLibrary)
+  } = useLocalStore(LIBRARY_STORAGE_KEY, emptyLibrary, parseLibrary)
   const savedAction = useRef(false)
   useEffect(() => {
     if (!ready) return
     try {
-      const raw = localStorage.getItem(STORAGE_KEY)
+      const raw = localStorage.getItem(LIBRARY_STORAGE_KEY)
       const normalized = parseLibrary(JSON.parse(raw || '{}'))
       if (raw !== JSON.stringify(normalized)) {
         // Repair older bookmark IDs once on hydration. update rereads current

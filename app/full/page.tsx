@@ -356,6 +356,14 @@ function Reader() {
             ))}
           </blockquote>
           <PassageActions passage={passage} onReadContext={() => setSelected(null)} />
+          {!!passage.length && (
+            <Link
+              className="text-button"
+              href={`/citations?from=${passage[0].id}&to=${passage[passage.length - 1].id}`}
+            >
+              Lập trích dẫn từ đoạn này
+            </Link>
+          )}
           <div className="dialog-note">
             <Sparkles size={18} />
             <p>Đọc trong ngữ cảnh để cảm nhận trọn vẹn câu thơ.</p>

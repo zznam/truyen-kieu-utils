@@ -45,6 +45,8 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Source-based crossword construction and play                | `lib/crossword.ts`, `lib/crossword-grid.ts`, `components/crosswords/`                         |
 | Blind peer-review assignments and offline forms             | `lib/peer-review.ts`, `lib/peer-review-form.ts`, `components/peer-review/`                    |
 | Public RIS catalog import                                   | `lib/bibliography-import.ts`, `components/sources/ris-import.tsx`                             |
+| Edition-checked citations and dialogue attribution          | `lib/citation-ledger.ts`, `lib/dialogue-annotation.ts`, `components/source-workspaces/`       |
+| Selected browser backups and restore                        | `lib/data-center.ts`, `lib/data-center-registry.ts`                                           |
 | Lẩy Kiều generation and optional Gemini requests            | `app/services/`, `app/api/`                                                                   |
 | Source-based poetry composition and saved drafts            | `lib/poetry-workshop.ts`, `components/poetry-workshop/`, `app/lay-kieu/workshop/`             |
 

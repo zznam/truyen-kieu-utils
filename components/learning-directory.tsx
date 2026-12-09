@@ -10,6 +10,17 @@ const tools = [
     'Giải nghĩa Truyện Kiều',
     'Tra từ khó, đọc diễn nghĩa câu thơ và đối chiếu chú giải bản 1911.',
   ],
+  [
+    '/citations',
+    'Sổ trích dẫn Kiều',
+    'Ghép nhiều đoạn thơ, so bản chép và xuất trích dẫn có nguồn.',
+  ],
+  ['/dialogue', 'Sổ lời thoại Kiều', 'Gán lời thơ cho từng vai và ghi cách gán khác để đối chiếu.'],
+  [
+    '/data-center',
+    'Kho dữ liệu của tôi',
+    'Sao lưu và chọn công cụ cần khôi phục trên một trình duyệt khác.',
+  ],
   ['/research', 'Bàn tra cứu Kiều', 'Đối chiếu từ ngữ và tìm dẫn chứng trong nguyên tác.'],
   [
     '/anthologies',
@@ -137,6 +148,7 @@ const tools = [
 const pathsByActivity = {
   'Đọc và tìm hiểu': [
     '/explanations',
+    '/dialogue',
     '/research',
     '/atlas',
     '/marginalia',
@@ -151,6 +163,7 @@ const pathsByActivity = {
     '/facsimiles',
   ],
   'Viết và biên tập': [
+    '/citations',
     '/workshop',
     '/translation',
     '/collation',
@@ -170,6 +183,7 @@ const pathsByActivity = {
     '/crosswords',
     '/peer-review',
   ],
+  'Sao lưu và khôi phục': ['/data-center'],
   'Lập lịch và tập đọc': ['/reading-plan', '/recitation', '/captions'],
 }
 type Activity = keyof typeof pathsByActivity | ''
