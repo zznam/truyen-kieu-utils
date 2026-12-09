@@ -4,7 +4,7 @@ Open the tools from **Bàn học Kiều**. Line numbers refer to the edition bun
 
 ## Citation ledger
 
-Build a quotation in [Sổ trích dẫn Kiều](/citations) or open the ledger from a passage in the full reader.
+Build a quotation in **Sổ trích dẫn Kiều** (`/citations`) or open the ledger from a passage in the full reader.
 
 1. Send the reader’s selected couplet or single line directly into a citation draft.
 2. Select an exact first and last source line for each excerpt.
@@ -31,7 +31,7 @@ The ledger stores saved entries in this browser. The pasted text is used in the 
 
 ## Dialogue notebook
 
-Open [Sổ lời thoại Kiều](/dialogue) to make and compare speaker assignments. A source handoff can prefill the project’s range.
+Open **Sổ lời thoại Kiều** (`/dialogue`) to make and compare speaker assignments. A source handoff can prefill the project’s range.
 
 1. Create a saved project for a range of up to 40 original lines.
 2. Find projects by title or by any cast member’s name.
@@ -58,7 +58,7 @@ Speaker assignments are a reader’s interpretation. Names and public attributio
 
 ## Browser data center
 
-Use [Kho dữ liệu của tôi](/data-center) to move browser-local work. The versioned JSON archive can contain private notes, study activity and settings. Keep it in a trusted location. Work held only in an open tab, uploaded audio and images, and the browser’s theme setting are outside the archive.
+Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. The versioned JSON archive can contain private notes, study activity and settings. Keep it in a trusted location. Work held only in an open tab, uploaded audio and images, and the browser’s theme setting are outside the archive.
 
 1. Inspect 36 registered stores across reading, writing, classroom and practice tools.
 2. Search by tool name, filter by activity group and show only populated stores.
