@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { downloadText } from '@/components/download-text'
+import { comparisonHref, comparisonLanding } from '@/lib/explanation-comparison'
 import { appVersesById } from '@/lib/kieu-explanations'
 import {
   historicalArchiveJSON,
@@ -19,6 +20,7 @@ import { HistoricalCard } from './historical-card'
 import { PlainReading } from './plain-reading'
 import { ExplanationNotebookView } from './explanation-notebook'
 import { NotebookProvider } from './notebook-provider'
+import { ComparisonDesk } from './comparison-desk'
 
 const PAGE_LENGTH = 12
 
@@ -36,7 +38,8 @@ function Desk() {
   const line = appVersesById.get(Number(lineId))
   const number = params.get('note')
   const notebook = params.get('view') === 'notebook'
-  const archive = !notebook && (params.get('view') === 'archive' || number !== null)
+  const compare = params.get('view') === 'compare'
+  const archive = !notebook && !compare && (params.get('view') === 'archive' || number !== null)
   const lineQuery = line ? `line=${line.id}` : ''
   return (
     <main className="shell page-content explanation-desk">
@@ -49,7 +52,7 @@ function Desk() {
       </header>
       <nav className="explanation-actions explanation-views" aria-label="Nguồn giải nghĩa">
         <Link
-          aria-current={!archive && !notebook ? 'page' : undefined}
+          aria-current={!archive && !notebook && !compare ? 'page' : undefined}
           href={lineQuery ? `/explanations?${lineQuery}` : '/explanations'}
         >
           Diễn nghĩa hiện đại
@@ -60,11 +63,26 @@ function Desk() {
         >
           Chú giải bản 1911
         </Link>
+        <Link
+          aria-current={compare ? 'page' : undefined}
+          href={comparisonHref(line ? { start: line.id, end: line.id } : undefined)}
+        >
+          Đối chiếu lời giải
+        </Link>
         <Link aria-current={notebook ? 'page' : undefined} href="/explanations?view=notebook">
           Sổ tự ôn
         </Link>
       </nav>
-      {notebook ? (
+      {compare ? (
+        <ComparisonDesk
+          key={params.toString()}
+          landing={comparisonLanding(
+            params.get('from'),
+            params.get('to'),
+            params.get('historical')
+          )}
+        />
+      ) : notebook ? (
         <ExplanationNotebookView />
       ) : archive ? (
         <HistoricalArchive key={params.toString()} lineId={lineId} number={number} />

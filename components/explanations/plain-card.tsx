@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { downloadText } from '@/components/download-text'
+import { comparisonHref } from '@/lib/explanation-comparison'
 import {
   explanationText,
   explanationVerses,
@@ -103,6 +104,7 @@ export function PlainCard({
           id={`passage:${entry.first}`}
           label={`đoạn ${entry.first}–${entry.last}`}
         />
+        <Link href={comparisonHref({ start: entry.first, end: entry.last })}>Đối chiếu đoạn</Link>
         {detailed ? (
           <>
             <Link href={`/reading-room?from=${entry.first}&to=${entry.last}`}>

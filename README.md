@@ -23,6 +23,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 - Paginated reader with accent-insensitive Vietnamese search, exact line lookup, four text sizes, and a remembered reading position. Search links retain the query and result page when copied or reloaded.
 - Browser-local passage bookmarks, collections searchable by text or source line, text export, copy and direct source links. Either line of a couplet resolves to one saved passage.
 - [Giải nghĩa Truyện Kiều](docs/EXPLANATIONS.md) at `/explanations` provides attributed historical footnotes, word lookup and a downloadable database.
+- [Explanation comparison](docs/EXPLANATIONS.md#explanation-comparison--20-improvements) lines up modern and 1911 readings against the imported edition. Readers can compare wording, build private evidence dossiers and publish attributed reports.
 - A daily passage based on the reader’s local calendar date.
 - Phòng đọc (`/reading-room`): [14 close-reading additions](READING-ROOM.md), including custom excerpts, context, focus view, guided reading, memorization, written recall, Vietnamese read-aloud, comparison, word concordance and a private notebook with validated backup recovery.
 - Topic discovery with Vietnamese words matched without conflating tones.

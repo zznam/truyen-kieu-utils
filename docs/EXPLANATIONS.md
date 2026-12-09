@@ -68,3 +68,30 @@ Modern explanations cover selected passages from the beginning, middle and end o
 50. Preview and merge a validated backup, preserving existing notes and review dates.
 
 Sổ tự ôn lives in the current browser and works in memory if that browser blocks storage. A backup can contain private memos. The import stores missing items and keeps local records for duplicates.
+
+## Explanation comparison · 20 improvements
+
+Open **Đối chiếu lời giải** from the explanations desk.
+
+51. Select any range of up to 40 lines from the imported edition.
+52. Start with the exact range of a curated modern explanation.
+53. Open a 1911 footnote directly in the comparison view. A uniquely matched note opens on its corresponding line.
+54. Read the original verse, the editorial paraphrase and glossary, and the historical commentary in parallel.
+55. Scan a coverage table for the number of modern and historical sources attached to every line.
+56. Filter to lines covered by both sources, one specified source, or neither source.
+57. Search for unmatched 1911 notes by wording or footnote number and inspect them outside the line table.
+58. Pin original lines, prose explanations, terms or footnotes as attributed evidence. Copy individual sources with their citations.
+59. Mark a source as background, as support for a reading, or as raising a question.
+60. Write a private comment on each pinned source.
+61. Reorder the evidence for a report or remove a source and its links to findings.
+62. Compare any two pinned sources side by side.
+63. Find shared and distinctive words with Vietnamese marks preserved or ignored. For a historical footnote, this comparison uses its original quoted verse.
+64. Keep up to twelve named dossiers and reopen the last active one from the comparison desk.
+65. Duplicate a dossier to develop an independent reading.
+66. Record findings, mark their verification status and cite one or more pinned sources for each.
+67. Audit unwritten or uncited findings, unused evidence, and historical notes without a unique line match.
+68. Share the current range as a URL and take the same excerpt into Phòng đọc.
+69. Download an attributed text report or a printable offline HTML edition. Choose whether to publish your findings with the evidence.
+70. Download a versioned private JSON dossier, preview a proposed import, and open it as a separate copy.
+
+The workspace stores dossiers in the browser. If storage is unavailable, the open workspace remains usable in memory. Range links carry two edition line numbers. Reports include the dossier title, evidence roles and attributions. Private evidence comments are included only in the JSON backup. A modern paraphrase can cover multiple lines. The table associates it with those lines as a passage-level explanation. Historical notes appear in the table where the 1911 verse has a unique match in the app edition.
