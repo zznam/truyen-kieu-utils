@@ -4,6 +4,9 @@ import { test, expect } from '@playwright/test'
 for (const route of [
   '/',
   '/full',
+  '/citations',
+  '/dialogue',
+  '/data-center',
   '/reading-room',
   '/prosody',
   '/lexicon',

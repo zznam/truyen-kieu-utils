@@ -1,5 +1,7 @@
 import { getPassage, verses } from './kieu'
 
+export const LIBRARY_STORAGE_KEY = 'kieu-library-v1'
+
 export type Library = { saved: number[]; progress: number; fontSize: number }
 const validIds = new Set(verses.map(verse => verse.id))
 const fontSizes = new Set([18, 22, 26, 30])
