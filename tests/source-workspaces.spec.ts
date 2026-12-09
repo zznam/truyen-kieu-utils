@@ -29,7 +29,7 @@ test('takes a reader selection into the citation ledger, checks a copy and expor
   await page.getByRole('searchbox', { name: 'Tìm trích dẫn' }).fill('de tu')
   const entry = page.getByRole('checkbox', { name: 'Lời mở đầu' })
   await entry.check()
-  await page.getByLabel('Định dạng xuất').selectOption('markdown')
+  await page.getByRole('combobox', { name: 'Định dạng xuất', exact: true }).selectOption('markdown')
   const downloaded = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Tải trích dẫn' }).click()
   const file = await downloaded
@@ -56,14 +56,24 @@ test('records uncertain speaker assignments, compares two readings, and download
     .filter({ has: page.getByRole('heading', { name: 'Gán lượt lời' }) })
     .last()
   await editor.getByLabel('Đến dòng').fill('2')
-  await editor.getByLabel('Vai nói', { exact: true }).selectOption({ label: 'Kiều' })
-  await editor.getByLabel('Vai nghe', { exact: true }).selectOption({ label: 'Vân' })
-  await editor.getByLabel('Vai nói theo cách đọc khác').selectOption({ label: 'Vân' })
-  await editor.getByLabel('Mức chắc chắn').selectOption('Còn tranh luận')
+  await editor
+    .getByRole('combobox', { name: 'Vai nói', exact: true })
+    .selectOption({ label: 'Kiều' })
+  await editor
+    .getByRole('combobox', { name: 'Vai nghe', exact: true })
+    .selectOption({ label: 'Vân' })
+  await editor
+    .getByRole('combobox', { name: 'Vai nói theo cách đọc khác', exact: true })
+    .selectOption({ label: 'Vân' })
+  await editor
+    .getByRole('combobox', { name: 'Mức chắc chắn', exact: true })
+    .selectOption('Còn tranh luận')
   await editor.getByLabel('Lý do gán lời').fill('Không đưa lời bình riêng vào bản gửi')
   await editor.getByRole('button', { name: 'Lưu lượt lời' }).click()
   await expect(page.getByText('4 dòng chưa gán · 1 lượt cần soát', { exact: false })).toBeVisible()
-  await page.getByLabel('Lọc theo vai nói hoặc nghe').selectOption({ label: 'Vân' })
+  await page
+    .getByRole('combobox', { name: 'Lọc theo vai nói hoặc nghe', exact: true })
+    .selectOption({ label: 'Vân' })
   const downloaded = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Tải lời theo vai' }).click()
   const file = await downloaded
@@ -72,9 +82,11 @@ test('records uncertain speaker assignments, compares two readings, and download
   expect(text).not.toContain('Không đưa lời bình riêng vào bản gửi')
   await page.getByRole('button', { name: 'Nhân bản cách đọc' }).click()
   await page.getByRole('button', { name: 'Sửa lượt', exact: true }).click()
-  await page.getByLabel('Vai nói', { exact: true }).selectOption({ label: 'Vân' })
+  await page.getByRole('combobox', { name: 'Vai nói', exact: true }).selectOption({ label: 'Vân' })
   await page.getByRole('button', { name: 'Lưu lượt lời' }).click()
-  await page.getByLabel('Bản dùng để so').selectOption({ label: 'Lời đoạn mở' })
+  await page
+    .getByRole('combobox', { name: 'Bản dùng để so', exact: true })
+    .selectOption({ label: 'Lời đoạn mở' })
   await expect(page.getByText('2 dòng khác nhau về vai nói trong 6 dòng.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Dòng 2', exact: true })).toHaveAttribute(
     'href',
