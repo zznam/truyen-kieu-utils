@@ -33,6 +33,9 @@ const destinations = [
   ['/facsimiles', 'Bàn đối chiếu ảnh bản Kiều'],
   ['/crosswords', 'Ô chữ Truyện Kiều'],
   ['/peer-review', 'Góp ý bài đọc ẩn danh'],
+  ['/citations', 'Sổ trích dẫn Kiều'],
+  ['/dialogue', 'Sổ lời thoại Kiều'],
+  ['/data-center', 'Kho dữ liệu của tôi'],
 ]
 
 // Small groups also exercise a cold local development server, which compiles routes on demand.
@@ -92,7 +95,11 @@ test('readers can narrow the learning directory by activity and Vietnamese searc
   await page.goto('/#cong-cu')
   const directory = page.locator('#cong-cu')
   await directory.getByRole('combobox', { name: 'Hoạt động' }).selectOption('Viết và biên tập')
-  await expect(directory.getByRole('link')).toHaveCount(6)
+  await expect(directory.getByRole('link')).toHaveCount(7)
+  await expect(directory.getByRole('link', { name: /Sổ trích dẫn Kiều/ })).toHaveAttribute(
+    'href',
+    '/citations'
+  )
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('di ban')
   await expect(directory.getByRole('link')).toHaveAttribute('href', '/collation')
   await directory.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('12345')
