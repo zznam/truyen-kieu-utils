@@ -85,38 +85,69 @@ export function citationContext(part: ReadingRange) {
   return excerptContext(part, 2)
 }
 
-export function inspectCitation(parts: ReadingRange[], raw: string) {
-  const source = citationLines(parts)
-  const pasted = raw
+type CitationComparison = {
+  expected?: string
+  actual?: string
+  result: 'exact' | 'spacing' | 'different'
+}
+
+function comparableLine(line: string) {
+  return line
     .trim()
-    .split(/\r?\n/)
-    .map(line => line.trim())
-    .filter(Boolean)
-  const length = Math.max(source.length, pasted.length)
-  const comparable = (line: string) =>
-    line
-      .normalize('NFC')
-      .replace(/\s+([,.;:!?])/g, '$1')
-      .replace(/\s+/g, ' ')
-  return Array.from(
-    { length },
-    (
-      _,
-      index
-    ): { expected?: string; actual?: string; result: 'exact' | 'spacing' | 'different' } => {
-      const expected = source[index]
-      const actual = pasted[index]
-      const result =
-        actual === expected
-          ? 'exact'
-          : actual !== undefined &&
-              expected !== undefined &&
-              comparable(actual) === comparable(expected)
-            ? 'spacing'
-            : 'different'
-      return { expected, actual, result }
-    }
+    .normalize('NFC')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s+/g, ' ')
+}
+
+export function inspectCitation(parts: ReadingRange[], raw: string): CitationComparison[] {
+  const source = citationLines(parts)
+  const pasted = raw.split(/\r\n|[\r\n]/).filter(line => line.trim())
+  const sourceKeys = source.map(comparableLine)
+  const pastedKeys = pasted.map(comparableLine)
+
+  // Find the longest ordered sequence of matching lines. An inserted or
+  // omitted line must not shift the comparison for the rest of the citation.
+  const matches = Array.from(
+    { length: source.length + 1 },
+    () => new Uint16Array(pasted.length + 1)
   )
+  for (let i = source.length - 1; i >= 0; i--) {
+    for (let j = pasted.length - 1; j >= 0; j--) {
+      matches[i][j] =
+        sourceKeys[i] === pastedKeys[j]
+          ? 1 + matches[i + 1][j + 1]
+          : Math.max(matches[i + 1][j], matches[i][j + 1])
+    }
+  }
+
+  const rows: CitationComparison[] = []
+  let i = 0
+  let j = 0
+  while (i < source.length || j < pasted.length) {
+    if (i < source.length && j < pasted.length) {
+      const expected = source[i]
+      const actual = pasted[j]
+      if (sourceKeys[i] === pastedKeys[j]) {
+        rows.push({ expected, actual, result: expected === actual ? 'exact' : 'spacing' })
+        i++
+        j++
+        continue
+      }
+      // Pair differing lines when doing so leaves all later matches available.
+      if (matches[i + 1][j + 1] === matches[i][j]) {
+        rows.push({ expected, actual, result: 'different' })
+        i++
+        j++
+        continue
+      }
+    }
+    if (i < source.length && (j === pasted.length || matches[i + 1][j] === matches[i][j])) {
+      rows.push({ expected: source[i++], actual: undefined, result: 'different' })
+    } else {
+      rows.push({ expected: undefined, actual: pasted[j++], result: 'different' })
+    }
+  }
+  return rows
 }
 
 export function sourceRangeHref(route: string, range: ReadingRange): string {

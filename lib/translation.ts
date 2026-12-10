@@ -201,6 +201,15 @@ export function editSegment(
   return { ...project, segments: project.segments.map(item => (item.line === line ? next : item)) }
 }
 
+// Approve only the selected rendering the reviewer actually read. An edit to the
+// alternate rendering or a private note does not invalidate that review.
+export function reviewRendering(project: TranslationProject, shown: Segment, approved: boolean) {
+  const latest = project.segments.find(segment => segment.line === shown.line)
+  if (!latest || latest.chosen !== shown.chosen || latest[latest.chosen] !== shown[shown.chosen])
+    return project
+  return editSegment(project, shown.line, { approved })
+}
+
 function sourceTokens(text: string) {
   return words(text.normalize('NFC').toLocaleLowerCase('vi'))
 }
@@ -293,8 +302,8 @@ export function findSegments(project: TranslationProject, filter: SegmentFilter,
   })
 }
 
-export function nextUnapproved(project: TranslationProject) {
-  const index = project.segments.findIndex(segment => segment.line === project.cursor)
+export function nextUnapproved(project: TranslationProject, cursor = project.cursor) {
+  const index = project.segments.findIndex(segment => segment.line === cursor)
   const ordered = [...project.segments.slice(index + 1), ...project.segments.slice(0, index + 1)]
   return ordered.find(segment => !segment.approved)?.line
 }

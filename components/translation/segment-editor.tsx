@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { excerptContext, excerpt } from '@/lib/reading-room'
 import {
   editSegment,
+  reviewRendering,
   hasSourceTerm,
   missingTerms,
   styleNames,
@@ -16,15 +17,17 @@ import { sourceCredit } from '@/lib/translation-edition'
 
 export function SegmentEditor({
   project,
+  line,
   projects,
   edit,
 }: {
   project: TranslationProject
+  line: number
   projects: TranslationProject[]
   edit: EditProject
 }) {
   const [reference, setReference] = useState('')
-  const line = project.cursor
+  const [reviewMessage, setReviewMessage] = useState('')
   const source = excerpt(project).find(verse => verse.id === line)!
   const context = excerptContext({ start: line, end: line }, 1)
   const segment = project.segments.find(item => item.line === line)!
@@ -106,7 +109,11 @@ export function SegmentEditor({
             type="checkbox"
             checked={segment.approved}
             disabled={!segment[segment.chosen].trim()}
-            onChange={e => change({ approved: e.target.checked })}
+            onChange={e => {
+              const approved = e.target.checked
+              const changed = edit(current => reviewRendering(current, segment, approved))
+              setReviewMessage(changed ? '' : 'Bản dịch đã thay đổi. Hãy đọc lại trước khi duyệt.')
+            }}
           />{' '}
           Đã duyệt bản dùng
         </label>
@@ -119,6 +126,7 @@ export function SegmentEditor({
           Cần bàn lại
         </label>
       </div>
+      {reviewMessage && <p role="status">{reviewMessage}</p>}
       {terms.length > 0 && (
         <div className="tr-note">
           <h3>Thuật ngữ ở dòng {line}</h3>

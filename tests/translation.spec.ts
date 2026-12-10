@@ -107,3 +107,48 @@ test('a second project reuses a matching source line in the same target language
   await page.getByLabel('Mở dự án').selectOption('first')
   await expect(literal).toHaveValue('Across a lifetime')
 })
+
+test('two translation tabs keep their own project and source line while sharing edits', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/translation')
+  const literal = page.getByRole('textbox', { name: 'Sát nghĩa', exact: true })
+  await literal.fill('First line in first project')
+  const second = await context.newPage()
+  await second.goto('/translation')
+  await second.getByRole('button', { name: 'Dòng 2', exact: true }).click()
+  await second.getByRole('textbox', { name: 'Sát nghĩa', exact: true }).fill('Shared second line')
+  await expect(literal).toHaveValue('First line in first project')
+  await second.getByText('Lập dự án từ đoạn thơ', { exact: true }).click()
+  await second.getByLabel('Tên dự án mới').fill('Dự án riêng')
+  await second.getByRole('button', { name: 'Mở dự án mới' }).click()
+  await expect(page.getByLabel('Mở dự án').locator('option')).toHaveCount(2)
+  await expect(page.getByLabel('Mở dự án')).toHaveValue('first')
+  await page.getByRole('button', { name: 'Dòng 2', exact: true }).click()
+  await expect(literal).toHaveValue('Shared second line')
+  await second.reload()
+  await expect(second.getByRole('heading', { name: /Dự án riêng/ })).toBeVisible()
+})
+
+test('an approval click cannot publish newer wording that the reviewer has not seen', async ({
+  page,
+}) => {
+  await page.goto('/translation')
+  const literal = page.getByRole('textbox', { name: 'Sát nghĩa', exact: true })
+  await literal.fill('Reviewed wording')
+  // Model a remote write that landed before the storage event reached this reviewer.
+  await page.evaluate(() => {
+    const key = 'kieu-parallel-translation-v1'
+    const saved = JSON.parse(localStorage.getItem(key)!)
+    saved.projects[0].segments[0].literal = 'Unreviewed wording'
+    localStorage.setItem(key, JSON.stringify(saved))
+  })
+  const approval = page.getByLabel('Đã duyệt bản dùng')
+  await approval.click()
+  await expect(literal).toHaveValue('Unreviewed wording')
+  await expect(approval).not.toBeChecked()
+  await expect(page.getByRole('status').filter({ hasText: 'duyệt' })).toBeVisible()
+  await approval.check()
+  await expect(approval).toBeChecked()
+})

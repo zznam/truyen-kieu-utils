@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Languages } from 'lucide-react'
 import { useLocalStore } from '@/hooks/use-local-store'
 import { useSuggestedExcerpt } from '@/hooks/use-suggested-excerpt'
@@ -42,6 +42,7 @@ function ProjectDesk({
   projects: TranslationProject[]
   edit: EditProject
 }) {
+  const [cursor, setCursor] = useState(project.cursor)
   const [filter, setFilter] = useState<SegmentFilter>('all')
   const [query, setQuery] = useState('')
   const [style, setStyle] = useState<Style>('literal')
@@ -50,10 +51,11 @@ function ProjectDesk({
   const visible = findSegments(project, filter, query)
   const stats = projectStats(project)
   const count = project.segments.length
-  const pending = nextUnapproved(project)
+  const pending = nextUnapproved(project, cursor)
   const additions = batchAlignment(project, style, paste)
   const lines = excerpt(project)
   function jump(id: number) {
+    setCursor(id)
     edit(current =>
       current.segments.some(row => row.line === id) ? { ...current, cursor: id } : current
     )
@@ -103,7 +105,7 @@ function ProjectDesk({
             <button
               className="button secondary"
               key={row.line}
-              aria-pressed={row.line === project.cursor}
+              aria-pressed={row.line === cursor}
               onClick={() => jump(row.line)}
             >
               Dòng {row.line}
@@ -115,13 +117,13 @@ function ProjectDesk({
         {!visible.length && <p>Không có dòng phù hợp.</p>}
         <button
           className="text-button"
-          disabled={pending === undefined || pending === project.cursor}
+          disabled={pending === undefined || pending === cursor}
           onClick={() => pending !== undefined && jump(pending)}
         >
           Tới dòng chưa duyệt tiếp theo
         </button>
       </section>
-      <SegmentEditor project={project} projects={projects} edit={edit} />
+      <SegmentEditor key={cursor} line={cursor} project={project} projects={projects} edit={edit} />
       <GlossaryPanel project={project} edit={edit} jump={jump} />
       <details className="tr-panel">
         <summary>Căn bản dịch nhiều dòng</summary>
@@ -189,10 +191,17 @@ export function TranslationStudio() {
     parseTranslations
   )
   const [message, setMessage] = useState('')
-  const project = state.projects.find(item => item.id === state.activeId)
+  const [opened, setOpened] = useState<string | null>(null)
+  // Remember navigation for future visits while keeping each open editor on its own project.
+  const project =
+    state.projects.find(item => item.id === opened) ??
+    state.projects.find(item => item.id === state.activeId)
+  const selectedId = ready ? (project?.id ?? null) : null
+  useEffect(() => setOpened(selectedId), [selectedId])
   const full = state.projects.length >= PROJECT_LIMIT
   function add(candidate: TranslationProject) {
     const ok = update(book => addProject(book, candidate))
+    if (ok) setOpened(candidate.id)
     setMessage(ok ? 'Đã mở dự án dịch.' : 'Không thêm được dự án. Hãy kiểm tra sức chứa.')
     return ok
   }
@@ -245,6 +254,7 @@ export function TranslationStudio() {
                       value={project.id}
                       onChange={e => {
                         const id = e.target.value
+                        setOpened(id)
                         update(book =>
                           book.projects.some(item => item.id === id)
                             ? { ...book, activeId: id }
