@@ -49,16 +49,22 @@ export function useLocalStore<T>(
     (recipe: (previous: T) => T) => {
       if (!hydrated.current) return false
       let previous = current.current
+      let canPersist = false
       try {
         const raw = localStorage.getItem(key)
         if (raw !== persisted.current) {
           const latest = raw === null ? initial() : parse(JSON.parse(raw))
-          if (latest !== null) previous = latest
-          persisted.current = raw
+          if (latest !== null) {
+            previous = latest
+            persisted.current = raw
+          }
         }
+        // Only replace a value we have successfully read and validated.
+        canPersist = raw === persisted.current
       } catch {
-        setStorageAvailable(false)
+        // Keep edits in memory while the existing data cannot be read.
       }
+      if (!canPersist) setStorageAvailable(false)
       const next = recipe(previous)
       if (next === previous) {
         if (previous !== current.current) {
@@ -69,6 +75,7 @@ export function useLocalStore<T>(
       }
       current.current = next
       setState(next)
+      if (!canPersist) return true
       try {
         const raw = JSON.stringify(next)
         localStorage.setItem(key, raw)

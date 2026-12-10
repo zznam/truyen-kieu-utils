@@ -116,7 +116,7 @@ export function ReadingQuest({ verseIds }: { verseIds: number[] }) {
                 setCompleted(false)
                 setMessage(
                   credited
-                    ? `Đã ghi nhận ${minutes} phút tập trung và trang thơ vừa đọc.`
+                    ? `Đã hoàn thành phiên ${minutes} phút và ghi dấu trang thơ. Thời gian được thưởng tối đa 120 phút mỗi ngày.`
                     : 'Đã đạt giới hạn thưởng 120 phút tập trung hôm nay. Những dòng mới vẫn được ghi dấu đọc.'
                 )
               }}

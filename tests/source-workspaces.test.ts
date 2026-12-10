@@ -289,3 +289,21 @@ test('restore and undo fail safely on concurrent changes, partial writes and mal
   assert.equal(storage.getItem(DIALOGUE_KEY), null)
   assert.equal(storage.getItem('other'), 'preserve')
 })
+
+test('whole-browser archives preserve both lines of legacy bookmarks without accepting broken line IDs', () => {
+  const legacy = { saved: [2, 1, 4], progress: 4, fontSize: 26 }
+  const expected = { saved: [1, 3], progress: 4, fontSize: 26 }
+  const key = LIBRARY_STORAGE_KEY
+  const local = readInventory(memoryStorage([[key, JSON.stringify(legacy)]]))
+  assert.deepEqual(archiveEntries(local, new Set([key])), [{ key, value: expected }])
+  const archive = readArchive(makeArchive([{ key, value: legacy }], date))
+  assert.deepEqual(archive?.entries, [{ key, value: expected }])
+  assert.equal(previewRestore(archive!, local)[0]?.status, 'same')
+  for (const invalid of [
+    { ...legacy, saved: [2, -1] },
+    { ...legacy, saved: ['2'] },
+    { ...legacy, progress: 0 },
+    { ...legacy, futureField: 'unknown' },
+  ])
+    assert.deepEqual(readArchive(makeArchive([{ key, value: invalid }], date))?.invalid, [key])
+})

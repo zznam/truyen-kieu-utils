@@ -103,8 +103,16 @@ export function DataCenter() {
     try {
       const current = readInventory(localStorage)
       const entries = archiveEntries(current, new Set(keys))
-      if (!entries.length) setMessage('Không có dữ liệu hợp lệ để sao lưu.')
-      else exportBackup(entries, prefix)
+      const available = new Set(entries.map(entry => entry.key))
+      const missing = keys.filter(key => !available.has(key))
+      if (missing.length) {
+        const names = missing.map(key => storeByKey.get(key)?.name).join(', ')
+        setMessage(
+          `Chưa tạo bản sao. Dữ liệu đã mất hoặc không đọc được (${names}). Hãy xem lại các mục đã chọn.`
+        )
+      } else if (entries.length) {
+        exportBackup(entries, prefix)
+      }
       setInventory(current)
     } catch {
       setMessage('Không đọc được bộ nhớ trình duyệt.')
@@ -272,7 +280,12 @@ export function DataCenter() {
             type="button"
             className="button primary"
             disabled={!selectedExport.length}
-            onClick={() => downloadSelected(exportKeys, 'sao-luu-kieu')}
+            onClick={() =>
+              downloadSelected(
+                selectedExport.map(entry => entry.key),
+                'sao-luu-kieu'
+              )
+            }
           >
             Tải bản sao ({selectedExport.length})
           </button>

@@ -53,8 +53,9 @@ function validate(key: string, value: unknown): object | null {
   )
     return null
   try {
-    const canonical = definition.parse(value)
-    return jsonObject(canonical) && preservesFields(value, canonical) ? canonical : null
+    const migrated = definition.migrate ? definition.migrate(value) : value
+    const canonical = definition.parse(migrated)
+    return jsonObject(canonical) && preservesFields(migrated, canonical) ? canonical : null
   } catch {
     return null
   }
