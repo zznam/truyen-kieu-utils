@@ -6,12 +6,12 @@ At `/translation`, a translator selects an excerpt, writes one or two target ren
 
 1. Frame a project by two imported source IDs and preview its length and endpoints before creating it.
 2. Maintain independent editions of a passage in different target languages, including language tags with region or script subtags.
-3. Work in a line-aligned editor that resumes at the last source line and links each row to its location in the full reader.
+3. Each open tab keeps its own project and source line while edits are shared. A new visit resumes at the remembered project and line. Each row links to its location in the full reader.
 4. Consult adjacent lines as context, including lines just outside the project's excerpt.
 5. Draft a literal rendering and a poetic rendering side by side for each source line.
 6. Seed an empty alternate rendering from the wording of its counterpart.
 7. Choose the rendering used in the final edition independently for each line.
-8. Approve a chosen rendering, with approval reopened when its wording or selection changes.
+8. Approve the wording shown in the editor. If another tab changes that wording or selects a different rendering before approval, the editor asks for another review. Later changes to the selected rendering also reopen approval.
 9. Flag lines with unresolved editorial questions for a separate discussion queue.
 10. Attach private commentary to an individual source line and preserve it in project exchange files.
 11. Switch between untranslated, awaiting review and approved line queues.

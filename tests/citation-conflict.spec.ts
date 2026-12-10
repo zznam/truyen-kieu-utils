@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test'
+
+test('reopening a citation after an editing conflict loads the other tab’s saved revision', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/citations?from=1&to=2')
+  const title = page.getByLabel('Tên trong sổ')
+  const note = page.getByLabel('Ghi chú riêng')
+  const save = page.getByRole('button', { name: 'Lưu trích dẫn' })
+  const edit = page.getByRole('button', { name: 'Sửa', exact: true })
+  await title.fill('Bản đầu')
+  await save.click()
+  await edit.click()
+  await note.fill('Ghi chú nháp')
+  const other = await context.newPage()
+  await other.goto('/citations')
+  await other.getByRole('button', { name: 'Sửa', exact: true }).click()
+  await other.getByLabel('Tên trong sổ').fill('Bản mới')
+  await other.getByLabel('Ghi chú riêng').fill('Nội dung cần giữ')
+  await other.getByRole('button', { name: 'Lưu trích dẫn' }).click()
+  await expect(page.getByRole('checkbox', { name: 'Bản mới' })).toBeVisible()
+  await save.click()
+  await expect(page.getByText('Trích dẫn đã thay đổi ở tab khác.', { exact: false })).toBeVisible()
+  await expect(note).toHaveValue('Ghi chú nháp')
+  await edit.click()
+  await expect(title).toHaveValue('Bản mới')
+  await expect(note).toHaveValue('Nội dung cần giữ')
+  await title.fill('Đối chiếu xong')
+  await save.click()
+  await page.reload()
+  await edit.click()
+  await expect(title).toHaveValue('Đối chiếu xong')
+  await expect(note).toHaveValue('Nội dung cần giữ')
+})

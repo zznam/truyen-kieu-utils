@@ -61,13 +61,14 @@ export function CitationDesk() {
       return saveCitation(ledger, entry)
     })
     if (!changed) {
-      if (stale) setStatus('Trích dẫn đã thay đổi ở tab khác. Mở lại mục để tiếp tục sửa.')
-      return false
+      return stale
+        ? 'Trích dẫn đã thay đổi ở tab khác. Mở lại mục để tiếp tục sửa.'
+        : 'Không thể lưu trích dẫn. Hãy kiểm tra giới hạn của sổ.'
     }
     setStatus('Đã lưu trích dẫn.')
     setEditing(null)
     setEditorVersion(version => version + 1)
-    return true
+    return null
   }
 
   if (!ready) return <p role="status">Đang mở sổ…</p>
@@ -198,6 +199,12 @@ export function CitationDesk() {
                     type="button"
                     className="text-button"
                     onClick={() => {
+                      if (
+                        editing?.id === entry.id &&
+                        JSON.stringify(editing) !== JSON.stringify(entry)
+                      ) {
+                        setEditorVersion(version => version + 1)
+                      }
                       setEditing(entry)
                       document.getElementById('citation-editor')?.scrollIntoView({ block: 'start' })
                     }}

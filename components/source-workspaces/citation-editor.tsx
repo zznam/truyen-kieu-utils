@@ -43,7 +43,7 @@ function QuoteCheck({ parts }: { parts: ReadingRange[] }) {
         className="button secondary"
         type="button"
         disabled={!input.trim() || !parts.length}
-        onClick={() => setChecked(input.trim())}
+        onClick={() => setChecked(input)}
       >
         So văn bản
       </button>
@@ -79,7 +79,7 @@ export function CitationEditor({
 }: {
   entry: Citation | null
   suggested: ReadingRange | null
-  onSave: (entry: Citation) => boolean
+  onSave: (entry: Citation) => string | null
   onCancel: () => void
 }) {
   const [title, setTitle] = useState(entry?.title ?? '')
@@ -138,18 +138,16 @@ export function CitationEditor({
       setMessage('Nhập tên và ít nhất một đoạn. Dùng tối đa 8 nhãn, mỗi nhãn 32 ký tự.')
       return
     }
-    if (
-      !onSave({
-        id: entry?.id ?? crypto.randomUUID(),
-        title,
-        section,
-        tags: parsedTags,
-        note,
-        checked,
-        parts,
-      })
-    )
-      setMessage('Không thể lưu trích dẫn. Hãy kiểm tra giới hạn của sổ.')
+    const error = onSave({
+      id: entry?.id ?? crypto.randomUUID(),
+      title,
+      section,
+      tags: parsedTags,
+      note,
+      checked,
+      parts,
+    })
+    if (error) setMessage(error)
   }
 
   return (

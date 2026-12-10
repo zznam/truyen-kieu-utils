@@ -27,7 +27,7 @@ Build a quotation in **Sổ trích dẫn Kiều** (`/citations`) or open the led
 19. Download selected citations together in a file that omits notebook titles, notes and tags.
 20. Send a saved single excerpt to the dialogue notebook for speaker analysis.
 
-The ledger stores saved entries in this browser. The pasted text is used in the current editor session. A citation's review mark records the reader’s own check.
+The ledger stores saved entries in this browser. The pasted text is used in the current editor session. When a line is added or omitted, matching lines after it stay aligned. A citation's review mark records the reader’s own check. If another tab changes a citation during editing, saving preserves the other tab’s work and leaves the current draft visible. Reopen the entry to load the saved revision.
 
 ## Dialogue notebook
 
