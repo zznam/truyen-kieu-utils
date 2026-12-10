@@ -88,10 +88,10 @@ A further [54-feature expansion](GAMIFICATION-EXPANSION.md) adds a personal flas
 - New lines award 2 adventure XP and 1 hạt ngọc each; first saves award 5/2; first topic discoveries award 10/4.
 - Composition awards 10/3 and reflection 5/2, up to three rewarded actions of each kind per local day.
 - A completed game awards 5 XP plus 4 per correct answer, 10 for a perfect run and another 5 for a perfect unaided run. Currency is 2 plus correct answers plus 3 for a perfect run. Up to 20 sessions per day receive adventure credit. Classic games retain their original separate scoring.
-- Each first successful review of a line that day awards 3 XP and 1 hạt ngọc, for up to 50 lines daily. Further review still advances mastery. Focus awards 2 XP and 1 hạt ngọc per completed minute, up to 120 minutes daily.
+- Each first successful review of a line that day awards 3 XP and 1 hạt ngọc, for up to 50 lines daily. Further review still advances mastery. When the device date moves backwards, a previously practiced line becomes due again after its last recorded date. Focus awards 2 XP and 1 hạt ngọc per completed minute, up to 120 minutes daily. A session crossing the cap earns credit for the minutes remaining.
 - Daily quests follow the device's local date; weekly quests start Monday. Claim rewards during the active period. Claims cannot be repeated. Historical goal targets are retained for weekly consistency.
 - Scores are personal learning aids, not tamper-proof competition results. Browser data and JSON backups can be edited. There is no account, shared leaderboard, server sync or notification service.
-- Storage retains up to 366 activity dates, 200 session results and 5,000 recent event IDs. Streak records cover retained activity. Cross-tab writes are best effort, not transactional.
+- Storage retains up to 366 activity dates, 200 session results and 5,000 recent event IDs. Streak records cover retained activity. A pinned seven-day streak is cleared if its supporting dates expire. All other progress is preserved. Cross-tab writes are best effort, not transactional.
 - All source links use imported-edition line identifiers. Alterations in games are labelled and corrected in feedback. The original text is unchanged.
 
 ## Validation

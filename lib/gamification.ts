@@ -34,6 +34,7 @@ export const SESSION_MODES = [
 const verseIds = new Set(verses.map(verse => verse.id))
 const MAX_EVENTS = 5000
 const MAX_DAYS = 366
+const HABIT_STREAK_DAYS = 7
 const MAX_COUNT = 100_000_000
 
 export type ActivityDay = {
@@ -321,13 +322,14 @@ function withReward(
   xp: number,
   coins: number
 ): AdventureState {
-  return {
+  const days = state.activity.filter(item => item.date !== day.date)
+  const next = {
     ...state,
     xp: Math.min(MAX_COUNT, state.xp + xp),
     coins: Math.min(MAX_COUNT, state.coins + coins),
     earnedCoins: Math.min(MAX_COUNT, state.earnedCoins + coins),
     activity: [
-      ...state.activity.filter(item => item.date !== day.date),
+      ...days,
       {
         ...day,
         goalTarget: day.goalTarget ?? state.dailyGoal,
@@ -337,6 +339,13 @@ function withReward(
       .sort((a, b) => a.date.localeCompare(b.date))
       .slice(-MAX_DAYS),
   }
+  return days.length >= MAX_DAYS ? clearExpiredStreakPin(next) : next
+}
+// The habit badge is the only pin whose evidence can age out of a valid save.
+function clearExpiredStreakPin(state: AdventureState): AdventureState {
+  if (state.pinnedAchievement === 'habit' && longestStreak(state) < HABIT_STREAK_DAYS)
+    return { ...state, pinnedAchievement: null }
+  return state
 }
 function validId(id: unknown): id is string {
   return typeof id === 'string' && id.length > 0 && id.length <= 160
@@ -352,12 +361,15 @@ function validVerseList(ids: unknown, allowEmpty = false): ids is number[] {
 function boundedInteger(value: unknown, max: number) {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max
 }
+export function isMasteryDue(lastDate: string | undefined, today: string) {
+  return lastDate === undefined || lastDate < today
+}
 function improveMastery(state: AdventureState, ids: number[], date: string) {
   const mastery = { ...state.mastery }
   for (const id of new Set(ids)) {
     const previous = mastery[id]
     // Spaced practice advances a verse at most once per calendar day.
-    if (previous?.lastDate !== date)
+    if (isMasteryDue(previous?.lastDate, date))
       mastery[id] = { count: Math.min(3, (previous?.count ?? 0) + 1), lastDate: date }
   }
   return mastery
@@ -456,7 +468,9 @@ export function applyAdventureEvent(
     }
     case 'review': {
       if (!validVerseList(event.verseIds)) return state
-      const fresh = [...new Set(event.verseIds)].filter(id => state.mastery[id]?.lastDate !== date)
+      const fresh = [...new Set(event.verseIds)].filter(id =>
+        isMasteryDue(state.mastery[id]?.lastDate, date)
+      )
       if (!fresh.length) return state
       const rewarded = Math.min(fresh.length, Math.max(0, 50 - day.reviewed))
       day.reviewed += fresh.length
@@ -466,19 +480,21 @@ export function applyAdventureEvent(
       coins = rewarded
       break
     }
-    case 'focus':
+    case 'focus': {
       if (
         !validVerseList(event.verseIds) ||
         !boundedInteger(event.minutes, 60) ||
-        event.minutes < 1 ||
-        day.focusMinutes + event.minutes > 120
+        event.minutes < 1
       )
         return state
-      day.focusMinutes += event.minutes
-      next.stats.focusMinutes += event.minutes
-      xp = event.minutes * 2
-      coins = event.minutes
+      const credited = Math.min(event.minutes, 120 - day.focusMinutes)
+      if (credited <= 0) return state
+      day.focusMinutes += credited
+      next.stats.focusMinutes += credited
+      xp = credited * 2
+      coins = credited
       break
+    }
     default:
       return state
   }
@@ -796,7 +812,7 @@ export function achievements(state: AdventureState): Milestone[] {
       title: 'Bảy ngày bên Kiều',
       description: 'Duy trì chuỗi 7 ngày hoạt động.',
       value: longestStreak(state),
-      target: 7,
+      target: HABIT_STREAK_DAYS,
     },
     {
       id: 'focus',
@@ -897,11 +913,12 @@ export function buyAdventureItem(state: AdventureState, id: string, today: strin
       !state.activity.some(day => day.date === before && day.xp > 0)
     )
       return state
-    return {
+    const next = {
       ...state,
       coins: state.coins - item.cost,
       freezeDays: [...state.freezeDays, yesterday].slice(-MAX_DAYS),
     }
+    return state.freezeDays.length >= MAX_DAYS ? clearExpiredStreakPin(next) : next
   }
   if (state.inventory.includes(id)) return state
   return { ...state, coins: state.coins - item.cost, inventory: [...state.inventory, id] }
@@ -1107,7 +1124,11 @@ const adventureSchema = z
 export function parseAdventure(value: unknown): AdventureState | null {
   const parsed = adventureSchema.safeParse(value)
   if (!parsed.success) return null
-  const state = parsed.data
+  // Older saves could retain a habit pin after its supporting dates expired.
+  const state =
+    parsed.data.activity.length === MAX_DAYS || parsed.data.freezeDays.length === MAX_DAYS
+      ? clearExpiredStreakPin(parsed.data)
+      : parsed.data
   // A backup must not equip a cosmetic its profile has not earned or bought.
   const normalized = updateAdventureProfile(
     { ...state, profile: emptyAdventure().profile },

@@ -66,9 +66,9 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 4. Identify individual empty stores, their byte sizes or unreadable data and open the owning tools.
 5. Refresh inventory from browser storage and see changes made by another tab.
 6. Select individual stores or select the currently visible valid stores in bulk.
-7. Export a dated backup containing only selected stores.
+7. Export a dated backup containing every selected store. If one disappears or becomes unreadable before download, the browser identifies it and asks you to review the selection.
 8. Validate a store with its own domain parser before export or restore.
-9. Move supported older saves forward through their existing parser defaults.
+9. Move supported older saves forward through their existing parser defaults. Bookmarks saved against either line of a couplet resolve to the same passage.
 10. Preview the creation date and validated contents of an archive before applying it.
 11. Report unknown store versions and malformed individual records while keeping supported records available.
 12. Reject duplicate archive keys, unsupported archive versions and files larger than 12 MB.
@@ -80,5 +80,7 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 18. Restore only selected stores and attempt to roll back earlier writes if the batch fails.
 19. Update open tools in the current browser after recovery so they can display the restored data.
 20. Undo the most recent restore during the same visit if the affected stores have stayed the same.
+
+When a tool using the shared browser store cannot read or validate its saved data, edits stay in the open session and preserve the saved bytes. Export those edits before leaving where the tool offers a download.
 
 Restoring an existing store replaces its complete value. To combine specific projects, use the individual tool’s exchange workflow where one is available.

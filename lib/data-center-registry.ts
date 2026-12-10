@@ -17,7 +17,7 @@ import { EXPLANATION_NOTEBOOK_KEY, parseExplanationNotebook } from './explanatio
 import { GAME_STORAGE_KEY, parseGameProgress } from './game-progress'
 import { ADVENTURE_STORAGE_KEY, parseAdventure } from './gamification'
 import { LEXICON_KEY, parseLexicon } from './lexicon'
-import { LIBRARY_STORAGE_KEY, parseLibrary } from './library'
+import { canonicalSavedId, LIBRARY_STORAGE_KEY, parseLibrary } from './library'
 import { MARGIN_KEY, parseNotebook } from './marginalia'
 import { MOTIF_KEY, parseShelf as parseMotifs } from './motifs'
 import { TIME_KEY, parseTimeline } from './narrative-time'
@@ -48,6 +48,7 @@ type Definition = {
   group: DataGroup
   parse: (value: unknown) => unknown
   required?: string[]
+  migrate?: (value: Record<string, unknown>) => Record<string, unknown>
 }
 
 const [read, write, teach, play] = dataGroups
@@ -62,6 +63,18 @@ export const dataStores: Definition[] = [
     group: read,
     parse: parseLibrary,
     required: ['saved', 'progress', 'fontSize'],
+    migrate: value => {
+      // Early libraries stored either line of a passage. Both IDs point to the
+      // same bookmark, but unknown IDs must still fail lossless validation.
+      if (!Array.isArray(value.saved)) return value
+      const passages = new Set<number>()
+      for (const id of value.saved) {
+        const passage = typeof id === 'number' ? canonicalSavedId(id) : null
+        if (passage === null) return value
+        passages.add(passage)
+      }
+      return { ...value, saved: [...passages] }
+    },
   },
   {
     key: READING_ROOM_KEY,
@@ -239,6 +252,13 @@ export const dataStores: Definition[] = [
     href: '/play/adventure',
     group: play,
     parse: parseAdventure,
+    migrate: value => {
+      // Keep the raw fields for lossless validation. Only an expired habit pin
+      // that the adventure parser itself cleared may change.
+      if (value.pinnedAchievement === 'habit' && parseAdventure(value)?.pinnedAchievement === null)
+        return { ...value, pinnedAchievement: null }
+      return value
+    },
   },
   {
     key: ARENA_STORAGE_KEY,

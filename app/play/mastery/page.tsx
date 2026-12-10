@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Check } from 'lucide-react'
 import { useGamification } from '@/components/gamification-provider'
+import { isMasteryDue } from '@/lib/gamification'
 import { normalize, verses, words, type Verse } from '@/lib/kieu'
 
 const byId = new Map(verses.map(verse => [verse.id, verse]))
@@ -26,7 +27,7 @@ export default function MasteryPage() {
   const candidates = [...new Set([...Object.keys(state.mastery).map(Number), ...state.readIds])]
     .filter(
       id =>
-        state.mastery[id]?.lastDate !== today &&
+        isMasteryDue(state.mastery[id]?.lastDate, today) &&
         (includeMastered || (state.mastery[id]?.count ?? 0) < 3)
     )
     .sort((a, b) => (state.mastery[a]?.count ?? 0) - (state.mastery[b]?.count ?? 0) || a - b)
