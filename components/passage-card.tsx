@@ -9,8 +9,10 @@ import { useLibrary } from './library-provider'
 export function PassageActions({
   passage,
   onReadContext,
+  onRemove,
 }: {
   passage: Verse[]
+  onRemove?: (id: number) => void
   onReadContext?: () => void
 }) {
   const { library, toggleSaved, ready } = useLibrary()
@@ -35,7 +37,7 @@ export function PassageActions({
         className={`text-button ${saved ? 'is-saved' : ''}`}
         disabled={!ready}
         aria-pressed={saved}
-        onClick={() => toggleSaved(id)}
+        onClick={() => (saved && onRemove ? onRemove(id) : toggleSaved(id))}
       >
         <Bookmark size={16} fill={saved ? 'currentColor' : 'none'} />
         {saved ? 'Đã lưu' : 'Lưu câu thơ'}
@@ -64,10 +66,12 @@ export function PassageCard({
   passage,
   label,
   children,
+  onRemove,
 }: {
   passage: Verse[]
   label?: string
   children?: ReactNode
+  onRemove?: (id: number) => void
 }) {
   return (
     <article className="passage-card">
@@ -77,7 +81,7 @@ export function PassageCard({
           <p key={verse.id}>{verse.text}</p>
         ))}
       </blockquote>
-      <PassageActions passage={passage} />
+      <PassageActions passage={passage} onRemove={onRemove} />
       {children}
     </article>
   )

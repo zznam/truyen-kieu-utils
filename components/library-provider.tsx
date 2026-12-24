@@ -13,7 +13,12 @@ import {
 } from '@/lib/library'
 import { useLocalStore } from '@/hooks/use-local-store'
 import { useGamification } from './gamification-provider'
-import { mergeBookmarks } from '@/lib/bookmark-exchange'
+import {
+  mergeBookmarks,
+  removeBookmarks,
+  undoRemoval,
+  type BookmarkRemoval,
+} from '@/lib/bookmark-exchange'
 
 export { parseLibrary } from '@/lib/library'
 const defaults = emptyLibrary()
@@ -21,6 +26,8 @@ const LibraryContext = createContext<{
   library: Library
   ready: boolean
   toggleSaved: (id: number) => void
+  removeSaved: (ids: number[]) => BookmarkRemoval | null
+  undoSaved: (removal: BookmarkRemoval) => boolean
   importBookmarks: (ids: number[]) => number
   setProgress: (id: number) => void
   setFontSize: (size: number) => void
@@ -28,6 +35,8 @@ const LibraryContext = createContext<{
   library: defaults,
   ready: false,
   toggleSaved: () => {},
+  removeSaved: () => null,
+  undoSaved: () => false,
   importBookmarks: () => 0,
   setProgress: () => {},
   setFontSize: () => {},
@@ -87,6 +96,22 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         library,
         ready,
         toggleSaved,
+        removeSaved: ids => {
+          let removal: BookmarkRemoval | null = null
+          update(current => {
+            removal = removeBookmarks(current, ids)
+            if (!removal) return current
+            savedAction.current = true
+            return { ...current, saved: removal.after }
+          })
+          return removal
+        },
+        undoSaved: removal =>
+          update(current => {
+            const restored = undoRemoval(current, removal)
+            if (restored !== current) savedAction.current = true
+            return restored
+          }),
         importBookmarks: ids => {
           if (!ready) return 0
           let added = 0

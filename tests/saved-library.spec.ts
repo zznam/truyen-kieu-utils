@@ -235,3 +235,50 @@ test('stale save and remove buttons preserve the requested action across tabs', 
   ).toEqual([])
   await other.close()
 })
+
+test('remove a selection across filters, undo in original order and respect newer bookmarks', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await openSavedLibrary(page, [129, 1, 3256])
+  await page.getByRole('button', { name: 'Chọn đoạn để chia sẻ' }).click()
+  const search = page.getByLabel('Tìm trong câu thơ đã lưu')
+  for (const id of [129, 3257]) {
+    await search.fill(String(id))
+    await page.getByRole('button', { name: 'Chọn tất cả kết quả' }).click()
+  }
+  const remove = page.getByRole('button', { name: 'Bỏ lưu 2 đoạn đã chọn' })
+  page.once('dialog', dialog => dialog.dismiss())
+  await remove.click()
+  await expect(remove).toBeEnabled()
+  page.once('dialog', dialog => dialog.accept())
+  await remove.click()
+  const saved = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('kieu-library-v1')!).saved)
+  expect(await saved()).toEqual([1])
+  const undo = page.getByRole('button', { name: 'Hoàn tác bỏ lưu' })
+  await undo.click()
+  expect(await saved()).toEqual([129, 1, 3256])
+  await page.getByRole('button', { name: 'Đã lưu', exact: true }).first().click()
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'kieu-library-v1',
+      JSON.stringify({ saved: [1, 3], progress: 321, fontSize: 30 })
+    )
+  )
+  await undo.click()
+  await expect(page.getByText(/Bộ sưu tập đã thay đổi/)).toBeVisible()
+  expect(await saved()).toEqual([1, 3])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+})
+
+test('the final removed bookmark can be recovered from the empty collection', async ({ page }) => {
+  await openSavedLibrary(page, [129])
+  await page.getByRole('button', { name: 'Đã lưu', exact: true }).click()
+  await expect(page.locator('.passage-card')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hoàn tác bỏ lưu' }).click()
+  await page.reload()
+  await expect(page.locator('.passage-card')).toContainText('DÒNG 129')
+})

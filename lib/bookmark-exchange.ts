@@ -65,3 +65,24 @@ export function mergeBookmarks(library: Library, ids: number[]): Library {
 export function bookmarkText(ids: number[]) {
   return 'BỘ SƯU TẬP KIỀU\n\n' + ids.map(id => passageText(getPassage(id))).join('\n\n')
 }
+
+export type BookmarkRemoval = { before: number[]; after: number[] }
+
+export function removeBookmarks(library: Library, ids: number[]): BookmarkRemoval | null {
+  const lines = resolveIds(ids, verses.length)
+  if (!lines?.length) return null
+  const targets = new Set(lines)
+  const after = library.saved.filter(id => !targets.has(id))
+  // A stale selection must never result in a partial removal.
+  if (library.saved.length - after.length !== targets.size) return null
+  return { before: library.saved, after }
+}
+
+export function undoRemoval(library: Library, removal: BookmarkRemoval): Library {
+  if (
+    library.saved.length !== removal.after.length ||
+    library.saved.some((id, i) => id !== removal.after[i])
+  )
+    return library
+  return { ...library, saved: removal.before }
+}
