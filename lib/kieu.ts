@@ -17,10 +17,41 @@ export const normalize = (text: string) =>
     .replace(/Đ/g, 'D')
     .toLowerCase()
 export const words = (text: string): string[] => text.match(/[\p{L}]+/gu) ?? []
-export function searchVerses(query: string) {
-  const term = normalize(query.trim())
+export type SearchMode = 'loose' | 'word' | 'exact'
+export function searchMode(value: string | null): SearchMode {
+  return value === 'word' || value === 'exact' ? value : 'loose'
+}
+
+// Use the same matching rules for the result set and the highlighted text.
+// NFC keeps Vietnamese letters aligned with their accent-folded positions.
+export function verseMatcher(query: string, mode: SearchMode = 'loose') {
+  const fold =
+    mode === 'exact' ? (text: string) => text.normalize('NFC').toLocaleLowerCase('vi') : normalize
+  const term = fold(query.trim().replace(/\s+/g, ' '))
+  const letter = /[\p{L}\p{M}\p{N}]/u
+  function matches(text: string) {
+    const spans: { start: number; end: number }[] = []
+    if (!term) return spans
+    const source = fold(text.normalize('NFC'))
+    let start = source.indexOf(term)
+    while (start >= 0) {
+      const end = start + term.length
+      const whole = !letter.test(source[start - 1] ?? '') && !letter.test(source[end] ?? '')
+      if (mode === 'loose' || whole) {
+        spans.push({ start, end })
+        start = source.indexOf(term, end)
+      } else start = source.indexOf(term, start + 1)
+    }
+    return spans
+  }
+  return { term, matches }
+}
+
+export function searchVerses(query: string, mode: SearchMode = 'loose') {
+  const { term, matches } = verseMatcher(query, mode)
   if (!term) return verses
-  return verses.filter(verse => normalize(verse.text).includes(term) || String(verse.id) === term)
+  if (/^\d+$/.test(term)) return verses.filter(verse => String(verse.id) === term)
+  return verses.filter(verse => matches(verse.text).length > 0)
 }
 export function getPassage(id: number): Verse[] {
   const index = verses.findIndex(verse => verse.id === id)
