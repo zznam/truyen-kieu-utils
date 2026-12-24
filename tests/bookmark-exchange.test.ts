@@ -6,6 +6,8 @@ import {
   bookmarkText,
   LINK_LIMIT,
   mergeBookmarks,
+  removeBookmarks,
+  undoRemoval,
   readBookmarkFile,
   readBookmarkHash,
 } from '../lib/bookmark-exchange'
@@ -53,4 +55,18 @@ test('restoration extends the latest library idempotently with reading preferenc
   assert.equal(mergeBookmarks(next, [1, 4, 129]), next)
   assert.equal(mergeBookmarks(next, [3, 0]), next)
   assert.deepEqual(library.saved, [5, 1])
+})
+
+test('removal is all or nothing and undo restores order without rolling back other tabs', () => {
+  const library = { ...emptyLibrary(), saved: [129, 1, 3256, 5] }
+  assert.equal(removeBookmarks(library, [2, 7]), null)
+  assert.equal(removeBookmarks(library, [1, 9999]), null)
+  const removal = removeBookmarks(library, [2, 1, 3257])!
+  assert.deepEqual(removal.after, [129, 5])
+  const updated = { ...library, saved: removal.after, progress: 88, fontSize: 30 }
+  assert.deepEqual(undoRemoval(updated, removal), { ...updated, saved: library.saved })
+  for (const saved of [[5, 129], [], [129, 5, 7]]) {
+    const changed = { ...updated, saved }
+    assert.equal(undoRemoval(changed, removal), changed)
+  }
 })

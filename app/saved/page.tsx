@@ -5,13 +5,32 @@ import { Bookmark, ArrowRight, Download, Search, X } from 'lucide-react'
 import { useLibrary } from '@/components/library-provider'
 import { PassageCard } from '@/components/passage-card'
 import { getPassage, normalize } from '@/lib/kieu'
-import { bookmarkText } from '@/lib/bookmark-exchange'
+import { bookmarkText, type BookmarkRemoval } from '@/lib/bookmark-exchange'
 import { downloadText } from '@/components/download-text'
 import { BookmarkImport } from '@/components/saved/bookmark-import'
 import { BookmarkSelection } from '@/components/saved/bookmark-selection'
 import './saved.css'
 export default function Saved() {
-  const { library, ready } = useLibrary()
+  const { library, ready, removeSaved, undoSaved } = useLibrary()
+  const [removal, setRemoval] = useState<BookmarkRemoval | null>(null)
+  const [notice, setNotice] = useState('')
+  function remove(ids: number[]) {
+    const result = removeSaved(ids)
+    setRemoval(result)
+    setNotice(
+      result
+        ? `Đã bỏ lưu ${ids.length} đoạn.`
+        : 'Bộ sưu tập đã thay đổi. Hãy chọn lại đoạn cần bỏ lưu.'
+    )
+    setPicked(previous => previous.filter(id => !ids.includes(id)))
+  }
+  function undo() {
+    if (!removal) return
+    setNotice(
+      undoSaved(removal) ? 'Đã khôi phục dấu trang.' : 'Bộ sưu tập đã thay đổi. Không thể hoàn tác.'
+    )
+    setRemoval(null)
+  }
   const [query, setQuery] = useState('')
   const [selecting, setSelecting] = useState(false)
   const [picked, setPicked] = useState<number[]>([])
@@ -49,6 +68,14 @@ export default function Saved() {
         </Link>
       </header>
       {ready && <BookmarkImport />}
+      <div role="status" className="bookmark-buttons">
+        {notice}
+        {removal && (
+          <button className="text-button" onClick={undo}>
+            Hoàn tác bỏ lưu
+          </button>
+        )}
+      </div>
       {!ready ? (
         <p role="status">Đang mở bộ sưu tập…</p>
       ) : library.saved.length ? (
@@ -94,6 +121,14 @@ export default function Saved() {
                 ])
               }
               clear={() => setPicked([])}
+              remove={() => {
+                if (
+                  window.confirm(
+                    `Bỏ lưu ${selectedIds.length} đoạn đã chọn, gồm cả các đoạn ngoài kết quả đang hiện?`
+                  )
+                )
+                  remove(selectedIds)
+              }}
             />
           )}
           <p className="muted small" role="status">
@@ -101,7 +136,7 @@ export default function Saved() {
           </p>
           <div className="collection-grid">
             {passages.map(pair => (
-              <PassageCard key={pair[0].id} passage={pair}>
+              <PassageCard key={pair[0].id} passage={pair} onRemove={id => remove([id])}>
                 {selecting && (
                   <label className="bookmark-pick">
                     <input

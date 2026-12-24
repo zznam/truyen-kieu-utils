@@ -7,11 +7,13 @@ export function BookmarkSelection({
   ids,
   selectVisible,
   clear,
+  remove,
   hasVisible,
 }: {
   ids: number[]
   selectVisible: () => void
   clear: () => void
+  remove: () => void
   hasVisible: boolean
 }) {
   const [copied, setCopied] = useState('')
@@ -69,6 +71,9 @@ export function BookmarkSelection({
           Tải dấu trang đã chọn (.json)
         </button>
       </div>
+      <button className="text-button" disabled={!ids.length} onClick={remove}>
+        Bỏ lưu {ids.length} đoạn đã chọn
+      </button>
       {ids.length > LINK_LIMIT && (
         <p className="muted small">
           Mỗi liên kết chứa tối đa {LINK_LIMIT} đoạn. Bạn có thể gửi toàn bộ lựa chọn bằng tệp JSON.
