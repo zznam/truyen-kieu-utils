@@ -8,7 +8,14 @@ import { PassageCard } from '@/components/passage-card'
 import { Interpretation } from '@/components/interpretation'
 import { useGamification } from '@/components/gamification-provider'
 
-type Result = { verse6: string; verse8: string; id6: number; id8: number; result: string }
+import { downloadText } from '@/components/download-text'
+import {
+  encodeWorkshopShare,
+  generatedPoemText,
+  readGeneratedPairs,
+  type GeneratedPair,
+} from '@/lib/poetry-workshop'
+
 export default function LayKieu() {
   const { track } = useGamification()
   const [topic, setTopic] = useState('all')
@@ -16,7 +23,10 @@ export default function LayKieu() {
   const [count, setCount] = useState('2')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [results, setResults] = useState<Result[]>([])
+  const [results, setResults] = useState<GeneratedPair[]>([])
+  const [excluded, setExcluded] = useState<string[]>([])
+  const chosen = results.filter(item => !excluded.includes(item.stanza.id))
+  const pairs = encodeWorkshopShare(chosen.map(item => item.stanza))
   const passages = topicPassages(topic)
   const visible = Array.from(
     { length: Math.min(6, passages.length) },
@@ -29,7 +39,10 @@ export default function LayKieu() {
       const response = await fetch(`/api/lay-kieu?count=${count}`)
       const data = await response.json()
       if (!response.ok || !data.success) throw new Error(data.error || 'Chưa thể ghép câu thơ.')
-      setResults(data.data.results)
+      const parsed = readGeneratedPairs(data.data?.results, Number(count))
+      if (!parsed) throw new Error('Không đối chiếu được câu ghép với bản văn. Hãy thử lại.')
+      setResults(parsed)
+      setExcluded([])
       track({ type: 'create', id: crypto.randomUUID() })
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Chưa thể ghép câu thơ.')
@@ -37,10 +50,10 @@ export default function LayKieu() {
       setLoading(false)
     }
   }
-  const combined = results.map(item => item.result).join('\n\n')
+  const combined = results.map(item => item.six.text + '\n' + item.eight.text).join('\n\n')
   async function copy() {
     try {
-      await navigator.clipboard.writeText(`${combined}\n— Lẩy Kiều, ghép từ câu thơ Nguyễn Du`)
+      await navigator.clipboard.writeText(generatedPoemText(results))
       toast.success('Đã sao chép bài Lẩy Kiều')
     } catch {
       toast.error('Chưa thể sao chép. Bạn có thể chọn văn bản trực tiếp.')
@@ -106,7 +119,12 @@ export default function LayKieu() {
             <label htmlFor="pair-count" className="sr-only">
               Số cặp câu
             </label>
-            <select id="pair-count" value={count} onChange={event => setCount(event.target.value)}>
+            <select
+              id="pair-count"
+              disabled={loading}
+              value={count}
+              onChange={event => setCount(event.target.value)}
+            >
               {[1, 2, 4, 8, 16].map(value => (
                 <option key={value} value={value}>
                   {value} cặp câu
@@ -134,18 +152,67 @@ export default function LayKieu() {
                 </button>
               </div>
               {results.map((item, index) => (
-                <div className="composed-pair" key={`${item.id6}-${item.id8}-${index}`}>
+                <div className="composed-pair" key={`${item.six.id}-${item.eight.id}-${index}`}>
+                  <label className="muted small">
+                    <input
+                      type="checkbox"
+                      checked={!excluded.includes(item.stanza.id)}
+                      onChange={event => {
+                        const checked = event.target.checked
+                        setExcluded(current =>
+                          checked
+                            ? current.filter(id => id !== item.stanza.id)
+                            : [...current, item.stanza.id]
+                        )
+                      }}
+                    />{' '}
+                    Chọn cặp {index + 1}
+                  </label>
                   <blockquote>
-                    <p>{item.verse6}</p>
-                    <p>{item.verse8}</p>
+                    <p>{item.six.text}</p>
+                    <p>{item.eight.text}</p>
                   </blockquote>
                   <div className="source-links">
-                    <Link href={`/full?line=${item.id6}`}>Gốc dòng {item.id6}</Link>
+                    <Link href={`/full?line=${item.six.id}`}>Gốc dòng {item.six.id}</Link>
                     <span>+</span>
-                    <Link href={`/full?line=${item.id8}`}>Gốc dòng {item.id8}</Link>
+                    <Link href={`/full?line=${item.eight.id}`}>Gốc dòng {item.eight.id}</Link>
                   </div>
                 </div>
               ))}
+              <p className="muted small" role="status">
+                Đã chọn {chosen.length}/{results.length} cặp để chỉnh sửa hoặc tải về.
+              </p>
+              <div className="compose-controls">
+                {pairs && (
+                  <Link
+                    className="button secondary"
+                    href={'/lay-kieu/workshop?pairs=' + encodeURIComponent(pairs)}
+                  >
+                    Sửa trong xưởng
+                  </Link>
+                )}
+                <button
+                  className="text-button"
+                  disabled={!chosen.length}
+                  onClick={() =>
+                    downloadText(
+                      generatedPoemText(chosen),
+                      'lay-kieu.txt',
+                      'text/plain;charset=utf-8'
+                    )
+                  }
+                >
+                  Tải các cặp đã chọn có nguồn
+                </button>
+                <button
+                  className="text-button"
+                  onClick={() =>
+                    setExcluded(chosen.length ? results.map(item => item.stanza.id) : [])
+                  }
+                >
+                  {chosen.length ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
+                </button>
+              </div>
               <Interpretation key={combined} text={combined} />
             </>
           ) : (

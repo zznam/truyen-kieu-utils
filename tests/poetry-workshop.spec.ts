@@ -440,3 +440,35 @@ test('original writing and Lẩy Kiều arrangements keep independent saved draf
   await expect(page.locator('.workshop-saved-draft')).toContainText('Bản ghép riêng')
   await expect(page.locator('.workshop-saved-draft')).not.toContainText('Bản tự viết')
 })
+
+test('selected generator pairs open as an unsaved workshop poem with matching source credits', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/lay-kieu')
+  await page.getByLabel('Số cặp câu').selectOption('4')
+  await page.getByRole('button', { name: 'Ghép Lẩy Kiều' }).click()
+  const pairs = page.locator('.composed-pair')
+  await expect(pairs).toHaveCount(4)
+  await page.getByRole('button', { name: 'Bỏ chọn tất cả' }).click()
+  await expect(page.getByRole('link', { name: 'Sửa trong xưởng' })).toHaveCount(0)
+  for (const index of [4, 2]) await page.getByLabel('Chọn cặp ' + index, { exact: true }).check()
+  const selected = await pairs.evaluateAll(items =>
+    [items[1], items[3]].map(pair =>
+      Array.from(pair.querySelectorAll('a'), link => link.getAttribute('href'))
+    )
+  )
+  const file = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải các cặp đã chọn có nguồn' }).click()
+  const text = await readFile(await (await file).path(), 'utf8')
+  expect(text.match(/Nguồn: Nguyễn Du/g)).toHaveLength(2)
+  for (const [six, eight] of selected)
+    expect(text).toContain('dòng ' + six!.split('=')[1] + ' + ' + eight!.split('=')[1] + ',')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+  await page.getByRole('link', { name: 'Sửa trong xưởng' }).click()
+  await expect(page.locator('.workshop-stanza')).toHaveCount(2)
+  expect(await sourcePairs(page)).toEqual(selected)
+  expect(await page.evaluate(key => localStorage.getItem(key), workshopKey)).toBeNull()
+})
