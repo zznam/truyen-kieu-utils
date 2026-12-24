@@ -565,6 +565,26 @@
   padding: 40px;
   align-items: center;
 }
+.daily-archive,
+.daily-archive label {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.daily-archive {
+  margin-bottom: 1rem;
+}
+.daily-archive select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--ink);
+}
 .daily-intro h2 {
   margin: 16px 0;
   font-size: 36px;
