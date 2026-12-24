@@ -37,7 +37,7 @@ export function DataCenter() {
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
-  const [exportKeys, setExportKeys] = useState<string[]>([])
+  const [exportKeys, setExportKeys] = useState(() => new Map<string, string>())
   const [archive, setArchive] = useState<Archive | null>(null)
   const [filename, setFilename] = useState('')
   const [importKeys, setImportKeys] = useState(() => new Map<string, string | null>())
@@ -69,6 +69,20 @@ export function DataCenter() {
     }
   }, [refresh])
 
+  // Once a change has been observed, returning to the old bytes must not
+  // silently reselect a private store or authorize a replacement again.
+  useEffect(() => {
+    const current = new Map(inventory?.map(entry => [entry.key, entry.raw]))
+    const changed = new Set<string>()
+    for (const [key, raw] of exportKeys) if (current.get(key) !== raw) changed.add(key)
+    for (const [key, raw] of importKeys) if (current.get(key) !== raw) changed.add(key)
+    if (!changed.size) return
+    const names = [...changed].map(key => storeByKey.get(key)?.name).join(', ')
+    if ([...exportKeys.keys()].some(key => changed.has(key))) setExportKeys(new Map())
+    if ([...importKeys.keys()].some(key => changed.has(key))) setImportKeys(new Map())
+    setMessage(`Dữ liệu đã đổi (${names}). Hãy chọn lại các mục trong nhóm bị ảnh hưởng.`)
+  }, [inventory, exportKeys, importKeys])
+
   const inventoryByKey = new Map(inventory?.map(entry => [entry.key, entry]))
   const stored = inventory?.filter(entry => entry.raw !== null) ?? []
   const visible = dataStores.filter(store => {
@@ -85,7 +99,7 @@ export function DataCenter() {
       importKeys.get(item.key) === item.stored.raw &&
       (item.status === 'new' || item.status === 'replace')
   )
-  const selectedExport = archiveEntries(inventory ?? [], new Set(exportKeys))
+  const restoreChanged = chosen.length !== importKeys.size
   const replacements = chosen.filter(item => item.status === 'replace')
 
   function exportBackup(entries: ReturnType<typeof archiveEntries>, prefix: string) {
@@ -99,19 +113,29 @@ export function DataCenter() {
     setMessage(`Đã tạo tệp với ${entries.length} mục dữ liệu.`)
   }
 
-  function downloadSelected(keys: string[], prefix: string) {
+  function downloadSelected(expected: Map<string, string>, kind: 'backup' | 'recovery') {
     try {
       const current = readInventory(localStorage)
-      const entries = archiveEntries(current, new Set(keys))
-      const available = new Set(entries.map(entry => entry.key))
-      const missing = keys.filter(key => !available.has(key))
-      if (missing.length) {
-        const names = missing.map(key => storeByKey.get(key)?.name).join(', ')
+      const byKey = new Map(current.map(item => [item.key, item]))
+      const changed = [...expected.keys()].filter(key => {
+        const item = byKey.get(key)
+        return !item?.value || item.raw !== expected.get(key)
+      })
+      if (changed.length) {
+        const names = changed.map(key => storeByKey.get(key)?.name).join(', ')
         setMessage(
-          `Chưa tạo bản sao. Dữ liệu đã mất hoặc không đọc được (${names}). Hãy xem lại các mục đã chọn.`
+          `Chưa tạo bản sao. Dữ liệu đã đổi hoặc không đọc được (${names}). Hãy xem lại các mục đã chọn.`
         )
-      } else if (entries.length) {
-        exportBackup(entries, prefix)
+        if (kind === 'backup') {
+          const remaining = new Map(expected)
+          for (const key of changed) remaining.delete(key)
+          setExportKeys(remaining)
+        } else setImportKeys(new Map())
+      } else if (expected.size) {
+        exportBackup(
+          archiveEntries(current, new Set(expected.keys())),
+          kind === 'backup' ? 'sao-luu-kieu' : 'truoc-khi-khoi-phuc-kieu'
+        )
       }
       setInventory(current)
     } catch {
@@ -174,6 +198,7 @@ export function DataCenter() {
       const storage = window.localStorage
       const result = applyWrites(storage, writes)
       if (result.status === 'ok') {
+        if (writes.some(write => exportKeys.has(write.key))) setExportKeys(new Map())
         setUndo(
           reverting
             ? []
@@ -252,14 +277,14 @@ export function DataCenter() {
               type="button"
               className="text-button"
               onClick={() =>
-                setExportKeys(keys => [
-                  ...new Set([
-                    ...keys,
-                    ...visible
-                      .filter(store => inventoryByKey.get(store.key)?.value)
-                      .map(store => store.key),
-                  ]),
-                ])
+                setExportKeys(keys => {
+                  const next = new Map(keys)
+                  for (const store of visible) {
+                    const entry = inventoryByKey.get(store.key)
+                    if (entry?.value && entry.raw !== null) next.set(store.key, entry.raw)
+                  }
+                  return next
+                })
               }
             >
               Chọn mục hợp lệ đang hiện
@@ -267,8 +292,8 @@ export function DataCenter() {
             <button
               type="button"
               className="text-button"
-              disabled={!exportKeys.length}
-              onClick={() => setExportKeys([])}
+              disabled={!exportKeys.size}
+              onClick={() => setExportKeys(new Map())}
             >
               Bỏ chọn sao lưu
             </button>
@@ -279,15 +304,10 @@ export function DataCenter() {
           <button
             type="button"
             className="button primary"
-            disabled={!selectedExport.length}
-            onClick={() =>
-              downloadSelected(
-                selectedExport.map(entry => entry.key),
-                'sao-luu-kieu'
-              )
-            }
+            disabled={!exportKeys.size}
+            onClick={() => downloadSelected(exportKeys, 'backup')}
           >
-            Tải bản sao ({selectedExport.length})
+            Tải bản sao ({exportKeys.size})
           </button>
           <ul className="source-list">
             {visible.map(store => {
@@ -297,15 +317,17 @@ export function DataCenter() {
                   <label className="source-check">
                     <input
                       type="checkbox"
-                      checked={!!entry?.value && exportKeys.includes(store.key)}
+                      checked={!!entry?.value && exportKeys.get(store.key) === entry.raw}
                       disabled={!entry?.value}
-                      onChange={event =>
-                        setExportKeys(keys =>
-                          event.target.checked
-                            ? [...keys, store.key]
-                            : keys.filter(key => key !== store.key)
-                        )
-                      }
+                      onChange={event => {
+                        const checked = event.currentTarget.checked
+                        setExportKeys(keys => {
+                          const next = new Map(keys)
+                          if (checked && entry?.raw) next.set(store.key, entry.raw)
+                          else next.delete(store.key)
+                          return next
+                        })
+                      }}
                     />
                     <strong>{store.name}</strong>
                   </label>
@@ -407,10 +429,11 @@ export function DataCenter() {
                   <button
                     type="button"
                     className="button secondary"
+                    disabled={restoreChanged}
                     onClick={() =>
                       downloadSelected(
-                        replacements.map(item => item.key),
-                        'truoc-khi-khoi-phuc-kieu'
+                        new Map(replacements.map(item => [item.key, item.stored.raw!])),
+                        'recovery'
                       )
                     }
                   >
@@ -421,7 +444,7 @@ export function DataCenter() {
               <button
                 type="button"
                 className="button primary"
-                disabled={!chosen.length}
+                disabled={!chosen.length || restoreChanged}
                 onClick={() => {
                   if (
                     replacements.length &&

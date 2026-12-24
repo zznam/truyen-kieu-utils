@@ -66,7 +66,7 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 4. Identify individual empty stores, their byte sizes or unreadable data and open the owning tools.
 5. Refresh inventory from browser storage and see changes made by another tab.
 6. Select individual stores or select the currently visible valid stores in bulk.
-7. Export a dated backup containing every selected store. If one disappears or becomes unreadable before download, the browser identifies it and asks you to review the selection.
+7. Export a dated backup containing every selected store. If one changes, disappears or becomes unreadable before download, the browser identifies it and asks you to review the selection. The same check protects recovery copies.
 8. Validate a store with its own domain parser before export or restore.
 9. Move supported older saves forward through their existing parser defaults. Bookmarks saved against either line of a couplet resolve to the same passage.
 10. Preview the creation date and validated contents of an archive before applying it.
@@ -76,7 +76,7 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 14. Preselect missing stores, let the reader deselect any of them and leave conflicting stores unselected.
 15. Block overwriting local data that cannot be validated.
 16. Download a separate recovery copy for the selected stores being replaced.
-17. Confirm replacements and recheck that each selected store still has the value shown when it was selected.
+17. Confirm replacements and recheck that each selected store still has the value shown when it was selected. If a refresh detects a change to a selected store, the affected backup or restore selection is cleared. Reverting the change does not reselect it.
 18. Restore only selected stores and attempt to roll back earlier writes if the batch fails.
 19. Update open tools in the current browser after recovery so they can display the restored data.
 20. Undo the most recent restore during the same visit if the affected stores have stayed the same.
