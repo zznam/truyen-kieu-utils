@@ -1,3 +1,4 @@
+import { jsonObject, preservesFields } from './stored-fields'
 import {
   dailyMissions,
   parseReview,
@@ -90,6 +91,14 @@ export function parseGameProgress(value: unknown): GameProgress {
     activity: parseActivity(data.activity),
     history: parseHistory(data.history),
   }
+}
+// Older saves can omit newer counters. Only write back when parsing retains
+// every supplied field, including the review queue and past rewards.
+export function readStoredProgress(value: unknown): GameProgress | null {
+  if (!jsonObject(value) || !Object.hasOwn(value, 'xp') || !Object.hasOwn(value, 'sessions'))
+    return null
+  const progress = parseGameProgress(value)
+  return preservesFields(value, progress) ? progress : null
 }
 export function applyResult(progress: GameProgress, result: GameResult): GameProgress {
   if (
