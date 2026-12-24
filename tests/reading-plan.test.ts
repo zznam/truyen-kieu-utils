@@ -6,6 +6,10 @@ import {
   dayIsValid,
   emptyPlans,
   lastLine,
+  importPlan,
+  planFile,
+  readPlanFile,
+  PLAN_FILE_BYTES,
   listSessions,
   nextLine,
   parsePlans,
@@ -174,4 +178,48 @@ test('a stale note cannot overwrite a more recent version of the same assignment
   const p = annotate(plan(), 121, 'ghi mới', '')
   assert.equal(annotate(p, 121, 'ghi cũ', ''), p)
   assert.equal(annotate(p, 121, 'đã hợp nhất', 'ghi mới').sessions[0].note, 'đã hợp nhất')
+})
+
+test('editable transfer preserves progress and includes notes only on request', () => {
+  const original = annotate(recordProgress(plan(), 121, 123, '2028-03-01'), 121, 'riêng', '')
+  const shared = planFile(original)
+  assert.ok(!shared.includes('riêng'))
+  assert.equal(readPlanFile(shared)?.sessions[0].through, 123)
+  const restored = readPlanFile(planFile(original, true))!
+  assert.deepEqual(restored, original)
+  const shelf = { ...emptyPlans(), active: original.id, plans: [original] }
+  const next = importPlan(shelf, restored, 'copy')
+  assert.equal(next.active, original.id)
+  assert.equal(next.plans[0], original)
+  assert.deepEqual(next.plans[1], { ...original, id: 'copy', title: 'Mùa xuân (2)' })
+  assert.deepEqual(parsePlans(next), next)
+  assert.equal(importPlan(next, original, 'copy'), next)
+  let full = emptyPlans()
+  for (let i = 0; i < 8; i++) full = importPlan(full, original, 'copy-' + i)
+  assert.equal(new Set(full.plans.map(p => p.title)).size, 8)
+  assert.equal(importPlan(full, original, 'too-many'), full)
+  assert.deepEqual(parsePlans(full), full)
+})
+
+test('editable transfer rejects invalid versions, editions, ranges, dates and oversized files', () => {
+  const valid = JSON.parse(planFile(plan()))
+  const first = valid.plan.sessions[0]
+  for (const patch of [{ version: 2 }, { edition: 'other' }, { format: 'other' }, { plan: null }])
+    assert.equal(readPlanFile(JSON.stringify({ ...valid, ...patch })), null)
+  for (const patch of [
+    { through: 125 },
+    { date: '2028-02-29' },
+    { end: 123 },
+    { note: 'x'.repeat(501) },
+  ]) {
+    const bad = {
+      ...valid.plan,
+      sessions: [{ ...first, ...patch }, ...valid.plan.sessions.slice(1)],
+    }
+    assert.equal(readPlanFile(planFile(bad, true)), null)
+    const shelf = emptyPlans()
+    assert.equal(importPlan(shelf, bad, 'copy'), shelf)
+  }
+  assert.equal(readPlanFile('{'), null)
+  assert.equal(readPlanFile(' '.repeat(PLAN_FILE_BYTES) + planFile(plan())), null)
 })

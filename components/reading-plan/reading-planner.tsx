@@ -8,12 +8,14 @@ import { localDay } from '@/lib/gamification'
 import {
   createPlan,
   emptyPlans,
+  importPlan,
   limits,
   parsePlans,
   PLAN_KEY,
   updatePlan,
   type Recipe,
 } from '@/lib/reading-plan'
+import { PlanTransfer } from './plan-transfer'
 import { PlanBuilder } from './plan-builder'
 import { PlanWorkspace } from './plan-workspace'
 
@@ -61,6 +63,20 @@ export function ReadingPlanner() {
           {!storageAvailable && (
             <p role="alert">Trình duyệt chưa thể lưu. Lịch và tiến độ chỉ còn trong phiên này.</p>
           )}
+          <PlanTransfer
+            plan={plan}
+            full={state.plans.length >= limits.plans}
+            add={incoming => {
+              const id = crypto.randomUUID()
+              let name: string | null = null
+              update(shelf => {
+                const next = importPlan(shelf, incoming, id)
+                if (next !== shelf) name = next.plans.at(-1)!.title
+                return next
+              })
+              return name
+            }}
+          />
           {plan && (
             <section className="plan-toolbar">
               <label>

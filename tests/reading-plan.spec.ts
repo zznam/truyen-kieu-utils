@@ -131,3 +131,54 @@ test('different tabs protect an unsaved note while offering the latest saved ver
   await expect(page.getByRole('heading', { name: 'Lịch thứ hai', exact: true })).toBeVisible()
   await expect(page.getByLabel('Lịch đang mở').locator('option')).toHaveCount(1)
 })
+
+test('transfer previews one plan and keeps the active draft while importing an editable copy', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await create(page)
+  await page.getByLabel('Dòng cuối đã đọc').selectOption('122')
+  await page.getByRole('button', { name: 'Lưu vị trí dừng' }).click()
+  await page.getByText('Ghi chú riêng cho buổi đọc', { exact: true }).click()
+  const note = page.getByLabel('Ghi chú buổi đọc')
+  await note.fill('Ghi chú đã lưu')
+  await page.getByRole('button', { name: 'Lưu ghi chú' }).click()
+  await page.getByText('Chuyển một lịch đọc', { exact: true }).click()
+  async function download() {
+    const file = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Tải lịch có thể chỉnh sửa' }).click()
+    return readFile(await (await file).path())
+  }
+  expect((await download()).toString()).not.toContain('Ghi chú đã lưu')
+  const notes = page.getByLabel('Kèm ghi chú riêng đã lưu')
+  await notes.check()
+  const buffer = await download()
+  await expect(notes).not.toBeChecked()
+  await note.fill('Chưa lưu')
+  const input = page.getByLabel('Mở tệp lịch đọc (.json)')
+  const picker = page.getByLabel('Lịch đang mở')
+  await input.setInputFiles({ name: 'copy.json', mimeType: 'application/json', buffer })
+  await expect(page.getByText(/Đã đọc 2 dòng · 1 ghi chú riêng/)).toBeVisible()
+  await expect(picker.locator('option')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Thêm một bản mới' }).click()
+  await expect(note).toHaveValue('Chưa lưu')
+  await expect(picker.locator('option')).toHaveCount(2)
+  await picker.selectOption({ label: 'Lịch thử (2)' })
+  // Reopen without the suggested range, which would show the new-plan form.
+  await page.goto('/reading-plan')
+  await expect(page.getByRole('heading', { name: 'Lịch thử (2)', exact: true })).toBeVisible()
+  await expect(page.getByLabel('Dòng cuối đã đọc')).toHaveValue('122')
+  await page.getByText('Ghi chú riêng cho buổi đọc', { exact: true }).click()
+  await expect(note).toHaveValue('Ghi chú đã lưu')
+  await page.getByText('Chuyển một lịch đọc', { exact: true }).click()
+  await input.setInputFiles({
+    name: 'bad.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{}'),
+  })
+  await expect(page.getByText(/Không đọc được lịch/)).toBeVisible()
+  await expect(picker.locator('option')).toHaveCount(2)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+})
