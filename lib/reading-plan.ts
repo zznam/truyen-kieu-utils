@@ -303,3 +303,49 @@ export function planStats(plan: Plan, today: string) {
   const current = listSessions(plan, 'all', today, '').find(s => !s.completed)
   return { total, read, completed, backlog, current }
 }
+
+// Large enough for 400 sessions with the maximum escaped note length.
+export const PLAN_FILE_BYTES = 2 * 1024 * 1024
+const planFileSchema = z.object({
+  format: z.literal('kieu-reading-plan'),
+  version: z.literal(1),
+  edition: z.literal('truyen-kieu-utils-v1'),
+  plan: planSchema,
+})
+
+export function planFile(plan: Plan, includeNotes = false) {
+  const sessions = plan.sessions.map(session => ({
+    ...session,
+    note: includeNotes ? session.note : '',
+  }))
+  return JSON.stringify({
+    format: 'kieu-reading-plan',
+    version: 1,
+    edition: 'truyen-kieu-utils-v1',
+    plan: { ...plan, sessions },
+  })
+}
+
+export function readPlanFile(text: string): Plan | null {
+  if (new TextEncoder().encode(text).byteLength > PLAN_FILE_BYTES) return null
+  try {
+    const parsed = planFileSchema.safeParse(JSON.parse(text))
+    if (!parsed.success || !validPlan(parsed.data.plan)) return null
+    return parsed.data.plan
+  } catch {
+    return null
+  }
+}
+
+export function importPlan(shelf: Plans, plan: Plan, id: string): Plans {
+  if (shelf.plans.length >= limits.plans || shelf.plans.some(item => item.id === id)) return shelf
+  const titles = new Set(shelf.plans.map(item => item.title))
+  let name = plan.title
+  for (let i = 2; titles.has(name); i++) {
+    const suffix = ' (' + i + ')'
+    name = plan.title.slice(0, limits.title - suffix.length).trimEnd() + suffix
+  }
+  const copy = planSchema.safeParse({ ...plan, id, title: name })
+  if (!copy.success || !validPlan(copy.data)) return shelf
+  return { ...shelf, active: shelf.active ?? id, plans: [...shelf.plans, copy.data] }
+}

@@ -50,4 +50,14 @@ At `/reading-plan`, choose an inclusive range from the imported edition and deci
 
 The versioned `kieu-reading-plans-v1` store supports eight plans, 400 sessions per plan, 40 lines per session and 40 individual rest dates per plan. Each session note supports 500 characters. The finish-date planner supports a horizon of 3,650 days. A schedule extending beyond the session limit can be shortened or built with larger assignments.
 
-Exports exclude private notes. They support reading and calendar use rather than restoring the editable plan. Simultaneous edits to distinct sessions use the latest stored plan. When two tabs edit the same note, the editor keeps the local draft and shows the newer saved text for comparison. When browser storage is unavailable, the current page supports planning, reading updates and export in memory.
+Agenda and iCalendar exports exclude private notes.
+
+## Transfer an editable plan
+
+Open **Chuyển một lịch đọc** to download the current plan as JSON. This includes dates, rest days, the source range, partial progress and completion dates. Private notes are excluded by default. Select **Kèm ghi chú riêng đã lưu** for a personal backup with saved notes. Unsaved edits stay in the editor.
+
+Open a file up to 2 MiB to preview its range, progress and note count. **Thêm một bản mới** adds an independent copy with a fresh identifier. Matching titles receive a numeric suffix. The current plan stays open so its draft is preserved. Use **Lịch đang mở** to switch. Invalid files and imports that would exceed eight plans leave the shelf unchanged.
+
+## Browser storage
+
+Simultaneous edits to distinct sessions use the latest stored plan. When two tabs edit the same note, the editor keeps the local draft and shows the newer saved text for comparison. When browser storage is unavailable, the current page supports planning, reading updates and export in memory.
