@@ -417,3 +417,61 @@ type SpeechWindow = {
     playback: () => { paused: boolean; queued: number; started: number }
   }
 }
+
+test('filtering preserves the unsaved title, reflection and comparison version', async ({
+  page,
+}) => {
+  await page.goto('/reading-room')
+  await addExcerpt(page, 'Mở đầu')
+  await openNotebook(page)
+  const summary = page.getByText('Ghi cảm nhận / đổi tên', { exact: true })
+  await summary.click()
+  await page.getByLabel('Tên đoạn đọc', { exact: true }).fill('Tên bản nháp')
+  const note = page.getByLabel('Cảm nhận riêng')
+  await note.fill('Nháp đang viết')
+  const filter = page.getByLabel('Trạng thái đọc')
+  await filter.selectOption('done')
+  await expect(page.locator('.room-notebook-entry')).toHaveCount(0)
+  const file = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Sao lưu sổ đọc' }).click()
+  expect(await readFile(await (await file).path(), 'utf8')).not.toContain('Nháp đang viết')
+  await page.evaluate(key => {
+    const state = JSON.parse(localStorage.getItem(key)!)
+    state.entries[0].note = 'Ghi chép mới'
+    localStorage.setItem(key, JSON.stringify(state))
+    window.dispatchEvent(new StorageEvent('storage', { key }))
+  }, key)
+  await filter.selectOption('all')
+  await summary.click()
+  await expect(note).toHaveValue('Nháp đang viết')
+  await expect(page.getByLabel('Tên đoạn đọc', { exact: true })).toHaveValue('Tên bản nháp')
+  await page.getByText('So sánh với ghi chép đã lưu').click()
+  await expect(page.getByText('Ghi chép mới', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Giữ bản nháp để sửa tiếp' }).click()
+  await note.fill('Đã đối chiếu hai bản')
+  await page.getByRole('button', { name: 'Lưu ghi chép', exact: true }).click()
+  await expect(page.getByText('Đã lưu ghi chép.', { exact: true })).toBeVisible()
+  expect(
+    await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).entries[0], key)
+  ).toMatchObject({ title: 'Tên bản nháp', note: 'Đã đối chiếu hai bản' })
+})
+
+test('a deleted excerpt leaves a recoverable local draft without recreating the notebook', async ({
+  page,
+}) => {
+  await page.goto('/reading-room')
+  await addExcerpt(page, 'Mở đầu')
+  await openNotebook(page)
+  await page.getByText('Ghi cảm nhận / đổi tên', { exact: true }).click()
+  await page.getByLabel('Cảm nhận riêng').fill('Nội dung còn dang dở')
+  await page.evaluate(key => {
+    localStorage.removeItem(key)
+    window.dispatchEvent(new StorageEvent('storage', { key }))
+  }, key)
+  const file = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải bản nháp riêng' }).click()
+  const text = await readFile(await (await file).path(), 'utf8')
+  expect(text).toContain('Nội dung còn dang dở')
+  expect(text).toContain('Nguyễn Du')
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull()
+})
