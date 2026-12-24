@@ -13,6 +13,7 @@ import {
   claimMissionBonus,
   emptyProgress,
   parseGameProgress,
+  readStoredProgress,
 } from '../lib/game-progress'
 
 const date = '2026-10-23'
@@ -144,4 +145,20 @@ test('history and activity stay bounded and recent days cross leap days and year
   ])
   assert.equal(recentDays('2026-01-01')[0], '2025-12-26')
   assert.deepEqual(recentDays(''), [])
+})
+
+test('classic game writes accept older counters but protect lossy and newer saves', () => {
+  const old = { xp: 40, sessions: 1 }
+  assert.deepEqual(readStoredProgress(old), { ...emptyProgress(), ...old })
+  const complete = applyResult(emptyProgress(), { ...result, outcomes: misses })
+  assert.deepEqual(readStoredProgress(complete), complete)
+  for (const data of [
+    null,
+    {},
+    { ...old, version: 2 },
+    { ...old, correct: 6 },
+    { ...old, review: [{ mode: 'unknown', verseId: 1 }] },
+  ]) {
+    assert.equal(readStoredProgress(data), null)
+  }
 })

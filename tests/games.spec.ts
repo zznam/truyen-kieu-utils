@@ -145,14 +145,18 @@ test('blocked storage still permits completion and explains session-only progres
   await page.getByRole('link', { name: 'Xem hành trình' }).click()
   await expect(page.getByText('50 XP', { exact: true })).toBeVisible()
 })
-test('malformed stored progress does not break a fresh game', async ({ page }) => {
+test('malformed progress stays intact while new results remain usable in memory', async ({
+  page,
+}) => {
   await page.addInitScript(key => localStorage.setItem(key, '{broken json'), GAME_STORAGE_KEY)
   await page.goto('/play/missing')
   await page.getByRole('button', { name: 'Bắt đầu · 5 câu' }).click()
   await finish(page, createQuestions('missing', seed))
-  expect(
-    await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).xp, GAME_STORAGE_KEY)
-  ).toBe(50)
+  await expect(page.getByText('Đúng 5/5 câu · +50 XP · Tổng 50 XP')).toBeVisible()
+  await expect(page.getByText(/Không thể lưu trong trình duyệt/)).toBeVisible()
+  expect(await page.evaluate(key => localStorage.getItem(key), GAME_STORAGE_KEY)).toBe(
+    '{broken json'
+  )
 })
 for (const width of [320, 390, 768, 820, 1001, 1280]) {
   test(`game hub and active order game fit ${width}px in both themes`, async ({ page }) => {
@@ -345,3 +349,21 @@ for (const width of [320, 390, 768, 1280]) {
     }
   })
 }
+
+test('a cleared game cannot be resurrected by a stale tab completing another round', async ({
+  page,
+}) => {
+  await page.addInitScript(
+    key => localStorage.setItem(key, JSON.stringify({ xp: 80, sessions: 2, dates: [] })),
+    GAME_STORAGE_KEY
+  )
+  await page.goto('/play/missing')
+  await page.getByRole('button', { name: 'Bắt đầu · 5 câu' }).click()
+  // No storage event has reached this tab yet.
+  await page.evaluate(key => localStorage.removeItem(key), GAME_STORAGE_KEY)
+  await finish(page, createQuestions('missing', seed))
+  await expect(page.getByText('Đúng 5/5 câu · +50 XP · Tổng 50 XP')).toBeVisible()
+  expect(
+    await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), GAME_STORAGE_KEY)
+  ).toMatchObject({ xp: 50, sessions: 1 })
+})
