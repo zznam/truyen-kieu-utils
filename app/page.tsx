@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,13 +16,18 @@ import { LearningDirectory } from '@/components/learning-directory'
 import { Landscape } from '@/components/landscape'
 import { PassageCard } from '@/components/passage-card'
 import { useLibrary } from '@/components/library-provider'
-import { dailyPassage, getPassage } from '@/lib/kieu'
+import { getPassage } from '@/lib/kieu'
+import { dailyReadings, dailyReadingText } from '@/lib/daily-reading'
+import { useLocalDay } from '@/hooks/use-local-day'
+import { downloadText } from '@/components/download-text'
 
 export default function Home() {
   const [query, setQuery] = useState('')
-  const [daily, setDaily] = useState(getPassage(1))
+  const today = useLocalDay()
+  const [selectedDay, setSelectedDay] = useState('')
+  const days = dailyReadings(today)
+  const reading = days.find(item => item.day === selectedDay) ?? days[0]
   const { library } = useLibrary()
-  useEffect(() => setDaily(dailyPassage(new Date())), [])
   return (
     <div className="shell home">
       <section className="hero">
@@ -162,12 +167,54 @@ export default function Home() {
             <br /> Một khoảng lặng.
           </h2>
           <p>Đôi khi, chỉ một câu thơ cũng đủ để nhìn ngày hôm nay khác đi một chút.</p>
+          {reading && (
+            <div className="daily-archive">
+              <label>
+                Bảy ngày cùng Kiều
+                <select
+                  value={reading.day}
+                  onChange={event =>
+                    setSelectedDay(event.target.value === today ? '' : event.target.value)
+                  }
+                >
+                  {days.map(({ day }, index) => (
+                    <option key={day} value={day}>
+                      {index === 0 ? 'Hôm nay · ' : ''}
+                      {day.split('-').reverse().join('/')}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                className="text-button"
+                onClick={() =>
+                  downloadText(
+                    dailyReadingText(today),
+                    'bay-ngay-kieu-' + today + '.txt',
+                    'text/plain;charset=utf-8'
+                  )
+                }
+              >
+                Tải 7 đoạn thơ có nguồn
+              </button>
+            </div>
+          )}
           <Link href="/saved" className="text-link">
             <Bookmark size={16} />
             Ghé bộ sưu tập của bạn <ArrowRight size={16} />
           </Link>
         </div>
-        <PassageCard passage={daily} label="GỬI BẠN HÔM NAY" />
+        <div aria-live="polite">
+          <PassageCard
+            key={reading?.day}
+            passage={reading?.passage ?? getPassage(1)}
+            label={
+              !reading || reading.day === today
+                ? 'GỬI BẠN HÔM NAY'
+                : 'NGÀY ' + reading.day.split('-').reverse().join('/')
+            }
+          />
+        </div>
       </section>
       <section className="heritage-note">
         <span className="mini-seal">k.</span>
