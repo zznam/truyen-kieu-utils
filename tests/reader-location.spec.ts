@@ -140,7 +140,7 @@ test('whole-word search keeps its tone setting across pages and offers broader r
 }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   await page.goto('/full?q=người')
-  const mode = page.getByLabel('Cách tìm', { exact: true })
+  const mode = page.getByRole('combobox', { name: 'Cách tìm', exact: true })
   await mode.selectOption('exact')
   await page.getByRole('button', { name: 'Trang sau' }).click()
   await expect(page).toHaveURL(/match=exact&page=2/)
