@@ -100,3 +100,37 @@ test('browser history restores the search page after following a passage source'
   await expect(page).toHaveURL(new RegExp(`${destination!.replace('?', '\\?')}$`))
   await expect(page.getByRole('textbox', { name: 'Tìm trong Truyện Kiều' })).toHaveValue('')
 })
+
+test('search previews preserve the exact saved line and resume focuses it on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/full')
+  await page.getByLabel('Đến dòng thơ').fill('3257')
+  await page.getByRole('button', { name: 'Đến dòng đã chọn' }).click()
+  await page.goto('/full')
+  await expect(page.locator('#line-3257')).toHaveClass(/highlighted/)
+  await expect(page.locator('#line-3257')).toBeInViewport()
+  await page.getByLabel('Tìm trong Truyện Kiều').fill('tram nam')
+  await page.locator('#line-1 .verse-text-button').click()
+  await expect(
+    page.getByRole('button', { name: 'Lưu vị trí đọc tại dòng 1', exact: true })
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Đọc tiếp từ dòng 3257' }).click()
+  await expect(page).toHaveURL(/full\?line=3257$/)
+  await expect(page.locator('#line-3257 .verse-text-button')).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+})
+
+test('a reader can deliberately resume on the second line of a search result', async ({ page }) => {
+  await page.goto('/full?q=2')
+  await expect(page.locator('.verse-row')).toHaveCount(1)
+  await page.locator('#line-2 .verse-text-button').click()
+  await page.getByRole('button', { name: 'Lưu vị trí đọc tại dòng 2' }).click()
+  await page.keyboard.press('Escape')
+  await page.goto('/full')
+  await expect(page.locator('#line-2')).toHaveClass(/highlighted/)
+})

@@ -20,7 +20,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 
 - Responsive literary design with light and dark themes, keyboard navigation, and reduced-motion support.
 - Self-hosted Noto Serif and Noto Sans with Vietnamese glyph coverage and real italics; no external font service is needed at runtime or build time.
-- Paginated reader with accent-insensitive Vietnamese search, exact line lookup, four text sizes, and a remembered reading position. Search links retain the query and result page when copied or reloaded.
+- Paginated reader with accent-insensitive Vietnamese search, exact line lookup, four text sizes, and a remembered reading position. Search links retain the query and result page when copied or reloaded. Previewing search matches leaves the saved position intact. Use **Đọc tiếp từ dòng** to return to it or save a new position in the passage dialog.
 - Browser-local passage bookmarks, collections searchable by text or source line, text export, copy and direct source links. Either line of a couplet resolves to one saved passage.
 - [Giải nghĩa Truyện Kiều](docs/EXPLANATIONS.md) at `/explanations` provides attributed historical footnotes, word lookup and a downloadable database.
 - [Explanation comparison](docs/EXPLANATIONS.md#explanation-comparison--20-improvements) lines up modern and 1911 readings against the imported edition. Readers can compare wording, build private evidence dossiers and publish attributed reports.
