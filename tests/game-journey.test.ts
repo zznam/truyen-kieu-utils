@@ -3,6 +3,9 @@ import test from 'node:test'
 import { createQuestions, createReviewQuestion, type GameMode } from '../lib/games'
 import {
   dailyMissions,
+  selectReview,
+  reviewKey,
+  completeReview,
   parseReview,
   recentDays,
   updateReview,
@@ -161,4 +164,22 @@ test('classic game writes accept older counters but protect lossy and newer save
   ]) {
     assert.equal(readStoredProgress(data), null)
   }
+})
+
+test('targeted review keeps queue order, separates modes and ignores stale or duplicate choices', () => {
+  const extra = { mode: 'continuation' as const, verseId: misses[0].verseId }
+  const queue = [...misses, extra]
+  assert.deepEqual(
+    selectReview(queue, [reviewKey(extra), 'missing:0', reviewKey(extra), reviewKey(misses[1])]),
+    [misses[1], extra]
+  )
+  assert.deepEqual(selectReview(queue, queue.map(reviewKey)), misses)
+  const remaining = queue.slice(1)
+  const resolved = completeReview(remaining, [
+    misses[0],
+    { ...extra, correct: true, hinted: false },
+  ])
+  assert.deepEqual(resolved.review, misses.slice(1))
+  assert.deepEqual(resolved.recovered, [extra.verseId])
+  assert.equal(completeReview(remaining, [misses[0]]).review, remaining)
 })

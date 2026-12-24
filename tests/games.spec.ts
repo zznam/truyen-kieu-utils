@@ -367,3 +367,43 @@ test('a cleared game cannot be resurrected by a stale tab completing another rou
     await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), GAME_STORAGE_KEY)
   ).toMatchObject({ xp: 50, sessions: 1 })
 })
+
+test('targeted review reaches later questions across filters without changing scores', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  const queue = createQuestions('missing', seed).map(q => ({
+    mode: q.mode,
+    verseId: q.passage[0].id,
+  }))
+  const extra = { mode: 'continuation' as const, verseId: queue[0].verseId }
+  const review = [...queue, extra]
+  await page.addInitScript(
+    ({ key, review }) => localStorage.setItem(key, JSON.stringify({ xp: 40, sessions: 1, review })),
+    { key: GAME_STORAGE_KEY, review }
+  )
+  await page.goto('/play/review')
+  await page.getByText('Tự chọn câu để ôn', { exact: true }).click()
+  const picker = page.locator('.review-picker')
+  const choices = picker.getByRole('checkbox')
+  for (let index = 0; index < 5; index++) await choices.nth(index).check()
+  await expect(choices.last()).toBeDisabled()
+  await picker.getByRole('button', { name: 'Đặt lại lựa chọn' }).click()
+  await picker.getByLabel('Dòng mở đầu').fill(String(extra.verseId))
+  await expect(choices).toHaveCount(2)
+  await picker.getByLabel('Trò chơi cần ôn').selectOption('continuation')
+  await choices.first().check()
+  await picker.getByLabel('Trò chơi cần ôn').selectOption('missing')
+  await choices.first().check()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+  await picker.getByRole('button', { name: 'Ôn 2 câu đã chọn' }).click()
+  await finish(
+    page,
+    [queue[0], extra].map(item => createReviewQuestion(item)!)
+  )
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), GAME_STORAGE_KEY)
+  expect(saved).toMatchObject({ xp: 40, sessions: 1, review: queue.slice(1) })
+  await expect(page.getByText('Tự chọn câu để ôn', { exact: true })).toBeVisible()
+})
