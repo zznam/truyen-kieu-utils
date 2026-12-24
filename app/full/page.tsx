@@ -6,7 +6,15 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import './quote-finder.css'
 import { Search, ArrowLeft, ArrowRight, Bookmark, X, BookOpen, Sparkles } from 'lucide-react'
-import { verses, PAGE_SIZE, searchVerses, getPassage, normalize } from '@/lib/kieu'
+import {
+  verses,
+  PAGE_SIZE,
+  searchVerses,
+  getPassage,
+  searchMode,
+  verseMatcher,
+  type SearchMode,
+} from '@/lib/kieu'
 import { useLibrary } from '@/components/library-provider'
 import { PassageActions } from '@/components/passage-card'
 import {
@@ -27,16 +35,19 @@ const PassageNotes = dynamic(() => import('@/components/explanations/passage-not
   loading: () => <p role="status">Đang mở chú giải…</p>,
 })
 
-function Highlight({ text, query }: { text: string; query: string }) {
-  const displayText = text.normalize('NFC')
-  const term = normalize(query.trim())
-  const start = normalize(displayText).indexOf(term)
-  if (!term || start < 0) return <>{displayText}</>
+function Highlight({ text, query, mode }: { text: string; query: string; mode: SearchMode }) {
+  const display = text.normalize('NFC')
+  const spans = verseMatcher(query, mode).matches(display)
+  const pieces = []
+  let cursor = 0
+  for (const { start, end } of spans) {
+    pieces.push(display.slice(cursor, start), <mark key={start}>{display.slice(start, end)}</mark>)
+    cursor = end
+  }
   return (
     <>
-      {displayText.slice(0, start)}
-      <mark>{displayText.slice(start, start + term.length)}</mark>
-      {displayText.slice(start + term.length)}
+      {pieces}
+      {display.slice(cursor)}
     </>
   )
 }
@@ -45,6 +56,7 @@ function Reader() {
   const routeKey = searchParams.toString()
   const { library, ready, setProgress, setFontSize, toggleSaved } = useLibrary()
   const [query, setQuery] = useState('')
+  const [mode, setMode] = useState<SearchMode>('loose')
   const deferredQuery = useDeferredValue(query)
   const [page, setPage] = useState(0)
   const [jump, setJump] = useState('')
@@ -58,7 +70,7 @@ function Reader() {
   const passageTrigger = useRef<HTMLButtonElement | null>(null)
   const pendingJumpFocus = useRef(false)
   const searchPending = query !== deferredQuery
-  const results = useMemo(() => searchVerses(deferredQuery), [deferredQuery])
+  const results = useMemo(() => searchVerses(deferredQuery, mode), [deferredQuery, mode])
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE))
   const safePage = Math.min(page, pages - 1)
   const visible = results.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE)
@@ -77,6 +89,7 @@ function Reader() {
       Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage - 1 : 0
     const requested = Number(params.get('line'))
     const id = verses.some(verse => verse.id === requested) ? requested : library.progress
+    setMode(searchMode(params.get('match')))
     setQuery(search)
     setPage(search.trim() ? searchPage : Math.floor((id - 1) / PAGE_SIZE))
     setHighlight(!search.trim() && (params.has('line') || id !== verses[0].id) ? id : null)
@@ -91,10 +104,11 @@ function Reader() {
     }
     line.scrollIntoView({ block: 'center' })
   }, [highlight, ready, safePage, deferredQuery, jumpRequest])
-  function replaceLocation(search: string, nextPage: number, lineId?: number) {
+  function replaceLocation(search: string, nextPage: number, lineId?: number, nextMode = mode) {
     const params = new URLSearchParams()
     if (search.trim()) {
       params.set('q', search)
+      if (nextMode !== 'loose') params.set('match', nextMode)
       if (nextPage > 0) params.set('page', String(nextPage + 1))
     } else {
       params.set('line', String(lineId ?? verses[nextPage * PAGE_SIZE].id))
@@ -103,11 +117,12 @@ function Reader() {
     initialized.current = params.toString()
     window.history.replaceState(null, '', `/full?${params}`)
   }
-  function changeSearch(value: string) {
+  function changeSearch(value: string, nextMode = mode) {
+    setMode(nextMode)
     setQuery(value)
     setPage(0)
     setHighlight(null)
-    replaceLocation(value, 0)
+    replaceLocation(value, 0, undefined, nextMode)
   }
   function clearSearch() {
     changeSearch('')
@@ -243,6 +258,21 @@ function Reader() {
                 </button>
               )}
             </div>
+            <label className="reader-match">
+              Cách tìm
+              <select
+                value={mode}
+                onChange={event => {
+                  const next = searchMode(event.target.value)
+                  if (query.trim()) changeSearch(query, next)
+                  else setMode(next)
+                }}
+              >
+                <option value="loose">Tìm cả một phần từ</option>
+                <option value="word">Nguyên từ, không phân biệt dấu</option>
+                <option value="exact">Nguyên từ, đúng dấu</option>
+              </select>
+            </label>
           </div>
           <details
             className="reader-quote-finder"
@@ -285,7 +315,7 @@ function Reader() {
                 >
                   <span className="line-number">{verse.id}</span>
                   <span className="verse-text">
-                    <Highlight text={verse.text} query={deferredQuery} />
+                    <Highlight text={verse.text} query={deferredQuery} mode={mode} />
                   </span>
                 </button>
                 <button
@@ -308,7 +338,13 @@ function Reader() {
               <div className="empty-state">
                 <Search size={30} />
                 <h2>Chưa tìm thấy câu thơ</h2>
-                <p>Thử một từ ngắn hơn hoặc tìm không dấu, như “tram nam”.</p>
+                {mode === 'loose' ? (
+                  <p>Thử một từ ngắn hơn hoặc tìm không dấu, như “tram nam”.</p>
+                ) : (
+                  <button className="text-button" onClick={() => changeSearch(query, 'loose')}>
+                    Tìm rộng hơn với cùng từ khóa
+                  </button>
+                )}
                 <button className="button secondary" onClick={clearSearch}>
                   Đọc toàn bộ tác phẩm
                 </button>

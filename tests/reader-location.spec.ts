@@ -134,3 +134,25 @@ test('a reader can deliberately resume on the second line of a search result', a
   await page.goto('/full')
   await expect(page.locator('#line-2')).toHaveClass(/highlighted/)
 })
+
+test('whole-word search keeps its tone setting across pages and offers broader results', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/full?q=người')
+  const mode = page.getByLabel('Cách tìm', { exact: true })
+  await mode.selectOption('exact')
+  await page.getByRole('button', { name: 'Trang sau' }).click()
+  await expect(page).toHaveURL(/match=exact&page=2/)
+  await page.reload()
+  await expect(mode).toHaveValue('exact')
+  await expect(page.locator('.reader-meta')).toContainText('Trang 2')
+  await page.getByLabel('Tìm trong Truyện Kiều').fill('tram nam trong coi')
+  await page.getByRole('button', { name: 'Tìm rộng hơn với cùng từ khóa' }).click()
+  await expect(mode).toHaveValue('loose')
+  await expect(page.locator('#line-1 mark')).toHaveText('Trăm năm trong cõi')
+  await expect(page).not.toHaveURL(/match=|page=/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true
+  )
+})
