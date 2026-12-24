@@ -79,7 +79,7 @@ function Reader() {
     const id = verses.some(verse => verse.id === requested) ? requested : library.progress
     setQuery(search)
     setPage(search.trim() ? searchPage : Math.floor((id - 1) / PAGE_SIZE))
-    setHighlight(!search.trim() && params.has('line') ? id : null)
+    setHighlight(!search.trim() && (params.has('line') || id !== verses[0].id) ? id : null)
   }, [ready, library.progress, routeKey])
   useEffect(() => {
     if (!highlight || !ready) return
@@ -132,12 +132,15 @@ function Reader() {
     event.preventDefault()
     const id = Number(jump)
     if (!Number.isInteger(id) || id < 1 || id > verses.length) return
+    setProgress(id)
+    focusLine(id)
+  }
+  function focusLine(id: number) {
     pendingJumpFocus.current = true
     setJumpRequest(value => value + 1)
     setQuery('')
     setPage(Math.floor((id - 1) / PAGE_SIZE))
     setHighlight(id)
-    setProgress(id)
     replaceLocation('', Math.floor((id - 1) / PAGE_SIZE), id)
   }
   return (
@@ -164,6 +167,13 @@ function Reader() {
               <span style={{ width: `${Math.round((library.progress / verses.length) * 100)}%` }} />
             </div>
             <small>{Math.round((library.progress / verses.length) * 100)}% bản văn</small>
+            <button
+              className="text-button"
+              disabled={!ready}
+              onClick={() => focusLine(library.progress)}
+            >
+              Đọc tiếp từ dòng {library.progress}
+            </button>
           </div>
           <form onSubmit={jumpTo}>
             <label htmlFor="jump-line">Đến dòng thơ</label>
@@ -269,7 +279,8 @@ function Reader() {
                   onClick={event => {
                     passageTrigger.current = event.currentTarget
                     setSelected(verse.id)
-                    setProgress(verse.id)
+                    // Looking up a passage should not move the reader's saved place.
+                    if (!deferredQuery.trim()) setProgress(verse.id)
                   }}
                 >
                   <span className="line-number">{verse.id}</span>
@@ -356,6 +367,18 @@ function Reader() {
             ))}
           </blockquote>
           <PassageActions passage={passage} onReadContext={() => setSelected(null)} />
+          {selected !== null && deferredQuery.trim() && (
+            <button
+              className="text-button"
+              disabled={selected === library.progress}
+              onClick={() => setProgress(selected)}
+            >
+              {selected === library.progress
+                ? 'Đã lưu vị trí đọc tại dòng '
+                : 'Lưu vị trí đọc tại dòng '}
+              {selected}
+            </button>
+          )}
           {!!passage.length && (
             <Link
               className="text-button"
