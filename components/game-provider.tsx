@@ -12,7 +12,7 @@ import {
 } from '@/lib/game-progress'
 
 import { useLocalStore } from '@/hooks/use-local-store'
-import { updateReview, type Outcome } from '@/lib/game-journey'
+import { completeReview, type Outcome } from '@/lib/game-journey'
 import { localDateKey } from '@/lib/games'
 import { useGamification } from './gamification-provider'
 
@@ -73,17 +73,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const reviewAnswers = (outcomes: Outcome[]) => {
     let recovered: number[] = []
     update(previous => {
-      recovered = outcomes
-        .filter(
-          outcome =>
-            outcome.correct &&
-            !outcome.hinted &&
-            previous.review.some(
-              item => item.verseId === outcome.verseId && item.mode === outcome.mode
-            )
-        )
-        .map(outcome => outcome.verseId)
-      return { ...previous, review: updateReview(previous.review, outcomes) }
+      const result = completeReview(previous.review, outcomes)
+      recovered = result.recovered
+      return result.review === previous.review ? previous : { ...previous, review: result.review }
     })
     if (recovered.length) track({ type: 'review', id: crypto.randomUUID(), verseIds: recovered })
   }

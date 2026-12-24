@@ -604,3 +604,55 @@
   padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
+
+.review-picker {
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.review-picker summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.review-picker > * + * {
+  margin-top: 0.8rem;
+}
+.review-picker > label {
+  display: grid;
+  gap: 0.3rem;
+}
+.review-picker :is(select, input:not([type='checkbox'])) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.review-choices {
+  max-height: 16rem;
+  overflow: auto;
+}
+.review-choices label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.review-choices input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--green);
+}
+.review-picker .button {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+}

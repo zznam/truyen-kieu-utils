@@ -74,3 +74,19 @@ export function recentDays(today: string) {
     return day.toISOString().slice(0, 10)
   })
 }
+
+export function selectReview(items: ReviewItem[], keys: string[]) {
+  const selected = new Set(keys)
+  return items.filter(item => selected.has(reviewKey(item))).slice(0, 5)
+}
+
+// An older review session may finish after another tab has resolved an item.
+// Unlike a new game, review only updates questions still in the notebook.
+export function completeReview(items: ReviewItem[], outcomes: Outcome[]) {
+  const pending = new Set(items.map(reviewKey))
+  const applicable = outcomes.filter(outcome => pending.has(reviewKey(outcome)))
+  const recovered = applicable
+    .filter(outcome => outcome.correct && !outcome.hinted)
+    .map(outcome => outcome.verseId)
+  return { review: applicable.length ? updateReview(items, applicable) : items, recovered }
+}

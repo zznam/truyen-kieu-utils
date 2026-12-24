@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Bookmark, Check, Lightbulb, RotateCcw, Trophy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLibrary } from '@/components/library-provider'
-import type { Outcome } from '@/lib/game-journey'
+import { ReviewPicker } from './review-picker'
+import type { Outcome, ReviewItem } from '@/lib/game-journey'
 import { useGameProgress } from '@/components/game-provider'
 import {
   answerPoints,
@@ -47,11 +48,11 @@ export function GameSession({ mode }: { mode: PlayMode | 'review' }) {
   useEffect(() => {
     if (submitted) feedback.current?.focus()
   }, [submitted])
-  function start() {
+  function start(items: ReviewItem[] = progress.review) {
     const date = localDateKey()
     const id = mode === 'daily' ? `daily:${date}` : crypto.randomUUID()
     const questions = reviewing
-      ? progress.review.slice(0, 5).flatMap(item => {
+      ? items.slice(0, 5).flatMap(item => {
           const question = createReviewQuestion(item)
           return question ? [question] : []
         })
@@ -156,10 +157,11 @@ export function GameSession({ mode }: { mode: PlayMode | 'review' }) {
             </p>
           )}
           {(!reviewing || total > 0) && (
-            <button className="button primary" onClick={start} disabled={!ready || !total}>
+            <button className="button primary" onClick={() => start()} disabled={!ready || !total}>
               {ready ? `Bắt đầu · ${total} câu` : 'Đang mở sổ thành tích…'} <ArrowRight size={17} />
             </button>
           )}
+          {reviewing && ready && <ReviewPicker items={progress.review} start={start} />}
           {reviewing && ready && !total && (
             <Link href="/play" className="text-link">
               Khám phá các trò chơi <ArrowRight size={16} />
@@ -210,7 +212,7 @@ export function GameSession({ mode }: { mode: PlayMode | 'review' }) {
             <div className="game-actions">
               <button
                 className="button primary"
-                onClick={start}
+                onClick={() => start()}
                 disabled={reviewing && !progress.review.length}
               >
                 <RotateCcw size={16} />{' '}
@@ -224,6 +226,7 @@ export function GameSession({ mode }: { mode: PlayMode | 'review' }) {
                 Xem hành trình <ArrowRight size={16} />
               </Link>
             </div>
+            {reviewing && <ReviewPicker items={progress.review} start={start} />}
           </section>
           <section className="play-section" aria-labelledby="review-title">
             <h2 id="review-title">Mang theo những câu thơ</h2>
