@@ -28,10 +28,29 @@ import {
 
 type UpdateNotebook = (recipe: (current: ReadingRoomState) => ReadingRoomState) => boolean
 
-function EntryEditor({ entry, update }: { entry: ReadingEntry; update: UpdateNotebook }) {
-  const [title, setTitle] = useState(entry.title)
-  const [note, setNote] = useState(entry.note)
-  const [baseline, setBaseline] = useState({ title: entry.title, note: entry.note })
+type NoteDraft = {
+  original: ReadingEntry
+  title: string
+  note: string
+}
+function EntryEditor({
+  entry,
+  update,
+  draft,
+  change,
+}: {
+  entry: ReadingEntry
+  update: UpdateNotebook
+  draft?: NoteDraft
+  change: (value: NoteDraft | null) => void
+}) {
+  const baseline = draft?.original ?? entry
+  const { title, note } = draft ?? entry
+  function edit(nextTitle: string, nextNote: string) {
+    setMessage('')
+    if (nextTitle === baseline.title && nextNote === baseline.note) change(null)
+    else change({ original: baseline, title: nextTitle, note: nextNote })
+  }
   const [message, setMessage] = useState('')
   const changedElsewhere = baseline.note !== entry.note || baseline.title !== entry.title
   return (
@@ -51,7 +70,7 @@ function EntryEditor({ entry, update }: { entry: ReadingEntry; update: UpdateNot
           })
           if (conflict) setMessage('Ghi chép đã đổi ở thẻ khác. Hãy nạp bản mới trước khi lưu.')
           else {
-            setBaseline({ title: title.trim(), note })
+            change(null)
             setMessage('Đã lưu ghi chép.')
           }
         }}
@@ -62,7 +81,7 @@ function EntryEditor({ entry, update }: { entry: ReadingEntry; update: UpdateNot
             value={title}
             required
             maxLength={80}
-            onChange={event => setTitle(event.target.value)}
+            onChange={event => edit(event.target.value, note)}
           />
         </label>
         <label>
@@ -71,28 +90,45 @@ function EntryEditor({ entry, update }: { entry: ReadingEntry; update: UpdateNot
             rows={4}
             value={note}
             maxLength={2000}
-            onChange={event => setNote(event.target.value)}
+            onChange={event => edit(title, event.target.value)}
           />
         </label>
         <button className="button secondary" disabled={!title.trim()}>
           Lưu ghi chép
         </button>
         {changedElsewhere && (
-          <button
-            type="button"
-            className="button secondary"
-            onClick={() => {
-              setNote(entry.note)
-              setTitle(entry.title)
-              setBaseline({ title: entry.title, note: entry.note })
-              setMessage('Đã nạp bản mới.')
-            }}
-          >
-            Nạp ghi chép mới
-          </button>
+          <>
+            <details>
+              <summary>So sánh với ghi chép đã lưu</summary>
+              <h4>{entry.title}</h4>
+              <p style={{ whiteSpace: 'pre-wrap' }}>{entry.note || 'Chưa có cảm nhận.'}</p>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  change({ original: entry, title, note })
+                  setMessage('Đã giữ bản nháp. Kiểm tra nội dung trước khi lưu thay bản mới.')
+                }}
+              >
+                Giữ bản nháp để sửa tiếp
+              </button>
+            </details>
+            <button
+              type="button"
+              className="button secondary"
+              onClick={() => {
+                change(null)
+                setMessage('Đã nạp bản mới.')
+              }}
+            >
+              Nạp ghi chép mới
+            </button>
+          </>
         )}
         <p role="status">
-          {message || (changedElsewhere ? 'Ghi chép này đã thay đổi ở thẻ khác.' : '')}
+          {changedElsewhere
+            ? 'Ghi chép đã đổi ở thẻ khác. Hãy so sánh hai bản trước khi lưu.'
+            : message || (draft ? 'Có thay đổi chưa lưu.' : '')}
         </p>
       </form>
     </details>
@@ -116,6 +152,19 @@ export function NotebookPanel({
   const [message, setMessage] = useState('')
   const [deleting, setDeleting] = useState<ReadingEntry | null>(null)
   const fileRequest = useRef(0)
+  // A filter can unmount an editor. Keep unsaved text and its original
+  // comparison version here, separately from storage and notebook exports.
+  const [drafts, setDrafts] = useState(() => new Map<string, NoteDraft>())
+  function changeDraft(key: string, draft: NoteDraft | null) {
+    setDrafts(previous => {
+      const next = new Map(previous)
+      if (draft) next.set(key, draft)
+      else next.delete(key)
+      return next
+    })
+  }
+  const present = new Set(state.entries.map(rangeKey))
+  const detached = [...drafts].filter(([key]) => !present.has(key))
   const filtered = state.entries.filter(
     entry => (status === 'all' || status === entry.status) && readingEntryMatches(entry, query)
   )
@@ -150,6 +199,44 @@ export function NotebookPanel({
       </p>
       {!state.entries.length && <p>Chọn một đoạn trong thẻ Đọc & nhớ, rồi thêm vào sổ.</p>}
       {state.entries.length > 0 && !filtered.length && <p>Chưa có ghi chép khớp bộ lọc.</p>}
+      {!!drafts.size && (
+        <p className="room-notice">
+          {drafts.size} bản nháp chưa lưu. Bản nháp chỉ ở trang này và chưa có trong bản sao lưu.
+        </p>
+      )}
+      {detached.map(([key, draft]) => (
+        <section className="room-card" key={key}>
+          <h3>
+            Đoạn dòng {draft.original.start}–{draft.original.end} đã bị xóa ở thẻ khác
+          </h3>
+          <p>Bạn có thể giữ lại nội dung đang viết trong tệp riêng.</p>
+          <div className="room-actions">
+            <button
+              className="button secondary"
+              onClick={() =>
+                downloadText(
+                  readingRoomText({
+                    version: 1,
+                    entries: [{ ...draft.original, title: draft.title, note: draft.note }],
+                  }),
+                  'ban-nhap-so-doc.txt',
+                  'text/plain;charset=utf-8'
+                )
+              }
+            >
+              Tải bản nháp riêng
+            </button>
+            <button
+              className="text-button"
+              onClick={() => {
+                if (window.confirm('Bỏ bản nháp chưa lưu này?')) changeDraft(key, null)
+              }}
+            >
+              Bỏ bản nháp
+            </button>
+          </div>
+        </section>
+      ))}
       <ol className="room-notebook">
         {filtered.map(entry => {
           const index = state.entries.indexOf(entry)
@@ -195,7 +282,12 @@ export function NotebookPanel({
                   Xóa đoạn
                 </button>
               </div>
-              <EntryEditor entry={entry} update={update} />
+              <EntryEditor
+                entry={entry}
+                update={update}
+                draft={drafts.get(rangeKey(entry))}
+                change={draft => changeDraft(rangeKey(entry), draft)}
+              />
             </li>
           )
         })}
@@ -309,8 +401,8 @@ export function NotebookPanel({
           <AlertDialogHeader>
             <AlertDialogTitle>Xóa đoạn khỏi sổ đọc?</AlertDialogTitle>
             <AlertDialogDescription>
-              Cảm nhận và vị trí của đoạn này sẽ bị xóa. Bản văn, dấu trang và điểm trò chơi vẫn
-              được giữ.
+              Cảm nhận, bản nháp và vị trí của đoạn này sẽ bị xóa. Bản văn, dấu trang và điểm trò
+              chơi vẫn được giữ.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -318,7 +410,7 @@ export function NotebookPanel({
             <AlertDialogAction
               onClick={() => {
                 if (!deleting) return
-                update(current => {
+                const removed = update(current => {
                   const latest = current.entries.find(
                     entry => rangeKey(entry) === rangeKey(deleting)
                   )
@@ -333,6 +425,7 @@ export function NotebookPanel({
                     ),
                   }
                 })
+                if (removed) changeDraft(rangeKey(deleting), null)
                 setDeleting(null)
               }}
             >
