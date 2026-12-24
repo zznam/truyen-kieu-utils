@@ -416,3 +416,52 @@ export function decodeWorkshopShare(value: string): WorkshopStanza[] | null {
   }
   return result
 }
+
+export type GeneratedPair = {
+  stanza: WorkshopStanza
+  six: Verse
+  eight: Verse
+}
+
+// A handoff must reproduce exactly what the reader saw. Reject a partial
+// response or mismatched text instead of attaching the wrong source credits.
+export function readGeneratedPairs(input: unknown, expected: number): GeneratedPair[] | null {
+  if (
+    !Array.isArray(input) ||
+    input.length !== expected ||
+    expected < 1 ||
+    expected > MAX_WORKSHOP_STANZAS
+  )
+    return null
+  const pairs: GeneratedPair[] = []
+  for (const [index, item] of input.entries()) {
+    if (!item || typeof item !== 'object') return null
+    const six = byId.get(item.id6)
+    const eight = byId.get(item.id8)
+    if (
+      !six ||
+      !eight ||
+      item.verse6 !== six.text ||
+      item.verse8 !== eight.text ||
+      item.result !== six.text + '\n' + eight.text
+    )
+      return null
+    const stanza = workshopPair(six.id, eight.id, 'generated-' + index)
+    if (!stanza) return null
+    pairs.push({ stanza, six, eight })
+  }
+  return pairs
+}
+
+export function generatedPoemText(pairs: GeneratedPair[]) {
+  return workshopText(
+    {
+      id: 'generated',
+      title: 'Bản ghép Lẩy Kiều',
+      note: '',
+      revision: 0,
+      stanzas: pairs.map(pair => pair.stanza),
+    },
+    'text'
+  )
+}

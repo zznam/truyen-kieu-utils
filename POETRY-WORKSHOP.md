@@ -17,6 +17,10 @@ Open `/lay-kieu/workshop` from **Mở xưởng Lẩy Kiều** on the existing L�
 13. **Attributed sharing and export:** copy or download text/Markdown, or share a link containing only validated source pairs. Private title/reflection text is excluded from the share URL.
 14. **Previewed backup import:** export saved drafts as JSON, validate an incoming file, preview additions and merge new IDs while retaining local drafts on conflicts.
 
+## Start from a generated poem
+
+On `/lay-kieu`, generate up to 16 pairs. Each pair starts selected. Pick the stanzas to keep and use **Sửa trong xưởng** to open a new unsaved composition in source order. The link contains only source IDs. Downloading the selection includes a citation for each pair. The copy button still copies the entire poem, now with source lines.
+
 ## Data and poetic constraints
 
 - The original imported edition remains unchanged. Only lines with exactly six or eight word tokens can form a workshop pair. Combined or irregular entries remain available in the reader and are not split or renumbered.
