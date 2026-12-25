@@ -6,7 +6,6 @@ build/
 coverage/
 test-results/
 playwright-report/
-graft/
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
