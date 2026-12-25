@@ -8,7 +8,7 @@ for product behavior and [CONTRIBUTING.md](CONTRIBUTING.md) for code ownership a
 - Use Node.js 22 and the pnpm version pinned in `package.json`.
 - Read `git status` before editing; preserve unrelated changes and untracked work.
 - Keep changes focused. Do not change dependencies, hosting or CI merely to refactor code.
-- Do not edit `.next/`, `graft/`, `next-env.d.ts` or `*.tsbuildinfo`; they are generated.
+- Do not edit `.next/`, `next-env.d.ts` or `*.tsbuildinfo`; they are generated.
 - Preserve `app/data/truyen-kieu.ts` verbatim. Its IDs refer to the imported edition,
   whose irregular numbering is intentional. Use `lib/kieu.ts` for display and lookup.
 
