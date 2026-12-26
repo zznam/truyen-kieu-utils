@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import type { SnapshotEntry } from '@/lib/data-center'
+import { canKeepOriginal, type SnapshotEntry } from '@/lib/data-center'
 import { dataGroups, dataStores, storeByKey } from '@/lib/data-center-registry'
 import { normalize } from '@/lib/kieu'
 
@@ -237,7 +237,7 @@ export function BackupPanel({
                 <p className={needsAttention(entry) ? 'store-warning' : 'source-muted'}>
                   {statusLabel(entry)}
                 </p>
-                {(entry.status === 'damaged' || entry.status === 'unsupported') && (
+                {canKeepOriginal(entry) && (
                   <details className="source-details">
                     <summary>Giữ lại dữ liệu chưa đọc được</summary>
                     <p>

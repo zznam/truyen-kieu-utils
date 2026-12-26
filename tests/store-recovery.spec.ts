@@ -206,3 +206,49 @@ test('an entirely blocked browser still lists valid archive entries in a read-on
     page.getByRole('alert').filter({ hasText: 'Bạn vẫn có thể xem tệp sao lưu' })
   ).toBeVisible()
 })
+
+test('a library without a font size can be moved, and a one-time failed read retires undo', async ({
+  page,
+}) => {
+  const legacy = { saved: [1], progress: 42 }
+  const key = LIBRARY_STORAGE_KEY
+  const expected = { ...legacy, fontSize: 22 }
+  await page.addInitScript(({ key, legacy }) => localStorage.setItem(key, JSON.stringify(legacy)), {
+    key,
+    legacy,
+  })
+  await page.goto('/data-center')
+  const backup = page.getByRole('region', { name: 'Sao lưu từ trình duyệt' })
+  await backup.getByRole('checkbox', { name: 'Dấu trang và cỡ chữ' }).check()
+  const download = page.waitForEvent('download')
+  await backup.getByRole('button', { name: 'Tải bản sao (1)' }).click()
+  const text = await readFile(await (await download).path(), 'utf8')
+  expect(JSON.parse(text).entries).toEqual([{ key, value: expected }])
+
+  await backup.getByRole('button', { name: 'Bỏ chọn sao lưu' }).click()
+  await page.evaluate(key => localStorage.removeItem(key), key)
+  const restore = page.getByRole('region', { name: 'Khôi phục từ tệp' })
+  await restore.getByLabel('Chọn bản sao Kiều').setInputFiles({
+    name: 'thu-vien-cu.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(makeArchive([{ key, value: legacy }], '2026-12-27T00:00:00.000Z')),
+  })
+  await restore.getByRole('button', { name: 'Khôi phục 1 mục đã chọn' }).click()
+  const undo = restore.getByRole('button', { name: 'Hoàn tác lượt khôi phục' })
+  await expect(undo).toBeEnabled()
+  await page.evaluate(key => {
+    const original = Storage.prototype.getItem
+    Storage.prototype.getItem = function (k) {
+      if (k === key) {
+        Storage.prototype.getItem = original
+        throw new DOMException('Unavailable', 'SecurityError')
+      }
+      return original.call(this, k)
+    }
+  }, key)
+  await undo.click()
+  await expect(restore.getByText(/Không thể hoàn tác vì dữ liệu/)).toBeVisible()
+  await backup.getByRole('button', { name: 'Kiểm tra lại' }).click()
+  await expect(undo).toHaveCount(0)
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), key)).toEqual(expected)
+})

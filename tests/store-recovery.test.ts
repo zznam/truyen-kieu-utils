@@ -11,7 +11,7 @@ import {
   readInventory,
 } from '../lib/data-center'
 import { GAME_STORAGE_KEY } from '../lib/game-progress'
-import { migrateBookmarkIds, parseLibrary } from '../lib/library'
+import { LIBRARY_STORAGE_KEY, migrateBookmarkIds, parseLibrary } from '../lib/library'
 import { readStoredValue } from '../lib/stored-fields'
 
 const date = '2026-12-27T00:00:00.000Z'
@@ -59,6 +59,44 @@ test('one inaccessible key does not hide healthy archives or become a restore ta
     previewRestore(archive, state).map(item => item.status),
     ['same', 'unavailable']
   )
+})
+
+test('library backups default the legacy font size, but require bookmarks and reading position', () => {
+  const key = LIBRARY_STORAGE_KEY
+  const legacy = { saved: [1], progress: 42 }
+  const expected = [{ key, value: { ...legacy, fontSize: 22 } }]
+  const inventory = readInventory({
+    getItem: requested => (requested === key ? JSON.stringify(legacy) : null),
+  })
+  assert.deepEqual(archiveEntries(inventory, new Set([key])), expected)
+  const archive = readArchive(makeArchive([{ key, value: legacy }], date))
+  assert.ok(archive)
+  assert.deepEqual(archive.entries, expected)
+  assert.equal(previewRestore(archive, inventory)[0].status, 'same')
+  for (const value of [{}, { saved: [1] }, { progress: 42 }, { ...legacy, fontSize: 23 }]) {
+    assert.deepEqual(readArchive(makeArchive([{ key, value }], date))?.invalid, [key])
+  }
+})
+
+test('a single failed read invalidates undo before, during or after the writes and rolls back the batch', () => {
+  const undo = [
+    { key: CITATION_KEY, previous: 'restored', next: null },
+    { key: DIALOGUE_KEY, previous: 'restored', next: 'original' },
+  ]
+  for (const failOn of [1, 4, 5]) {
+    const saved = new Map(undo.map(item => [item.key, item.previous]))
+    let reads = 0
+    const storage = {
+      getItem(key: string) {
+        if (++reads === failOn) throw new Error('Read unavailable')
+        return saved.get(key) ?? null
+      },
+      setItem: (key: string, value: string) => saved.set(key, value),
+      removeItem: (key: string) => saved.delete(key),
+    }
+    assert.deepEqual(applyWrites(storage, undo), { status: 'unavailable' })
+    for (const item of undo) assert.equal(storage.getItem(item.key), item.previous)
+  }
 })
 
 test('the archive accepts the same lossless legacy game counters as the play page', () => {

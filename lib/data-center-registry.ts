@@ -62,7 +62,7 @@ export const dataStores: Definition[] = [
     href: '/saved',
     group: read,
     parse: parseLibrary,
-    required: ['saved', 'progress', 'fontSize'],
+    required: ['saved', 'progress'],
     migrate: migrateBookmarkIds,
   },
   {

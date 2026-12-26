@@ -20,6 +20,12 @@ export type SnapshotEntry = { key: string; bytes: number } & (
 )
 export type Write = { key: string; previous: string | null; next: string | null }
 
+export function canKeepOriginal(
+  entry?: SnapshotEntry
+): entry is Extract<SnapshotEntry, { raw: string; value: null }> {
+  return entry?.status === 'damaged' || entry?.status === 'unsupported'
+}
+
 export function byteCount(value: string) {
   return new TextEncoder().encode(value).byteLength
 }
@@ -121,7 +127,8 @@ export function previewRestore(archive: Archive, local: SnapshotEntry[]) {
     const stored = byKey.get(entry.key)
     if (!stored) return []
     const status = restoreStatus(stored, entry.value)
-    return [{ ...entry, stored, status } as const]
+    const selectable = status === 'new' || status === 'replace'
+    return [{ ...entry, stored, status, selectable } as const]
   })
 }
 
@@ -137,6 +144,7 @@ function restoreStatus(stored: SnapshotEntry, incoming: object) {
 export type RecoveryResult =
   | { status: 'ok' }
   | { status: 'changed' }
+  | { status: 'unavailable' }
   | { status: 'failed' }
   | { status: 'partial'; keys: string[] }
 
@@ -145,37 +153,55 @@ function writeValue(storage: StorageWriter, key: string, value: string | null) {
   else storage.setItem(key, value)
 }
 
+function checkValue(storage: StorageReader, key: string, expected: string | null) {
+  try {
+    return storage.getItem(key) === expected ? null : 'changed'
+  } catch {
+    return 'unavailable'
+  }
+}
+
+function rollback(
+  storage: StorageWriter,
+  applied: Write[],
+  reason: 'changed' | 'unavailable' | 'failed'
+): RecoveryResult {
+  const keys: string[] = []
+  for (const write of applied.reverse()) {
+    try {
+      const current = storage.getItem(write.key)
+      if (current === write.previous) continue
+      if (current === write.next) writeValue(storage, write.key, write.previous)
+      if (storage.getItem(write.key) !== write.previous) keys.push(write.key)
+    } catch {
+      keys.push(write.key)
+    }
+  }
+  return keys.length ? { status: 'partial', keys } : { status: reason }
+}
+
 export function applyWrites(storage: StorageWriter, writes: Write[]): RecoveryResult {
   const applied: Write[] = []
-  try {
-    for (const write of writes) {
-      if (!storeByKey.has(write.key) || storage.getItem(write.key) !== write.previous)
-        return { status: 'changed' }
-    }
-    for (const write of writes) {
-      // Another tab can write in between the preview and any step of this batch.
-      if (storage.getItem(write.key) !== write.previous) throw new Error('stale')
+  for (const write of writes) {
+    if (!storeByKey.has(write.key)) return { status: 'changed' }
+    const conflict = checkValue(storage, write.key, write.previous)
+    if (conflict) return { status: conflict }
+  }
+  for (const write of writes) {
+    // Another tab can write in between the preview and any step of this batch.
+    const conflict = checkValue(storage, write.key, write.previous)
+    if (conflict) return rollback(storage, applied, conflict)
+    try {
       writeValue(storage, write.key, write.next)
       applied.push(write)
+    } catch {
+      return rollback(storage, applied, 'failed')
     }
-    // An earlier key can change while a later key is being written. Do not
-    // advertise a successful restore (or an undo) for a mixed result.
-    for (const write of applied) {
-      if (storage.getItem(write.key) !== write.next) throw new Error('verification failed')
-    }
-    return { status: 'ok' }
-  } catch {
-    const keys: string[] = []
-    for (const write of applied.reverse()) {
-      try {
-        const current = storage.getItem(write.key)
-        if (current === write.previous) continue
-        if (current === write.next) writeValue(storage, write.key, write.previous)
-        if (storage.getItem(write.key) !== write.previous) keys.push(write.key)
-      } catch {
-        keys.push(write.key)
-      }
-    }
-    return keys.length ? { status: 'partial', keys } : { status: 'failed' }
   }
+  // An earlier key can change while a later key is being written.
+  for (const write of applied) {
+    const conflict = checkValue(storage, write.key, write.next)
+    if (conflict) return rollback(storage, applied, conflict)
+  }
+  return { status: 'ok' }
 }

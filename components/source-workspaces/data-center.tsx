@@ -7,6 +7,7 @@ import {
   applyWrites,
   archiveEntries,
   byteCount,
+  canKeepOriginal,
   makeArchive,
   MAX_ARCHIVE_BYTES,
   previewRestore,
@@ -81,7 +82,7 @@ export function DataCenter() {
   const chosen = preview.flatMap(item => {
     const previous = item.stored.raw
     if (previous === undefined || importKeys.get(item.key) !== previous) return []
-    if (item.status !== 'new' && item.status !== 'replace') return []
+    if (!item.selectable) return []
     return [{ key: item.key, previous, next: JSON.stringify(item.value) }]
   })
   const restoreChanged = chosen.length !== importKeys.size
@@ -93,7 +94,7 @@ export function DataCenter() {
     const current = readBrowserInventory()
     setInventory(current)
     const item = current.find(entry => entry.key === key)
-    if ((item?.status !== 'damaged' && item?.status !== 'unsupported') || item.raw !== expected) {
+    if (!canKeepOriginal(item) || item.raw !== expected) {
       setMessage('Chưa tải bản gốc. Dữ liệu đã đổi hoặc không còn đọc được. Hãy kiểm tra lại.')
       return
     }
@@ -204,8 +205,20 @@ export function DataCenter() {
       } else {
         // A new preview must explicitly reauthorize each overwrite after a conflict.
         setImportKeys(new Map())
+        // Even a one-off failed check breaks continuity. The next inventory read
+        // may succeed with identical bytes, but must not reauthorize this undo.
+        if (
+          result.status !== 'failed' &&
+          undo?.some(item => writes.some(write => write.key === item.key))
+        ) {
+          setUndo(null)
+        }
         if (result.status === 'changed')
           setMessage('Dữ liệu đã đổi. Xem lại bản xem trước rồi chọn lại mục cần khôi phục.')
+        if (result.status === 'unavailable')
+          setMessage(
+            'Không thể kiểm tra dữ liệu trong trình duyệt. Hãy kiểm tra lại trước khi khôi phục.'
+          )
         if (result.status === 'failed')
           setMessage('Không ghi được dữ liệu. Các lượt ghi của lần này đã được hoàn tác.')
         if (result.status === 'partial')
@@ -221,25 +234,24 @@ export function DataCenter() {
           : result.status === 'partial'
             ? result.keys
             : []
-      for (const key of affected) {
-        let current
-        try {
-          current = storage.getItem(key)
-        } catch {
-          continue
-        }
+      const latest = readBrowserInventory()
+      setInventory(latest)
+      for (const entry of latest) {
+        if (!affected.includes(entry.key) || entry.raw === undefined) continue
         window.dispatchEvent(
           new StorageEvent('storage', {
             storageArea: storage,
-            key,
-            newValue: current,
+            key: entry.key,
+            newValue: entry.raw,
           })
         )
       }
     } catch {
+      if (undo?.length) setUndo(null)
+      setImportKeys(new Map())
       setMessage('Không thể truy cập bộ nhớ trình duyệt.')
+      refresh()
     }
-    refresh()
   }
 
   return (
@@ -329,7 +341,7 @@ export function DataCenter() {
                     <label className="source-check">
                       <input
                         type="checkbox"
-                        disabled={item.status !== 'new' && item.status !== 'replace'}
+                        disabled={!item.selectable}
                         checked={chosen.some(entry => entry.key === item.key)}
                         onChange={event => {
                           const checked = event.currentTarget.checked
