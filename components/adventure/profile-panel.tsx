@@ -21,11 +21,12 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
     profileDraft,
     setProfileDraft,
     backupText,
-    setBackupText,
+    changeBackupText,
+    readBackupFile,
     backupPreview,
     setBackupPreview,
-    resetOpen,
-    setResetOpen,
+    resetTarget,
+    setResetTarget,
     resetPhrase,
     setResetPhrase,
     fileInput,
@@ -164,22 +165,7 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
               ref={fileInput}
               type="file"
               accept="application/json,.json"
-              onChange={async event => {
-                setBackupPreview(null)
-                const file = event.target.files?.[0]
-                if (!file) return
-                if (file.size > 2_000_000) {
-                  setNotice('Tệp quá lớn. Hãy chọn tệp nhỏ hơn 2 MB.')
-                  return
-                }
-                try {
-                  const raw = await file.text()
-                  setBackupText(raw)
-                  previewBackup(raw)
-                } catch {
-                  setNotice('Không đọc được tệp đã chọn. Vui lòng thử lại.')
-                }
-              }}
+              onChange={event => readBackupFile(event.target.files?.[0])}
             />
           </label>
           <details>
@@ -188,10 +174,7 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
               Nội dung JSON
               <textarea
                 value={backupText}
-                onChange={event => {
-                  setBackupText(event.target.value)
-                  setBackupPreview(null)
-                }}
+                onChange={event => changeBackupText(event.target.value)}
                 placeholder="Dán nội dung tệp bản sao ở đây"
               />
             </label>
@@ -220,15 +203,19 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
                   className="button primary"
                   type="button"
                   onClick={() => {
-                    const accepted = game.importProgress(backupPreview.raw)
+                    const accepted = game.importProgress(backupPreview.raw, backupPreview.expected)
                     if (accepted) {
-                      setBackupPreview(null)
-                      setBackupText('')
+                      changeBackupText('')
+                      setResetTarget(null)
+                      setResetPhrase('')
                       setProfileDraft(null)
-                      if (fileInput.current) fileInput.current.value = ''
                       setNotice('Đã khôi phục hành trình từ bản sao.')
-                    } else
-                      setNotice('Bản sao không hợp lệ. Hành trình hiện tại vẫn được giữ nguyên.')
+                    } else {
+                      setBackupPreview(null)
+                      setNotice(
+                        'Chưa thay thế. Hành trình đã đổi hoặc không thể lưu. Hãy kiểm tra rồi xem trước lại bản sao.'
+                      )
+                    }
                   }}
                 >
                   Thay thế bằng bản sao này
@@ -245,11 +232,11 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
               Đặt lại sẽ xóa hành trình mới trên trình duyệt này: điểm, hạt ngọc, nhiệm vụ, dấu ấn
               và quà. Tủ thơ và trò chơi cũ không bị xóa.
             </p>
-            {!resetOpen ? (
+            {!resetTarget ? (
               <button
                 className="button adventure-danger adventure-spacer"
                 type="button"
-                onClick={() => setResetOpen(true)}
+                onClick={() => setResetTarget(state)}
               >
                 Mở xác nhận đặt lại
               </button>
@@ -269,10 +256,16 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
                     type="button"
                     disabled={resetPhrase !== 'BẮT ĐẦU LẠI'}
                     onClick={() => {
-                      game.resetProgress()
-                      setResetOpen(false)
+                      const accepted = game.resetProgress(resetTarget)
+                      setResetTarget(null)
                       setResetPhrase('')
-                      setBackupPreview(null)
+                      if (!accepted) {
+                        setNotice(
+                          'Chưa đặt lại. Hành trình đã đổi hoặc không thể lưu. Hãy kiểm tra trước khi xác nhận lại.'
+                        )
+                        return
+                      }
+                      changeBackupText('')
                       setProfileDraft(null)
                       setNotice('Đã mở một hành trình mới.')
                     }}
@@ -283,7 +276,7 @@ export function ProfilePanel({ game, act, profile, setNotice }: Props) {
                     className="button"
                     type="button"
                     onClick={() => {
-                      setResetOpen(false)
+                      setResetTarget(null)
                       setResetPhrase('')
                     }}
                   >

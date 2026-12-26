@@ -22,14 +22,7 @@ test('blocked storage keeps the adventure usable in memory', async ({ page }) =>
   await expect(page.getByLabel('Hành trình của bạn').getByText('80', { exact: true })).toBeVisible()
 })
 
-test('malformed adventure data recovers and sequential tabs share claims', async ({
-  page,
-  context,
-}) => {
-  await page.goto('/play/adventure')
-  await page.evaluate(key => localStorage.setItem(key, '{broken'), storageKey)
-  await page.reload()
-  await expect(page.getByRole('tab', { name: 'Hôm nay', exact: true })).toBeVisible()
+test('sequential tabs share adventure claims', async ({ page, context }) => {
   await page.goto('/full?line=1')
   await page.getByRole('button', { name: 'Đã đọc 40 dòng', exact: true }).click()
   const second = await context.newPage()

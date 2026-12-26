@@ -120,3 +120,9 @@ progress. Review still earns no classic XP or daily mission progress.
 ## Validation
 
 Run `pnpm check`, `pnpm test:api`, `pnpm test:ui`, and `pnpm build`. New suites cover all ten modes, reward and date rules, duplicate claims, shop ownership, mastery, backups, reading and focus integration, and claim-to-purchase flows. Responsive checks cover new panels and practice views at 320, 390, 768 and 1280 pixels, including dark mode.
+
+### Recovering progress
+
+If a save is unreadable or contains fields that this version cannot preserve, new activity stays in memory. Export the current adventure before leaving the page. In **Kho dữ liệu của tôi**, a private text download preserves the original bytes available to the browser for manual recovery. The app never replaces that record automatically.
+
+Adventure backup previews and fresh-start confirmations refer to the progress visible when opened. If progress changes before confirmation, review it and start the action again. A failed replacement leaves the open adventure intact. Older recall counts of four and five still load at the three-recall mastery cap.

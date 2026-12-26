@@ -112,3 +112,26 @@ test('a focus session that spans the daily cap credits all remaining eligible mi
     125
   )
 })
+
+test('adventure backups preserve legacy recall counts without dropping unrecognized fields', () => {
+  const state = emptyAdventure()
+  const backup = (value: object) =>
+    JSON.stringify({ app: 'kieu-adventure', version: 1, state: value })
+  for (const count of [4, 5]) {
+    const legacy = { ...state, mastery: { 1: { count, lastDate: date } } }
+    assert.equal(importAdventure(backup(legacy))?.mastery[1].count, 3)
+    assert.equal(legacy.mastery[1].count, count)
+    assert.equal(
+      importAdventure(backup({ ...legacy, profile: { ...state.profile, future: true } })),
+      null
+    )
+    const archive = readArchive(
+      makeArchive([{ key: ADVENTURE_STORAGE_KEY, value: legacy }], '2026-01-01T00:00:00Z')
+    )
+    assert.deepEqual(archive?.entries[0].value, importAdventure(backup(legacy)))
+  }
+  assert.equal(
+    importAdventure(backup({ ...state, mastery: { 1: { count: 6, lastDate: date } } })),
+    null
+  )
+})

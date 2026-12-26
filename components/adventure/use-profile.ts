@@ -1,6 +1,6 @@
 'use client'
 
-import { importAdventure } from '@/lib/gamification'
+import { importAdventure, type AdventureState } from '@/lib/gamification'
 import { useRef, useState } from 'react'
 import type { AdventureGame } from './types'
 
@@ -11,13 +11,15 @@ export function useAdventureProfile(game: AdventureGame, setNotice: (notice: str
   const [backupText, setBackupText] = useState('')
   const [backupPreview, setBackupPreview] = useState<{
     raw: string
+    expected: AdventureState
     name: string
     xp: number
     coins: number
   } | null>(null)
-  const [resetOpen, setResetOpen] = useState(false)
+  const [resetTarget, setResetTarget] = useState<AdventureState | null>(null)
   const [resetPhrase, setResetPhrase] = useState('')
 
+  const revision = useRef(0)
   const fileInput = useRef<HTMLInputElement | null>(null)
 
   function exportBackup() {
@@ -31,6 +33,32 @@ export function useAdventureProfile(game: AdventureGame, setNotice: (notice: str
     setNotice('Đã tạo bản sao hành trình. Hãy giữ tệp ở nơi bạn dễ tìm lại.')
   }
 
+  function changeBackupText(value: string) {
+    revision.current++
+    setBackupText(value)
+    setBackupPreview(null)
+    if (fileInput.current) fileInput.current.value = ''
+  }
+
+  async function readBackupFile(file?: File) {
+    const request = ++revision.current
+    setBackupPreview(null)
+    setBackupText('')
+    if (!file) return
+    if (file.size > 2_000_000) {
+      setNotice('Tệp quá lớn. Hãy chọn tệp nhỏ hơn 2 MB.')
+      return
+    }
+    try {
+      const raw = await file.text()
+      if (request !== revision.current) return
+      setBackupText(raw)
+      previewBackup(raw)
+    } catch {
+      if (request === revision.current) setNotice('Không đọc được tệp đã chọn. Vui lòng thử lại.')
+    }
+  }
+
   function previewBackup(raw: string) {
     setBackupPreview(null)
     if (raw.length > 2_000_000) {
@@ -41,6 +69,7 @@ export function useAdventureProfile(game: AdventureGame, setNotice: (notice: str
     if (candidate) {
       setBackupPreview({
         raw,
+        expected: game.state,
         name: candidate.profile.name || 'Bạn đọc',
         xp: candidate.xp,
         coins: candidate.coins,
@@ -55,11 +84,12 @@ export function useAdventureProfile(game: AdventureGame, setNotice: (notice: str
     profileDraft,
     setProfileDraft,
     backupText,
-    setBackupText,
+    changeBackupText,
+    readBackupFile,
     backupPreview,
     setBackupPreview,
-    resetOpen,
-    setResetOpen,
+    resetTarget,
+    setResetTarget,
     resetPhrase,
     setResetPhrase,
     fileInput,
