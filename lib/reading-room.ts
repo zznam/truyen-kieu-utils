@@ -1,4 +1,4 @@
-import { normalize, passageText, verses, words, type Verse } from './kieu'
+import { normalize, passageText, versePositions, verses, words, type Verse } from './kieu'
 
 export const READING_ROOM_KEY = 'kieu-reading-room-v1'
 export const MAX_EXCERPT_LINES = 40
@@ -14,16 +14,14 @@ export type ReadingEntry = ReadingRange & {
 export type ReadingRoomState = { version: 1; entries: ReadingEntry[] }
 export type MemoryMode = 'visible' | 'endings' | 'initials' | 'hidden'
 
-const indices = new Map(verses.map((verse, index) => [verse.id, index]))
-
 export function createReadingRoom(): ReadingRoomState {
   return { version: 1, entries: [] }
 }
 
 /** Source IDs belong to this edition; slice by position, never by verse parity. */
 export function excerpt(range: ReadingRange): Verse[] {
-  const start = indices.get(range.start)
-  const end = indices.get(range.end)
+  const start = versePositions.get(range.start)
+  const end = versePositions.get(range.end)
   if (start === undefined || end === undefined || end < start || end - start >= MAX_EXCERPT_LINES)
     return []
   return verses.slice(start, end + 1)
@@ -36,8 +34,8 @@ export function excerptContext(
   const selected = excerpt(range)
   if (!selected.length || !Number.isInteger(count) || count < 0 || count > 8)
     return { before: [], after: [] }
-  const start = indices.get(range.start)!
-  const end = indices.get(range.end)!
+  const start = versePositions.get(range.start)!
+  const end = versePositions.get(range.end)!
   return {
     before: verses.slice(Math.max(0, start - count), start),
     after: verses.slice(end + 1, end + 1 + count),

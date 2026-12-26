@@ -1,4 +1,4 @@
-import { normalize, verses } from './kieu'
+import { normalize, verseById } from './kieu'
 import { findDestinations, studyTools, type Destination } from './study-tools'
 
 const destinations: Destination[] = [
@@ -66,7 +66,7 @@ export function quickChoices(input: string): Destination[] {
   const query = input.trim()
   const number = normalize(query).match(/^(?:dong\s*|#)?(\d+)$/)
   if (number) {
-    const verse = verses.find(item => item.id === Number(number[1]))
+    const verse = verseById(Number(number[1]))
     if (!verse) return []
     return [
       { href: '/full?line=' + verse.id, name: 'Đến dòng ' + verse.id, description: verse.text },

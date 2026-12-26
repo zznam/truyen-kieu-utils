@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { normalize, verses } from './kieu'
+import { normalize, versePositions } from './kieu'
 import { anchoredText } from './marginalia'
 import { excerpt } from './reading-room'
 
@@ -19,7 +19,6 @@ export const relations = {
   contrast: 'Tương phản',
   transform: 'Biến đổi',
 } as const
-const editionIndex = new Map(verses.map((v, i) => [v.id, i]))
 const refSchema = z.object({
   start: z.number().int(),
   end: z.number().int(),
@@ -36,7 +35,9 @@ export function validEvidence(s: Evidence) {
 }
 export function sourceOrder(a: Evidence, b: Evidence) {
   return (
-    editionIndex.get(a.line)! - editionIndex.get(b.line)! || a.first - b.first || a.last - b.last
+    versePositions.get(a.line)! - versePositions.get(b.line)! ||
+    a.first - b.first ||
+    a.last - b.last
   )
 }
 const sightingSchema = refSchema
@@ -180,7 +181,7 @@ export function trajectory(m: Motif, query: string, fn: string, isolated: boolea
     .sort(sourceOrder)
 }
 export function lineGap(a: Evidence, b: Evidence) {
-  return Math.abs(editionIndex.get(a.line)! - editionIndex.get(b.line)!)
+  return Math.abs(versePositions.get(a.line)! - versePositions.get(b.line)!)
 }
 export function motifCoverage(items: Sighting[]) {
   const context = new Set(items.flatMap(s => excerpt(s).map(v => v.id)))

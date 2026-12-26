@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { excerpt } from './reading-room'
-import { normalize, verses, words } from './kieu'
+import { normalize, versePositions, verses, words } from './kieu'
 
 export const WEB_KEY = 'kieu-character-web-v1'
 export const WEB_BYTES = 1_000_000
@@ -123,8 +123,7 @@ export function readWebBackup(raw: string) {
     return null
   }
 }
-const verseIndex = new Map(verses.map((v, i) => [v.id, i]))
-export const versePosition = (id: number) => verseIndex.get(id) ?? -1
+export const versePosition = (id: number) => versePositions.get(id) ?? -1
 export const sourceQuote = (line: number) => verses[versePosition(line)]?.text ?? ''
 const searchableLines = verses.map(v => ' ' + words(normalize(v.text)).join(' ') + ' ')
 export function nameMentions(f: Figure) {

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { anchoredText } from './marginalia'
 import { excerpt } from './reading-room'
-import { verses } from './kieu'
+import { versePositions } from './kieu'
 
 export const TIME_KEY = 'kieu-narrative-time-v1'
 export const MAX_EVENTS = 36
@@ -124,13 +124,12 @@ export function saveClaim(w: Timeline, shown: Claim | null, next: Claim | null):
   return { ...w, claims: prev ? w.claims.map(c => (c === prev ? next : c)) : [...w.claims, next] }
 }
 export const eventTitle = (e: TimeEvent) => e.title.trim() || 'Sự kiện chưa đặt tên'
-const linePositions = new Map(verses.map((v, i) => [v.id, i]))
 export function discourseCompare(a: TimeEvent, b: TimeEvent) {
-  return linePositions.get(a.line)! - linePositions.get(b.line)! || a.first - b.first
+  return versePositions.get(a.line)! - versePositions.get(b.line)! || a.first - b.first
 }
 export const discourse = (w: Timeline) => [...w.events].sort(discourseCompare)
 export const lineDistance = (a: TimeEvent, b: TimeEvent) =>
-  Math.abs(linePositions.get(a.line)! - linePositions.get(b.line)!)
+  Math.abs(versePositions.get(a.line)! - versePositions.get(b.line)!)
 export const backup = (w: Timeline) =>
   JSON.stringify({ format: 'kieu-narrative-time', timeline: w })
 export function readBackup(text: string) {

@@ -1,11 +1,10 @@
 import { plainReading } from '@/app/data/kieu-plain-reading'
-import { normalize, verses, words } from '@/lib/kieu'
+import { normalize, versePositions, verses, words } from '@/lib/kieu'
 
 export const readingParts = ['Gặp gỡ và đính ước', 'Gia biến và lưu lạc', 'Ngày trở về'] as const
 export type ExplanationFilter = 'all' | 'word' | 'passage' | 'allusion'
 
 export const appVersesById = new Map(verses.map(verse => [verse.id, verse]))
-const positions = new Map(verses.map((verse, index) => [verse.id, index]))
 
 export const explanations = plainReading.map(([first, last, title, plain, terms]) => ({
   first,
@@ -64,8 +63,8 @@ export function searchExplanations({
 }
 
 export function explanationVerses(entry: PassageExplanation, context = false) {
-  const first = positions.get(entry.first)
-  const last = positions.get(entry.last)
+  const first = versePositions.get(entry.first)
+  const last = versePositions.get(entry.last)
   if (first === undefined || last === undefined) return []
   return verses.slice(Math.max(0, first - (context ? 2 : 0)), last + (context ? 3 : 1))
 }

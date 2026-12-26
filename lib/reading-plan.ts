@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { verses } from './kieu'
+import { versePositions, verses } from './kieu'
 import { shiftDay } from './gamification'
 import { MAX_EXCERPT_LINES } from './reading-room'
 
@@ -12,7 +12,6 @@ export const limits = {
   note: 500,
   lines: MAX_EXCERPT_LINES,
 } as const
-const indices = new Map(verses.map((v, i) => [v.id, i]))
 export const firstLine = verses[0].id
 export const lastLine = verses[verses.length - 1].id
 export const dayLabels = [
@@ -37,7 +36,7 @@ const date = z.string().refine(dayIsValid)
 const source = z
   .number()
   .int()
-  .refine(n => indices.has(n))
+  .refine(n => versePositions.has(n))
 const title = z.string().trim().min(1).max(limits.title)
 const week = z.array(z.number().int().min(0).max(6)).min(1).max(7).refine(distinct)
 const off = z.array(date).max(limits.daysOff).refine(distinct)
@@ -81,8 +80,8 @@ export function emptyPlans(): Plans {
   return { version: 1, active: null, plans: [] }
 }
 export function rangeLength(start: number, end: number) {
-  const a = indices.get(start),
-    b = indices.get(end)
+  const a = versePositions.get(start),
+    b = versePositions.get(end)
   return a === undefined || b === undefined || a > b ? 0 : b - a + 1
 }
 export function doneLines(s: Session) {
@@ -90,7 +89,7 @@ export function doneLines(s: Session) {
 }
 export function nextLine(s: Session) {
   return s.through !== null && s.through !== s.end
-    ? verses[indices.get(s.through)! + 1].id
+    ? verses[versePositions.get(s.through)! + 1].id
     : s.start
 }
 export function readingDay(day: string, rules: Pick<Plan, 'weekdays' | 'daysOff'>) {
@@ -109,8 +108,8 @@ function validPlan(plan: Plan) {
     if (s.through !== null && (!rangeLength(s.start, s.through) || !rangeLength(s.through, s.end)))
       return false
     if ((s.through === s.end) !== (s.completed !== null)) return false
-    if (priorEnd !== undefined && indices.get(s.start) !== priorEnd + 1) return false
-    priorEnd = indices.get(s.end)
+    if (priorEnd !== undefined && versePositions.get(s.start) !== priorEnd + 1) return false
+    priorEnd = versePositions.get(s.end)
   }
   return true
 }
@@ -185,7 +184,7 @@ export function previewPlan(recipe: Recipe): Preview {
     )
   }
   const sessions: Session[] = []
-  let cursor = indices.get(recipe.start)!
+  let cursor = versePositions.get(recipe.start)!
   for (const [i, date] of dates.entries()) {
     const balanced = Math.floor(count / sessionCount) + (i < count % sessionCount ? 1 : 0)
     const size =

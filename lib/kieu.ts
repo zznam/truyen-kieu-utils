@@ -8,6 +8,15 @@ export const verses: Verse[] = truyenKieuVerses.map(verse => ({
     .replace(/\s+/g, ' ')
     .trim(),
 }))
+// A source ID is a reference into this edition, not a rule for pairing lines.
+export const versePositions: ReadonlyMap<number, number> = new Map(
+  verses.map((verse, index) => [verse.id, index])
+)
+export function verseById(id: number) {
+  const index = versePositions.get(id)
+  return index === undefined ? undefined : verses[index]
+}
+
 export const PAGE_SIZE = 40
 export const normalize = (text: string) =>
   text
@@ -50,27 +59,31 @@ export function verseMatcher(query: string, mode: SearchMode = 'loose') {
 export function searchVerses(query: string, mode: SearchMode = 'loose', source: Verse[] = verses) {
   const { term, matches } = verseMatcher(query, mode)
   if (!term) return source
-  if (/^\d+$/.test(term)) return source.filter(verse => String(verse.id) === term)
+  if (/^\d+$/.test(term)) {
+    if (source !== verses) return source.filter(verse => String(verse.id) === term)
+    const verse = verseById(Number(term))
+    return verse && String(verse.id) === term ? [verse] : []
+  }
   return source.filter(verse => matches(verse.text).length > 0)
 }
+
+// A combined line breaks the usual odd/even pattern. Measure each line once,
+// then use the same boundaries for bookmarks, games and the daily passage.
+const counts = verses.map(verse => words(verse.text).length)
+function startsCouplet(index: number) {
+  return counts[index] === 6 && counts[index + 1] === 8
+}
+
 export function getPassage(id: number): Verse[] {
-  const index = verses.findIndex(verse => verse.id === id)
-  if (index < 0) return []
-  // Use word count because the imported edition contains a combined line.
-  if (
-    words(verses[index].text).length === 8 &&
-    index > 0 &&
-    words(verses[index - 1].text).length === 6
-  )
-    return verses.slice(index - 1, index + 1)
-  if (words(verses[index].text).length === 6 && words(verses[index + 1]?.text ?? '').length === 8)
-    return verses.slice(index, index + 2)
+  const index = versePositions.get(id)
+  if (index === undefined) return []
+  if (startsCouplet(index - 1)) return verses.slice(index - 1, index + 1)
+  if (startsCouplet(index)) return verses.slice(index, index + 2)
   return [verses[index]]
 }
+
 export const couplets = verses.flatMap((verse, index) =>
-  words(verse.text).length === 6 && words(verses[index + 1]?.text ?? '').length === 8
-    ? [[verse, verses[index + 1]]]
-    : []
+  startsCouplet(index) ? [[verse, verses[index + 1]]] : []
 )
 export const topics = [
   { id: 'all', label: 'Tất cả', terms: [] },

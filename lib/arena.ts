@@ -1,4 +1,4 @@
-import { couplets, normalize, passageText, verses, words, type Verse } from './kieu'
+import { couplets, normalize, passageText, versePositions, verses, words, type Verse } from './kieu'
 
 export const ARENA_STORAGE_KEY = 'kieu-arena-v1'
 export const arenaModes = {
@@ -220,7 +220,8 @@ function makeQuestion(
       break
     }
     case 'window': {
-      const index = verses.findIndex(verse => verse.id === first.id)
+      const index = versePositions.get(first.id)
+      if (index === undefined) return null
       const nextPair = pool.find(
         item => item[0].id === verses[index + 2]?.id && item[1].id === verses[index + 3]?.id
       )
