@@ -1,3 +1,4 @@
+import { localDateKey as localDay } from './local-day'
 import { z } from 'zod'
 import { jsonObject, readStoredValue } from './stored-fields'
 import { topics, verses } from './kieu'
@@ -150,9 +151,7 @@ export function emptyAdventure(): AdventureState {
     best: {},
   }
 }
-export function localDay(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
+export { localDay }
 function validDate(value: string) {
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(value) &&
