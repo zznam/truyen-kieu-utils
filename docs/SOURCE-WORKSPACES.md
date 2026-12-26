@@ -68,7 +68,7 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 6. Select individual stores or select the currently visible valid stores in bulk.
 7. Export a dated backup containing every selected store. If one changes, disappears or becomes unreadable before download, the browser identifies it and asks you to review the selection. The same check protects recovery copies.
 8. Validate a store with its own domain parser before export or restore.
-9. Move supported older saves forward through their existing parser defaults. Bookmarks saved against either line of a couplet resolve to the same passage.
+9. Move supported older saves forward through their existing parser defaults. A library with bookmarks and a reading position but no font size uses 22. Bookmarks saved against either line of a couplet resolve to the same passage.
 10. Preview the creation date and validated contents of an archive before applying it.
 11. Report unknown store versions and malformed individual records while keeping supported records available.
 12. Reject duplicate archive keys, unsupported archive versions and files larger than 12 MB.
@@ -81,6 +81,18 @@ Use **Kho dữ liệu của tôi** (`/data-center`) to move browser-local work. 
 19. Update open tools in the current browser after recovery so they can display the restored data.
 20. Undo the most recent restore during the same visit if the affected stores have stayed the same.
 
-When a tool using the shared browser store cannot read or validate its saved data, edits stay in the open session and preserve the saved bytes. Export those edits before leaving where the tool offers a download.
+### Checking a backup
+
+Select **Sẵn sàng**, **Cần kiểm tra** or **Còn trống** to filter by storage health. The download button includes selections hidden by a filter. Their names appear next to the selected byte count, which measures the saved data before JSON packaging.
+
+If a store contains malformed JSON or a version this app cannot preserve, **Giữ lại dữ liệu chưa đọc được** offers a private plain-text copy for manual recovery. This action rechecks the original before download. The text file cannot be automatically restored. Other stores remain available for backup. If browser permissions prevent reading a store, the app cannot copy it or tell if it is empty, so the restore preview leaves it disabled. Grant access and choose **Kiểm tra lại** to check again.
+
+The restore preview compares incoming and local sizes for conflicts. After writing, the app verifies the complete batch. A failed write triggers a best-effort rollback that skips values changed by another tab. A changed value or even one failed read during undo retires that action, including when the next refresh succeeds.
+
+### Edits that stay in the tab
+
+When a tool using the shared browser store cannot read a save without dropping fields, any usable values can be shown in memory while the saved bytes remain untouched. Legacy bookmark IDs can still be repaired. A first visit alone no longer creates an empty library.
+
+After a temporary write failure, the next edit retries all pending changes if the original saved value is unchanged. If another tab changes that value first, this tab retains its edits in memory and leaves the other copy alone. The browser archive contains only persisted data. Export in-memory work from the tool itself, where supported, before leaving or reloading the page.
 
 Restoring an existing store replaces its complete value. To combine specific projects, use the individual tool’s exchange workflow where one is available.

@@ -14,10 +14,10 @@ import { ESSAY_KEY, parseEssays } from './essay'
 import { EXPEDITIONS_STORAGE_KEY, parseExpeditions } from './expeditions'
 import { COMPARISON_KEY, parseComparison } from './explanation-comparison'
 import { EXPLANATION_NOTEBOOK_KEY, parseExplanationNotebook } from './explanation-notebook'
-import { GAME_STORAGE_KEY, parseGameProgress } from './game-progress'
+import { GAME_STORAGE_KEY, readStoredProgress } from './game-progress'
 import { ADVENTURE_STORAGE_KEY, parseAdventure } from './gamification'
 import { LEXICON_KEY, parseLexicon } from './lexicon'
-import { canonicalSavedId, LIBRARY_STORAGE_KEY, parseLibrary } from './library'
+import { LIBRARY_STORAGE_KEY, migrateBookmarkIds, parseLibrary } from './library'
 import { MARGIN_KEY, parseNotebook } from './marginalia'
 import { MOTIF_KEY, parseShelf as parseMotifs } from './motifs'
 import { TIME_KEY, parseTimeline } from './narrative-time'
@@ -62,19 +62,8 @@ export const dataStores: Definition[] = [
     href: '/saved',
     group: read,
     parse: parseLibrary,
-    required: ['saved', 'progress', 'fontSize'],
-    migrate: value => {
-      // Early libraries stored either line of a passage. Both IDs point to the
-      // same bookmark, but unknown IDs must still fail lossless validation.
-      if (!Array.isArray(value.saved)) return value
-      const passages = new Set<number>()
-      for (const id of value.saved) {
-        const passage = typeof id === 'number' ? canonicalSavedId(id) : null
-        if (passage === null) return value
-        passages.add(passage)
-      }
-      return { ...value, saved: [...passages] }
-    },
+    required: ['saved', 'progress'],
+    migrate: migrateBookmarkIds,
   },
   {
     key: READING_ROOM_KEY,
@@ -243,8 +232,7 @@ export const dataStores: Definition[] = [
     name: 'Trò chơi và sổ lỗi',
     href: '/play',
     group: play,
-    parse: parseGameProgress,
-    required: ['xp', 'sessions', 'correct', 'dates'],
+    parse: readStoredProgress,
   },
   {
     key: ADVENTURE_STORAGE_KEY,

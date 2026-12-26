@@ -8,6 +8,7 @@ import {
   changeLibraryProgress,
   emptyLibrary,
   LIBRARY_STORAGE_KEY,
+  migrateBookmarkIds,
   parseLibrary,
   type Library,
 } from '@/lib/library'
@@ -49,14 +50,15 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     ready,
     storageAvailable,
     update,
-  } = useLocalStore(LIBRARY_STORAGE_KEY, emptyLibrary, parseLibrary)
+  } = useLocalStore(LIBRARY_STORAGE_KEY, emptyLibrary, parseLibrary, migrateBookmarkIds)
   const savedAction = useRef(false)
   useEffect(() => {
-    if (!ready) return
+    if (!ready || !storageAvailable) return
     try {
       const raw = localStorage.getItem(LIBRARY_STORAGE_KEY)
-      const normalized = parseLibrary(JSON.parse(raw || '{}'))
-      if (raw !== JSON.stringify(normalized)) {
+      if (raw === null) return
+      const value = JSON.parse(raw)
+      if (JSON.stringify(value.saved) !== JSON.stringify(parseLibrary(value).saved)) {
         // Repair older bookmark IDs once on hydration. update rereads current
         // storage so a newer change in another tab is not replaced by this snapshot.
         update(current => ({ ...current }))
@@ -64,7 +66,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     } catch {
       /* The store keeps usable in-memory state when storage cannot be read. */
     }
-  }, [ready, update])
+  }, [ready, storageAvailable, update])
   useEffect(() => {
     if (!savedAction.current) return
     savedAction.current = false

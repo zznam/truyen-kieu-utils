@@ -1,0 +1,57 @@
+.store-health {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.store-health button {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--green);
+  padding: 0.65rem 0.15rem;
+  font-size: 0.85rem;
+}
+
+.store-health button:hover,
+.store-health button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--green);
+}
+
+.store-health strong {
+  display: block;
+  font: 500 1.5rem / 1.25 var(--serif);
+  margin-bottom: 0.3rem;
+}
+
+.store-list {
+  padding: 0;
+  list-style: none;
+}
+
+.store-list .source-actions {
+  justify-content: space-between;
+}
+
+.store-warning {
+  color: var(--clay);
+}
+
+.store-list .source-details {
+  margin-top: 0.5rem;
+}
+
+.store-list .text-button {
+  min-height: 44px;
+}
+
+.store-jump {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .store-jump {
+    display: flex;
+  }
+}

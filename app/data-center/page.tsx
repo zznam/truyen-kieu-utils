@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { DataCenter } from '@/components/source-workspaces/data-center'
 import { WorkspaceHeading } from '@/components/source-workspaces/shared'
 import '../source-workspaces.css'
+import './data-center.css'
 
 export const metadata: Metadata = {
   title: 'Kho dữ liệu của tôi',
