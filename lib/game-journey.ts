@@ -1,5 +1,7 @@
 import { createReviewQuestion, gameModes, type GameMode } from './games'
 
+export { recentDays } from './local-day'
+
 export type ReviewItem = { mode: GameMode; verseId: number }
 export type Outcome = ReviewItem & { correct: boolean; hinted: boolean }
 export type DayActivity = {
@@ -64,15 +66,6 @@ export function dailyMissions(activity?: DayActivity) {
       id: 'variety',
     },
   ] as const
-}
-export function recentDays(today: string, daysAgo = 0) {
-  const date = new Date(`${today}T12:00:00Z`)
-  if (!Number.isFinite(date.getTime())) return []
-  return Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(date)
-    day.setUTCDate(day.getUTCDate() - daysAgo - 6 + i)
-    return day.toISOString().slice(0, 10)
-  })
 }
 
 export function selectReview(items: ReviewItem[], keys: string[]) {

@@ -6,6 +6,7 @@ import { ArrowRight, History } from 'lucide-react'
 import type { HistoryItem } from '@/lib/game-journey'
 import { practiceModes, sessionSummary } from '@/lib/game-practice'
 import { gameModes, isPlayMode, ROUND_COUNT, type PlayMode } from '@/lib/games'
+import { formatLocalDay } from '@/lib/local-day'
 
 function gameTitle(mode: PlayMode) {
   return mode === 'daily' ? 'Thử thách mỗi ngày' : gameModes[mode].title
@@ -67,8 +68,8 @@ export function SessionJournal({ history, today }: { history: HistoryItem[]; tod
                 <div>
                   <strong>{gameTitle(item.mode)}</strong>
                   <span className="play-caption">
-                    <time dateTime={item.date}>{item.date.split('-').reverse().join('/')}</time> ·
-                    Đúng {item.correct}/{ROUND_COUNT} câu
+                    <time dateTime={item.date}>{formatLocalDay(item.date)}</time> · Đúng{' '}
+                    {item.correct}/{ROUND_COUNT} câu
                   </span>
                 </div>
                 <strong className="history-score">

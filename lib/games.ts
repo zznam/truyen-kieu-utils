@@ -1,6 +1,8 @@
 import { randomFrom, shuffle } from './seeded'
 import { couplets, verses, words, type Verse } from './kieu'
 
+export { localDateKey } from './local-day'
+
 export const gameModes = {
   missing: {
     title: 'Điền chữ còn thiếu',
@@ -35,9 +37,6 @@ export type Question = {
   hint: string
 }
 
-export function localDateKey(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
 const orderedPassages = couplets.flatMap(pair => {
   const start = verses.findIndex(verse => verse.id === pair[0].id)
   const passage = verses.slice(start, start + 4)

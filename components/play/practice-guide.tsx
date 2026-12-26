@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, CalendarDays } from 'lucide-react'
 import { gameModes, ROUND_COUNT } from '@/lib/games'
+import { DAYS_PER_WEEK } from '@/lib/local-day'
 import type { PracticePlan } from '@/lib/game-practice'
 
 function guidance({ suggestion, claimed }: PracticePlan, reviewCount: number) {
@@ -116,7 +117,7 @@ export function PracticeGuide({
             <strong>Sổ hành trình</strong>
             <span className="play-caption">
               {activeDays
-                ? `${activeDays}/7 ngày cùng thơ · Xem các lượt gần đây`
+                ? `${activeDays}/${DAYS_PER_WEEK} ngày cùng thơ · Xem các lượt gần đây`
                 : 'Bảy ngày cùng thơ và những lượt chơi gần đây'}
             </span>
           </span>

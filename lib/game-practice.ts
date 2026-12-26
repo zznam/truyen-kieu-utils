@@ -1,6 +1,7 @@
-import { dailyMissions, recentDays, type HistoryItem } from './game-journey'
+import { dailyMissions, type HistoryItem } from './game-journey'
 import type { GameProgress } from './game-progress'
 import { gameModes, ROUND_COUNT, type GameMode, type PlayMode } from './games'
+import { DAYS_PER_WEEK, recentDays } from './local-day'
 
 export const practiceModes = Object.keys(gameModes) as GameMode[]
 
@@ -85,6 +86,6 @@ export function weeklyPractice(progress: GameProgress, today: string) {
     activity: progress.activity.find(day => day.date === date),
   }))
   const activeDays = days.filter(day => day.active).length
-  const previousDays = recentDays(today, 7).filter(date => active.has(date)).length
+  const previousDays = recentDays(today, DAYS_PER_WEEK).filter(date => active.has(date)).length
   return { days, activeDays, previousDays }
 }

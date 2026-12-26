@@ -6,6 +6,7 @@ import { useGameProgress } from '@/components/game-provider'
 import { useLocalDay } from '@/hooks/use-local-day'
 import { weeklyPractice } from '@/lib/game-practice'
 import { ROUND_COUNT } from '@/lib/games'
+import { DAYS_PER_WEEK } from '@/lib/local-day'
 import { SessionJournal } from '@/components/play/session-journal'
 
 function displayDate(date: string) {
@@ -33,9 +34,13 @@ export default function JourneyPage() {
             <div className="section-heading">
               <div>
                 <div className="eyebrow">BẢY NGÀY GẦN NHẤT</div>
-                <h2 id="week-title">{activeDays}/7 ngày cùng thơ</h2>
+                <h2 id="week-title">
+                  {activeDays}/{DAYS_PER_WEEK} ngày cùng thơ
+                </h2>
               </div>
-              <p className="play-caption">Bảy ngày trước đó · {previousDays}/7 ngày cùng thơ</p>
+              <p className="play-caption">
+                Bảy ngày trước đó · {previousDays}/{DAYS_PER_WEEK} ngày cùng thơ
+              </p>
             </div>
             <ol className="activity-week">
               {days.map(({ date, active, activity }) => (
