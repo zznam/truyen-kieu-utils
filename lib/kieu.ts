@@ -47,11 +47,11 @@ export function verseMatcher(query: string, mode: SearchMode = 'loose') {
   return { term, matches }
 }
 
-export function searchVerses(query: string, mode: SearchMode = 'loose') {
+export function searchVerses(query: string, mode: SearchMode = 'loose', source: Verse[] = verses) {
   const { term, matches } = verseMatcher(query, mode)
-  if (!term) return verses
-  if (/^\d+$/.test(term)) return verses.filter(verse => String(verse.id) === term)
-  return verses.filter(verse => matches(verse.text).length > 0)
+  if (!term) return source
+  if (/^\d+$/.test(term)) return source.filter(verse => String(verse.id) === term)
+  return source.filter(verse => matches(verse.text).length > 0)
 }
 export function getPassage(id: number): Verse[] {
   const index = verses.findIndex(verse => verse.id === id)

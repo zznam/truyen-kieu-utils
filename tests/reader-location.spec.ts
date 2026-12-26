@@ -156,3 +156,28 @@ test('whole-word search keeps its tone setting across pages and offers broader r
     true
   )
 })
+
+test('line jumps and resume keep exact matching for the next search, including after reload', async ({
+  page,
+}) => {
+  await page.goto('/full?from=1&to=100&q=người')
+  const mode = page.getByRole('combobox', { name: 'Cách tìm', exact: true })
+  const search = page.getByLabel('Tìm trong Truyện Kiều')
+  await mode.selectOption('exact')
+  const jump = page.getByLabel('Đến dòng thơ')
+  await jump.fill('129')
+  await jump.press('Enter')
+  await expect(page.locator('#line-129 .verse-text-button')).toBeFocused()
+  await expect(page).toHaveURL(/full\?match=exact&line=129$/)
+  await expect(mode).toHaveValue('exact')
+  await page.reload()
+  await expect(page.locator('#line-129')).toHaveClass(/highlighted/)
+  await expect(mode).toHaveValue('exact')
+  await search.fill('người')
+  await expect(page.locator('#line-1 mark')).toHaveText('người')
+  await page.getByRole('button', { name: 'Đọc tiếp từ dòng 129' }).click()
+  await expect(page.locator('#line-129 .verse-text-button')).toBeFocused()
+  await expect(mode).toHaveValue('exact')
+  await search.fill('tram nam trong coi')
+  await expect(page.getByRole('heading', { name: 'Chưa tìm thấy câu thơ' })).toBeVisible()
+})
