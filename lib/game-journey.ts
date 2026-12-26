@@ -1,4 +1,4 @@
-import { createReviewQuestion, gameModes, type GameMode } from './games'
+import { reviewSource, gameModes, type GameMode } from './games'
 
 export { recentDays } from './local-day'
 
@@ -26,7 +26,7 @@ export function parseReview(value: unknown): ReviewItem[] {
     if (!item || typeof item !== 'object' || !Object.hasOwn(gameModes, item.mode)) continue
     if (!Number.isSafeInteger(item.verseId)) continue
     const entry = { mode: item.mode as GameMode, verseId: item.verseId as number }
-    if (createReviewQuestion(entry)) items.set(reviewKey(entry), entry)
+    if (reviewSource(entry)) items.set(reviewKey(entry), entry)
   }
   return [...items.values()]
 }

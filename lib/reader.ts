@@ -1,4 +1,4 @@
-import { PAGE_SIZE, searchMode, verses, type SearchMode, type Verse } from './kieu'
+import { PAGE_SIZE, searchMode, versePositions, verses, type SearchMode, type Verse } from './kieu'
 import type { ReadingRange } from './reading-room'
 
 export type ReaderLocation = {
@@ -9,14 +9,12 @@ export type ReaderLocation = {
   highlight: number | null
 }
 
-const positions = new Map(verses.map((verse, index) => [verse.id, index]))
-
 export function readerRange(from: string, to: string): ReadingRange | null {
   if (!/^\d+$/.test(from) || !/^\d+$/.test(to)) return null
   const start = Number(from)
   const end = Number(to)
-  const first = positions.get(start)
-  const last = positions.get(end)
+  const first = versePositions.get(start)
+  const last = versePositions.get(end)
   if (first === undefined || last === undefined || first > last) return null
   return { start, end }
 }
@@ -24,14 +22,14 @@ export function readerRange(from: string, to: string): ReadingRange | null {
 /** Unlike a reading-room excerpt, a reader range can span several pages. */
 export function readerSource(range: ReadingRange | null): Verse[] {
   if (!range) return verses
-  const first = positions.get(range.start)
-  const last = positions.get(range.end)
+  const first = versePositions.get(range.start)
+  const last = versePositions.get(range.end)
   if (first === undefined || last === undefined || first > last) return []
   return verses.slice(first, last + 1)
 }
 
 export function readerAtLine(id: number, mode: SearchMode = 'loose'): ReaderLocation {
-  const index = positions.get(id) ?? 0
+  const index = versePositions.get(id) ?? 0
   return {
     query: '',
     mode,
@@ -55,7 +53,7 @@ export function readReaderLocation(params: URLSearchParams, progress: number): R
   }
 
   const requested = Number(params.get('line'))
-  const location = readerAtLine(positions.has(requested) ? requested : progress, mode)
+  const location = readerAtLine(versePositions.has(requested) ? requested : progress, mode)
   if (!params.has('line') && progress === verses[0].id) location.highlight = null
   return location
 }

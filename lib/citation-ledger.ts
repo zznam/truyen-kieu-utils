@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { normalize, verses } from './kieu'
+import { normalize, versePositions } from './kieu'
 import { excerpt, excerptContext, type ReadingRange } from './reading-room'
 
 export const CITATION_KEY = 'kieu-citation-ledger-v1'
@@ -66,14 +66,12 @@ export function citationLocator(parts: ReadingRange[]): string {
     .join('; ')
 }
 
-const sourcePositions = new Map(verses.map((verse, index) => [verse.id, index]))
-
 export function citationLines(parts: ReadingRange[]): string[] {
   return parts.flatMap((part, index) => {
     const gap: string[] = []
     if (index > 0) {
-      const previous = sourcePositions.get(parts[index - 1].end)
-      const start = sourcePositions.get(part.start)
+      const previous = versePositions.get(parts[index - 1].end)
+      const start = versePositions.get(part.start)
       if (previous !== undefined && start !== undefined && start !== previous + 1)
         gap.push(start > previous ? '[…]' : '[đổi thứ tự đoạn]')
     }

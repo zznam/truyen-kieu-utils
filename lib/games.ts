@@ -1,5 +1,5 @@
 import { randomFrom, shuffle } from './seeded'
-import { couplets, verses, words, type Verse } from './kieu'
+import { couplets, versePositions, verses, words, type Verse } from './kieu'
 
 export { localDateKey } from './local-day'
 
@@ -38,7 +38,7 @@ export type Question = {
 }
 
 const orderedPassages = couplets.flatMap(pair => {
-  const start = verses.findIndex(verse => verse.id === pair[0].id)
+  const start = versePositions.get(pair[0].id)!
   const passage = verses.slice(start, start + 4)
   return passage.length === 4 &&
     words(passage[2].text).length === 6 &&
@@ -119,12 +119,19 @@ function makeQuestion(kind: GameMode, source: Verse[], random: () => number): Qu
     hint: `Từ cần tìm bắt đầu bằng “${answer[0]}”. Câu tiếp: “${source[1].text}”`,
   }
 }
+const orderedById = new Map(orderedPassages.map(passage => [passage[0].id, passage]))
+const coupletsById = new Map(couplets.map(pair => [pair[0].id, pair]))
+
+// Validating the notebook should not generate and shuffle distractors for
+// every stored question. Build them only when a reader starts a review.
+export function reviewSource(item: { mode: GameMode; verseId: number }) {
+  if (!Object.hasOwn(gameModes, item.mode)) return undefined
+  return (item.mode === 'order' ? orderedById : coupletsById).get(item.verseId)
+}
+
 export function createReviewQuestion(item: { mode: GameMode; verseId: number }): Question | null {
-  const source =
-    item.mode === 'order'
-      ? orderedPassages.find(passage => passage[0].id === item.verseId)
-      : couplets.find(pair => pair[0].id === item.verseId)
-  if (!source || !Object.hasOwn(gameModes, item.mode)) return null
+  const source = reviewSource(item)
+  if (!source) return null
   return makeQuestion(item.mode, source, randomFrom(`review:${item.mode}:${item.verseId}`))
 }
 export function isCorrect(question: Question, selection: string[]) {

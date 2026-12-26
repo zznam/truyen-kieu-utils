@@ -1,5 +1,5 @@
 import { anthologyPassage, type Anthology } from './anthologies'
-import { verses, type Verse } from './kieu'
+import { versePositions, verses, type Verse } from './kieu'
 import type { ReadingRange } from './reading-room'
 
 export type EbookSource =
@@ -10,7 +10,6 @@ export type EbookSource =
 export type EditionStyle = { numbers: boolean; large: boolean; index: boolean }
 export type Chapter = { title: string; lines: Verse[] }
 export type Ebook = { title: string; preface: string; chapters: Chapter[]; lineCount: number }
-const indices = new Map(verses.map((v, i) => [v.id, i]))
 
 function publicationText(text: string) {
   // A restored anthology can contain control characters or an unpaired surrogate.
@@ -74,8 +73,8 @@ export function prepareEbook(source: EbookSource, title: string, size: 20 | 40 |
     let lines: Verse[] = []
     if (source.kind === 'complete') lines = verses
     if (source.kind === 'range') {
-      const first = indices.get(source.range.start)
-      const last = indices.get(source.range.end)
+      const first = versePositions.get(source.range.start)
+      const last = versePositions.get(source.range.end)
       if (first !== undefined && last !== undefined && first <= last)
         lines = verses.slice(first, last + 1)
     }
