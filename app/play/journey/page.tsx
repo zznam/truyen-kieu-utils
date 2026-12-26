@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, BookOpen, Check, History } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check } from 'lucide-react'
 import { useGameProgress } from '@/components/game-provider'
 import { useLocalDay } from '@/hooks/use-local-day'
-import { recentDays } from '@/lib/game-journey'
-import { gameModes } from '@/lib/games'
+import { weeklyPractice } from '@/lib/game-practice'
+import { ROUND_COUNT } from '@/lib/games'
+import { SessionJournal } from '@/components/play/session-journal'
 
 function displayDate(date: string) {
   return `${date.slice(8, 10)}/${date.slice(5, 7)}`
@@ -13,7 +14,7 @@ function displayDate(date: string) {
 export default function JourneyPage() {
   const { progress, ready, storageAvailable } = useGameProgress()
   const today = useLocalDay()
-  const days = recentDays(today)
+  const { days, activeDays, previousDays } = weeklyPractice(progress, today)
   return (
     <div className="shell page-content play-page">
       <Link href="/play" className="text-link">
@@ -32,41 +33,43 @@ export default function JourneyPage() {
             <div className="section-heading">
               <div>
                 <div className="eyebrow">BẢY NGÀY GẦN NHẤT</div>
-                <h2 id="week-title">
-                  {days.filter(date => progress.dates.includes(date)).length}/7 ngày cùng thơ
-                </h2>
+                <h2 id="week-title">{activeDays}/7 ngày cùng thơ</h2>
               </div>
+              <p className="play-caption">Bảy ngày trước đó · {previousDays}/7 ngày cùng thơ</p>
             </div>
             <ol className="activity-week">
-              {days.map(date => {
-                const active = progress.dates.includes(date)
-                const activity = progress.activity.find(day => day.date === date)
-                return (
-                  <li
-                    key={date}
-                    className={active ? 'active' : ''}
-                    aria-current={date === today ? 'date' : undefined}
-                  >
+              {days.map(({ date, active, activity }) => (
+                <li
+                  key={date}
+                  className={active ? 'active' : ''}
+                  aria-current={date === today ? 'date' : undefined}
+                >
+                  <span>
+                    {date === today
+                      ? 'Hôm nay'
+                      : new Intl.DateTimeFormat('vi', {
+                          weekday: 'short',
+                          timeZone: 'UTC',
+                        }).format(new Date(`${date}T12:00:00Z`))}
+                  </span>
+                  <strong>
+                    <time dateTime={date}>{displayDate(date)}</time>
+                  </strong>
+                  {active ? (
+                    <Check size={20} aria-hidden="true" />
+                  ) : (
+                    <span aria-hidden="true">—</span>
+                  )}
+                  <span>
+                    {activity ? `${activity.sessions} lượt` : active ? 'Đã chơi' : 'Chưa chơi'}
+                  </span>
+                  {activity && activity.sessions > 0 && (
                     <span>
-                      {date === today
-                        ? 'Hôm nay'
-                        : new Intl.DateTimeFormat('vi', {
-                            weekday: 'short',
-                            timeZone: 'UTC',
-                          }).format(new Date(`${date}T12:00:00Z`))}
+                      Đúng {activity.correct}/{activity.sessions * ROUND_COUNT}
                     </span>
-                    <strong>{displayDate(date)}</strong>
-                    {active ? (
-                      <Check size={20} aria-hidden="true" />
-                    ) : (
-                      <span aria-hidden="true">—</span>
-                    )}
-                    <span>
-                      {activity ? `${activity.sessions} lượt` : active ? 'Đã chơi' : 'Chưa chơi'}
-                    </span>
-                  </li>
-                )
-              })}
+                  )}
+                </li>
+              ))}
             </ol>
             <p className="play-caption">
               Mỗi ngày hoàn thành một lượt là một dấu nhớ. Nghỉ một hôm, bạn vẫn có thể bắt đầu lại.
@@ -95,55 +98,7 @@ export default function JourneyPage() {
               {progress.review.length ? 'Mở sổ ôn' : 'Thử một lượt chơi'} <ArrowRight size={16} />
             </Link>
           </section>
-          <section className="play-section" aria-labelledby="history-title">
-            <div className="section-heading">
-              <div>
-                <div className="eyebrow">NHỮNG LẦN GẶP LẠI</div>
-                <h2 id="history-title">Lượt chơi gần đây</h2>
-              </div>
-              <History size={24} />
-            </div>
-            <p className="play-caption">
-              Lưu 20 lượt gần nhất kể từ khi có sổ hành trình. Các thành tích trước đó vẫn được giữ.
-            </p>
-            {progress.history.length ? (
-              <ol className="journey-history">
-                {[...progress.history].reverse().map(item => (
-                  <li key={item.id}>
-                    <div>
-                      <strong>
-                        {item.mode === 'daily' ? 'Thử thách mỗi ngày' : gameModes[item.mode].title}
-                      </strong>
-                      <span className="play-caption">
-                        <time dateTime={item.date}>
-                          {displayDate(item.date)}/{item.date.slice(0, 4)}
-                        </time>{' '}
-                        · Đúng {item.correct}/5 câu
-                      </span>
-                    </div>
-                    <strong className="history-score">
-                      {item.score}
-                      <span>/50 điểm</span>
-                    </strong>
-                    <Link
-                      className="text-link"
-                      href={`/play/${item.mode}`}
-                      aria-label={`Chơi lại ${item.mode === 'daily' ? 'thử thách ngày' : gameModes[item.mode].title}`}
-                    >
-                      Chơi lại <ArrowRight size={16} />
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div className="game-panel history-empty">
-                <p>Chưa có lượt chơi nào trong sổ.</p>
-                <Link href="/play/daily" className="text-link">
-                  Viết dấu nhớ đầu tiên <ArrowRight size={16} />
-                </Link>
-              </div>
-            )}
-          </section>
+          <SessionJournal history={progress.history} today={today} />
           <p className="notice play-section">
             {storageAvailable
               ? 'Sổ hành trình và câu cần ôn chỉ được lưu trong trình duyệt này. Xóa dữ liệu trình duyệt sẽ xóa sổ.'

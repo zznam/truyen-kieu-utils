@@ -4,16 +4,13 @@ import Link from 'next/link'
 import { ArrowRight, Check, Gift } from 'lucide-react'
 import { useState } from 'react'
 import { useGameProgress } from './game-provider'
-import { dailyMissions } from '@/lib/game-journey'
+import type { PracticePlan } from '@/lib/game-practice'
 
-export function GameMissions({ today }: { today: string }) {
-  const { progress, ready, claimBonus } = useGameProgress()
+export function GameMissions({ today, plan }: { today: string; plan: PracticePlan | null }) {
+  const { claimBonus } = useGameProgress()
   const [message, setMessage] = useState({ day: '', text: '' })
-  const activity = progress.activity.find(day => day.date === today)
-  const missions = dailyMissions(activity)
-  const complete = missions.every(mission => mission.value === mission.target)
   return (
-    <section className="play-section" aria-labelledby="missions-title" aria-busy={!ready || !today}>
+    <section className="play-section" aria-labelledby="missions-title" aria-busy={!plan}>
       <div className="section-heading">
         <div>
           <div className="eyebrow">BA BƯỚC NHỎ MỖI NGÀY</div>
@@ -21,15 +18,15 @@ export function GameMissions({ today }: { today: string }) {
         </div>
         <span className="section-side-note">Làm mới theo ngày trên thiết bị</span>
       </div>
-      {!ready || !today ? (
+      {!plan ? (
         <p role="status">Đang mở nhiệm vụ…</p>
       ) : (
         <>
           <div className="mission-grid">
-            {missions.map(mission => (
+            {plan.tasks.map(mission => (
               <article
                 className={`mission-card ${mission.value === mission.target ? 'complete' : ''}`}
-                key={mission.title}
+                key={mission.id}
               >
                 <div className="game-meta">
                   <span>
@@ -44,9 +41,12 @@ export function GameMissions({ today }: { today: string }) {
                 <h3>{mission.title}</h3>
                 <p className="play-caption">{mission.description}</p>
                 <progress value={mission.value} max={mission.target} aria-label={mission.title} />
-                <Link className="text-link" href={mission.href}>
-                  Luyện tập <ArrowRight size={15} />
-                </Link>
+                {mission.value < mission.target && (
+                  <Link className="text-link" href={`/play/${mission.mode}`}>
+                    Luyện tập <span className="sr-only">cho nhiệm vụ {mission.title}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>
@@ -54,12 +54,21 @@ export function GameMissions({ today }: { today: string }) {
             <div>
               <Gift size={22} />
               <span>
-                Hoàn thành cả ba nhiệm vụ để nhận thêm <strong>20 XP</strong>.
+                {plan.claimed ? (
+                  'Bạn đã nhận thưởng cho cả ba nhiệm vụ.'
+                ) : plan.complete ? (
+                  'Đã xong cả ba nhiệm vụ. Nhớ nhận thưởng trong hôm nay.'
+                ) : (
+                  <>
+                    Hoàn thành cả ba nhiệm vụ để nhận thêm <strong>20 XP</strong>.
+                  </>
+                )}
               </span>
             </div>
             <button
               className="button secondary"
-              disabled={!complete || activity?.claimed}
+              id="mission-claim"
+              disabled={!plan.complete || plan.claimed}
               onClick={() => {
                 const earned = claimBonus()
                 setMessage({
@@ -70,7 +79,7 @@ export function GameMissions({ today }: { today: string }) {
                 })
               }}
             >
-              {activity?.claimed ? 'Đã nhận thưởng hôm nay' : 'Nhận 20 XP'}
+              {plan.claimed ? 'Đã nhận thưởng hôm nay' : 'Nhận 20 XP'}
             </button>
           </div>
           <p role="status" className="play-caption">

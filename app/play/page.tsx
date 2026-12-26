@@ -1,17 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, CalendarDays, Flame, Flower2, Medal, Sparkles } from 'lucide-react'
+import { ArrowRight, Flame, Medal, Sparkles } from 'lucide-react'
 import { useLocalDay } from '@/hooks/use-local-day'
 import { GameMissions } from '@/components/game-missions'
 import { useGameProgress } from '@/components/game-provider'
 import { badges, currentStreak } from '@/lib/game-progress'
-import { gameModes, type GameMode } from '@/lib/games'
+import { gameModes, ROUND_COUNT } from '@/lib/games'
+import { practiceModes, practicePlan, weeklyPractice } from '@/lib/game-practice'
+import { PracticeGuide } from '@/components/play/practice-guide'
 
 export default function PlayPage() {
   const { progress, ready, storageAvailable } = useGameProgress()
   const today = useLocalDay()
-  const completed = progress.dailyDates.includes(today)
+  const plan = ready && today ? practicePlan(progress, today) : null
   const level = Math.floor(progress.xp / 100) + 1
   return (
     <div className="shell page-content play-page">
@@ -20,7 +22,49 @@ export default function PlayPage() {
         <h1>Chơi cùng Kiều.</h1>
         <p>Nhặt lại một chữ, nối tiếp một vần. Để câu thơ ở lại lâu hơn.</p>
       </header>
-      <section className="journey-links play-section adventure-entry" aria-label="Khám phá mới">
+      {plan ? (
+        <PracticeGuide
+          plan={plan}
+          activeDays={weeklyPractice(progress, today).activeDays}
+          reviewCount={progress.review.length}
+        />
+      ) : (
+        <p role="status">Đang mở gợi ý hôm nay…</p>
+      )}
+      <GameMissions today={today} plan={plan} />
+      <section className="play-section" aria-labelledby="practice-title">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">THẢNH THƠI LUYỆN TẬP</div>
+            <h2 id="practice-title">Bạn muốn thử cách nào?</h2>
+          </div>
+          <span className="section-side-note">Không bấm giờ. Cứ thong thả.</span>
+        </div>
+        <div className="feature-grid play-modes">
+          {practiceModes.map((mode, index) => {
+            const game = gameModes[mode]
+            return (
+              <Link className="feature-card" href={`/play/${mode}`} key={mode}>
+                <span className="eyebrow">
+                  0{index + 1} · {game.label}
+                </span>
+                <h3>{game.title}</h3>
+                <p>{game.description}</p>
+                <span className="play-caption">
+                  5 câu ·{' '}
+                  {progress.best[mode] !== undefined
+                    ? `Kỷ lục ${progress.best[mode]}/50 điểm`
+                    : 'Một khởi đầu mới'}
+                </span>
+                <span className="feature-link">
+                  Bắt đầu chơi <ArrowRight size={17} />
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+      <section className="journey-links play-section" aria-label="Khám phá mới">
         <Link className="game-panel text-link" href="/play/adventure">
           <span>
             <strong>Vườn tri âm</strong>
@@ -36,7 +80,7 @@ export default function PlayPage() {
           <ArrowRight size={20} />
         </Link>
       </section>
-      <section className="play-section learning-entry" aria-labelledby="learning-title">
+      <section className="play-section" aria-labelledby="learning-title">
         <div className="section-heading">
           <div>
             <div className="eyebrow">THÊM BA LỐI ĐỒNG HÀNH</div>
@@ -75,86 +119,6 @@ export default function PlayPage() {
           ))}
         </div>
       </section>
-      <section className="play-daily" aria-labelledby="daily-title">
-        <div>
-          <div className="eyebrow">
-            <CalendarDays size={17} /> THỬ THÁCH MỖI NGÀY
-          </div>
-          <h2 id="daily-title">Năm câu hỏi. Một cuộc hẹn.</h2>
-          <p>
-            Điền chữ, nối câu và xếp thơ trong một lượt chơi. Bộ câu hỏi mới mỗi ngày, theo ngày
-            trên thiết bị của bạn.
-          </p>
-          <Link className="button primary" href="/play/daily">
-            {completed ? 'Chơi lại thử thách' : 'Đón thử thách hôm nay'} <ArrowRight size={17} />
-          </Link>
-          <span className="play-caption">
-            {completed
-              ? 'Đã nhận điểm hôm nay · Chơi lại để ôn thơ'
-              : '5 câu hỏi · Thưởng thêm 10 XP khi hoàn thành lần đầu trong ngày'}
-          </span>
-        </div>
-        <div className="play-daily-art" aria-hidden="true">
-          <Flower2 size={56} strokeWidth={1} />
-          <span>
-            Học một chút.
-            <br />
-            <em>Nhớ thêm nhiều.</em>
-          </span>
-        </div>
-      </section>
-      <GameMissions today={today} />
-      <section className="journey-links play-section" aria-label="Tiếp tục hành trình">
-        <Link className="game-panel text-link" href="/play/review">
-          <span>
-            <strong>Ôn câu chưa nhớ</strong>
-            <span className="play-caption">
-              {ready
-                ? `${progress.review.length} câu trong sổ ôn · Không tính XP`
-                : 'Đang mở sổ ôn…'}
-            </span>
-          </span>
-          <ArrowRight size={20} />
-        </Link>
-        <Link className="game-panel text-link" href="/play/journey">
-          <span>
-            <strong>Sổ hành trình</strong>
-            <span className="play-caption">Bảy ngày cùng thơ và những lượt chơi gần đây</span>
-          </span>
-          <ArrowRight size={20} />
-        </Link>
-      </section>
-      <section className="play-section" aria-labelledby="practice-title">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">THẢNH THƠI LUYỆN TẬP</div>
-            <h2 id="practice-title">Bạn muốn thử cách nào?</h2>
-          </div>
-          <span className="section-side-note">Không bấm giờ. Cứ thong thả.</span>
-        </div>
-        <div className="feature-grid play-modes">
-          {(Object.entries(gameModes) as [GameMode, (typeof gameModes)[GameMode]][]).map(
-            ([mode, game], index) => (
-              <Link className="feature-card" href={`/play/${mode}`} key={mode}>
-                <span className="eyebrow">
-                  0{index + 1} · {game.label}
-                </span>
-                <h3>{game.title}</h3>
-                <p>{game.description}</p>
-                <span className="play-caption">
-                  5 câu ·{' '}
-                  {progress.best[mode] !== undefined
-                    ? `Kỷ lục ${progress.best[mode]}/50 điểm`
-                    : 'Một khởi đầu mới'}
-                </span>
-                <span className="feature-link">
-                  Bắt đầu chơi <ArrowRight size={17} />
-                </span>
-              </Link>
-            )
-          )}
-        </div>
-      </section>
       <section className="play-section" aria-labelledby="journey-title" aria-busy={!ready}>
         <div className="section-heading">
           <div>
@@ -182,7 +146,7 @@ export default function PlayPage() {
                 <strong>{progress.sessions} lượt</strong>
                 <span>
                   {progress.sessions
-                    ? `${Math.round((progress.correct / (progress.sessions * 5)) * 100)}% câu trả lời đúng`
+                    ? `${Math.round((progress.correct / (progress.sessions * ROUND_COUNT)) * 100)}% câu trả lời đúng`
                     : 'Sẵn sàng cho lượt đầu tiên'}
                 </span>
               </div>
