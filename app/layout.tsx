@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './fonts.css'
 import './globals.css'
+import './navigation.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LibraryProvider } from '@/components/library-provider'
 import { Header } from '@/components/header'

@@ -2,6 +2,7 @@
 
 A Vietnamese reading and discovery app for Nguyễn Du’s Truyện Kiều, built with Next.js, React and TypeScript.
 
+For the current product goals and acceptance checks, see the [roadmap](docs/ROADMAP.md).
 For code navigation, conventions and checks, read [CONTRIBUTING.md](CONTRIBUTING.md).
 Coding agents can start with the repository-wide [AGENTS.md](AGENTS.md).
 
@@ -19,6 +20,7 @@ Open http://localhost:3000. A different port can be selected with `pnpm dev --po
 ## Features
 
 - Responsive literary design with light and dark themes, keyboard navigation, and reduced-motion support.
+- **Mở nhanh** opens from the header or with ⌘ K / Ctrl K outside text fields. Type a tool name, a phrase to look up in the poem, or a line such as `dòng 129`. Use ↑ and ↓ to choose, Enter to open, and Escape to return. A poem search puts the chosen phrase in the reader URL. The finder keeps no separate history.
 - Self-hosted Noto Serif and Noto Sans with Vietnamese glyph coverage and real italics; no external font service is needed at runtime or build time.
 - Paginated reader with accent-insensitive Vietnamese search, exact line lookup, four text sizes, and a remembered reading position. Search links retain the query, result page and matching mode. Readers can match whole words with or without Vietnamese diacritics and see every matching occurrence highlighted. Previewing search matches leaves the saved position intact. Use **Đọc tiếp từ dòng** to return to it or save a new position in the passage dialog.
 - Browser-local passage bookmarks, collections searchable by text or source line, text export, copy and direct source links. Either line of a couplet resolves to one saved passage.

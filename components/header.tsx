@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
 import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react'
 import { useLibrary } from './library-provider'
+import { QuickNavigation } from './navigation/quick-navigation'
 
 const links = [
   ['/', 'Khám phá'],
@@ -22,6 +23,9 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
   const menuToggle = useRef<HTMLButtonElement>(null)
+  function isCurrent(href: string) {
+    return pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
+  }
   useEffect(() => setMounted(true), [])
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -67,22 +71,15 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              className={
-                pathname === href || (href === '/play' && pathname.startsWith('/play/'))
-                  ? 'active'
-                  : ''
-              }
-              aria-current={
-                pathname === href || (href === '/play' && pathname.startsWith('/play/'))
-                  ? 'page'
-                  : undefined
-              }
+              className={isCurrent(href) ? 'active' : ''}
+              aria-current={isCurrent(href) ? 'page' : undefined}
             >
               {label}
             </Link>
           ))}
         </nav>
         <div className="header-actions">
+          <QuickNavigation />
           <button
             className="icon-button"
             aria-label={
@@ -94,7 +91,7 @@ export function Header() {
           </button>
           <Link className={`saved-link ${pathname === '/saved' ? 'active' : ''}`} href="/saved">
             <Bookmark size={17} />
-            <span>Đã lưu</span>
+            <span className="saved-label">Đã lưu</span>
             {library.saved.length > 0 && (
               <span className="count-badge">{library.saved.length}</span>
             )}
@@ -121,11 +118,7 @@ export function Header() {
                 setOpen(false)
                 menuToggle.current?.focus()
               }}
-              aria-current={
-                pathname === href || (href === '/play' && pathname.startsWith('/play/'))
-                  ? 'page'
-                  : undefined
-              }
+              aria-current={isCurrent(href) ? 'page' : undefined}
             >
               {label}
             </Link>
