@@ -149,12 +149,21 @@
 @media (max-width: 440px) {
   .saved-link {
     min-width: 44px;
+    position: relative;
     justify-content: center;
     padding-left: 0;
     border: 0;
   }
-  .saved-label,
   .saved-link .count-badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 0 4px;
+    font-weight: 600;
+    background: var(--green);
+    color: var(--paper);
+  }
+  .saved-label {
     position: absolute;
     width: 1px;
     height: 1px;

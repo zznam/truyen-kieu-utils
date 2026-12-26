@@ -82,3 +82,28 @@ test('the home shortcuts and grouped filters remain reachable at every header br
   await expect(search).toBeFocused()
   await expect(page.locator('.learning-group')).toHaveCount(5)
 })
+
+test('the home archive and directory keep the saved location and mobile count intact', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.clock.setFixedTime(new Date(2028, 2, 1, 12))
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('kieu-library-v1'))
+      localStorage.setItem(
+        'kieu-library-v1',
+        JSON.stringify({ saved: [1], progress: 129, fontSize: 22 })
+      )
+  })
+  await page.goto('/')
+  const archive = page.getByLabel('Bảy ngày cùng Kiều')
+  const resume = page.getByRole('link', { name: 'Đọc tiếp từ dòng 129' })
+  await expect(resume).toHaveAttribute('href', '/full?line=129')
+  await archive.selectOption('2028-02-29')
+  await page.getByRole('searchbox', { name: 'Tìm công cụ' }).fill('dị bản')
+  await expect(archive).toHaveValue('2028-02-29')
+  await expect(page.locator('.saved-link .count-badge')).toHaveText('1')
+  await expect(page.locator('.saved-link .count-badge')).toBeInViewport({ ratio: 1 })
+  await resume.click()
+  await expect(page.locator('#line-129')).toHaveClass(/highlighted/)
+})
