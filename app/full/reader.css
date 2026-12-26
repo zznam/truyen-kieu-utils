@@ -1,0 +1,88 @@
+.reader-range-heading,
+.reader-range-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.reader-range-heading {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.reader-range-heading button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.reader-range-heading strong {
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  background: var(--soft);
+}
+
+.reader-range-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 8rem)) auto;
+  align-items: end;
+  justify-content: start;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+}
+
+.reader-range label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+
+.reader-range input {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  font-size: 1rem;
+}
+
+.reader-range input[aria-invalid='true'] {
+  border-color: var(--clay);
+}
+
+.reader-range-form p {
+  grid-column: 1 / -1;
+  color: var(--muted-ink);
+}
+
+.reader-range-form [role='alert'],
+.reader-invalid-range {
+  color: var(--clay);
+}
+
+.reader-range-actions {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+}
+
+.reader-range-actions p,
+.reader-range-fallback {
+  flex-basis: 100%;
+  color: var(--muted-ink);
+}
+
+.reader-page .reader-meta {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 620px) {
+  .reader-range-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reader-range-form .button {
+    grid-column: 1 / -1;
+  }
+}
