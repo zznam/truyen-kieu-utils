@@ -3,11 +3,12 @@ import {
   getVerseInterpretation,
   InterpretationError,
 } from '@/app/services/gemini'
+import { MAX_PASSAGE_LENGTH, MAX_REFLECTION_LENGTH } from '@/lib/interpretation-limits'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 const input = z.object({
-  text: z.string().trim().min(1).max(4000),
-  question: z.string().trim().max(500).optional(),
+  text: z.string().trim().min(1).max(MAX_PASSAGE_LENGTH),
+  question: z.string().trim().max(MAX_REFLECTION_LENGTH).optional(),
 })
 export async function POST(request: Request) {
   let body: unknown
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Vui lòng gửi đoạn thơ từ 1 đến 4.000 ký tự và tâm sự tối đa 500 ký tự.',
+        error: `Vui lòng gửi đoạn thơ từ 1 đến ${MAX_PASSAGE_LENGTH.toLocaleString('vi-VN')} ký tự và tâm sự tối đa ${MAX_REFLECTION_LENGTH} ký tự.`,
       },
       { status: 400 }
     )

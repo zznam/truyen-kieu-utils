@@ -26,6 +26,12 @@ test('tool searches fold Vietnamese, distinguish all terms and promote a title m
   assert.deepEqual(findDestinations(studyTools, 'doi dich khongtimthay'), [])
   assert.equal(quickChoices('sách offline')[0].href, '/ebooks')
   assert.equal(quickChoices('sao lưu')[0].href, '/data-center')
+  assert.equal(quickChoices('mo tip')[0].href, '/motifs')
+  assert.equal(quickChoices('mô-típ')[0].href, '/motifs')
+  assert.equal(quickChoices('!!!')[0].href, '/full?q=%21%21%21')
+  assert.equal(quickChoices('tho')[0].href, '/erasure')
+  assert.equal(quickChoices('thơ')[0].href, '/erasure')
+  assert.equal(quickChoices('thoi gi')[0].href, '/narrative-time')
 })
 
 test('line jumps use exact edition IDs and text searches encode the full query', () => {

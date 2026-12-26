@@ -4,6 +4,39 @@ import { readFile } from 'node:fs/promises'
 const workshopKey = 'kieu-workshop-v1'
 const workshopPath = '/lay-kieu/workshop'
 
+test('a failed generation keeps the current topic, source links and pair selection', async ({
+  page,
+}) => {
+  await page.goto('/lay-kieu')
+  const topic = page.getByRole('button', { name: 'Tình yêu', exact: true })
+  await topic.click()
+  const generate = page.getByRole('button', { name: 'Ghép Lẩy Kiều', exact: true })
+  await generate.click()
+  const links = page.locator('.composed-pair a')
+  await expect(links).toHaveCount(4)
+  const sources = await links.evaluateAll(items => items.map(item => item.getAttribute('href')))
+  for (const source of sources) expect(source).toMatch(/^\/full\?line=\d+$/)
+  const pair = page.getByRole('checkbox', { name: 'Chọn cặp 1' })
+  await pair.uncheck()
+  const workshop = page.getByRole('link', { name: 'Sửa trong xưởng' })
+  await expect(workshop).toHaveAttribute('href', /^\/lay-kieu\/workshop\?pairs=/)
+  const selection = await workshop.getAttribute('href')
+  await page.route('**/api/lay-kieu?count=*', route =>
+    route.fulfill({ contentType: 'text/html', body: '<html>Invalid response</html>' })
+  )
+  await generate.click()
+  await expect(page.locator('.compose-section').getByRole('alert')).toContainText(
+    'Chưa thể nhận câu ghép'
+  )
+  await expect(generate).toBeEnabled()
+  await expect(topic).toHaveAttribute('aria-pressed', 'true')
+  await expect(pair).not.toBeChecked()
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(
+    sources
+  )
+  expect(await workshop.getAttribute('href')).toBe(selection)
+})
+
 async function openComposition(page: Page) {
   await page.getByRole('tab', { name: 'Bài ghép', exact: true }).click()
 }
