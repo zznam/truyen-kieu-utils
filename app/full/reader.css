@@ -85,4 +85,24 @@
   .reader-range-form .button {
     grid-column: 1 / -1;
   }
+
+  .reader-range-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.4rem;
+  }
+
+  .reader-range-actions p,
+  .reader-range-actions [role='status'],
+  .reader-range-fallback {
+    grid-column: 1 / -1;
+  }
+
+  .reader-range-actions button {
+    text-align: left;
+  }
+
+  .reader-range-actions svg {
+    flex-shrink: 0;
+  }
 }

@@ -164,7 +164,7 @@ function Reader() {
                 }}
               >
                 <option value="loose">Tìm cả một phần từ</option>
-                <option value="word">Nguyên từ, không phân biệt dấu</option>
+                <option value="word">Nguyên từ, bỏ qua dấu</option>
                 <option value="exact">Nguyên từ, đúng dấu</option>
               </select>
             </label>
