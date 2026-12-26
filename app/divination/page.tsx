@@ -10,6 +10,7 @@ export default function Divination() {
   const [reflected, setReflected] = useState(false)
   const [reflectionMessage, setReflectionMessage] = useState('')
   const [question, setQuestion] = useState('')
+  const [includeQuestion, setIncludeQuestion] = useState(false)
   const [selected, setSelected] = useState<Verse[] | null>(null)
   const [history, setHistory] = useState<Verse[][]>([])
   function draw() {
@@ -17,6 +18,7 @@ export default function Divination() {
     const pair = options[Math.floor(Math.random() * options.length)]
     if (selected) setHistory(current => [selected, ...current].slice(0, 5))
     setSelected(pair)
+    setIncludeQuestion(false)
     setReflected(false)
     setReflectionMessage('')
   }
@@ -45,11 +47,14 @@ export default function Divination() {
             maxLength={500}
             placeholder="Một điều mong mỏi, một nỗi băn khoăn…"
             value={question}
-            onChange={event => setQuestion(event.target.value)}
+            onChange={event => {
+              setQuestion(event.target.value)
+              setIncludeQuestion(false)
+            }}
             rows={4}
           />
           <div className="input-caption">
-            <span>Chỉ ở trong trình duyệt, trừ khi bạn chọn bình giải AI.</span>
+            <span>Tâm sự chỉ ở trên thiết bị này, trừ khi bạn chọn gửi kèm lúc bình giải.</span>
             <span>{question.length}/500</span>
           </div>
           <button className="button primary wide" onClick={draw}>
@@ -88,10 +93,21 @@ export default function Divination() {
                   {reflected ? 'Đã ghi dấu chiêm nghiệm' : 'Đánh dấu đã chiêm nghiệm'}
                 </button>
                 {reflectionMessage && <p role="status">{reflectionMessage}</p>}
+                {question.trim() && (
+                  <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 shrink-0 accent-primary"
+                      checked={includeQuestion}
+                      onChange={event => setIncludeQuestion(event.target.checked)}
+                    />
+                    Gửi kèm tâm sự của tôi cho Google Gemini khi bình giải
+                  </label>
+                )}
                 <Interpretation
-                  key={`${selected[0].id}-${question}`}
+                  key={`${selected[0].id}-${includeQuestion}`}
                   text={selected.map(verse => verse.text).join('\n')}
-                  question={question}
+                  question={includeQuestion ? question : undefined}
                 />
               </div>
             </>
