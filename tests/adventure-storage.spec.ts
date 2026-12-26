@@ -109,3 +109,44 @@ test('a failed reset does not discard the current profile or report success', as
   await expect(name).toHaveValue('Nhành mai')
   expect(await saved(page)).toBe(original)
 })
+
+test('a change just after midnight updates the displayed day without waiting for a timer', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2028, 1, 29, 23, 59, 59))
+  await openProfile(page)
+  await page.getByLabel('Bạn muốn được gọi là gì?').fill('Đêm cuối tháng')
+  await page.clock.setFixedTime(new Date(2028, 2, 1, 0, 0, 1))
+  await page.getByRole('button', { name: 'Lưu tên gọi' }).click()
+  await page.getByRole('tab', { name: 'Hôm nay', exact: true }).click()
+  await expect(page.locator('[aria-label^="2028-03-01"][aria-label$="hôm nay"]')).toBeVisible()
+})
+
+test('a slow backup file cannot replace newer pasted content', async ({ page }) => {
+  await openProfile(page)
+  await page.evaluate(() => {
+    const read = File.prototype.text
+    File.prototype.text = async function () {
+      await new Promise<void>(resolve =>
+        window.addEventListener('finish-file', () => resolve(), { once: true })
+      )
+      return read.call(this)
+    }
+  })
+  const old = emptyAdventure()
+  old.profile.name = 'Tệp cũ'
+  await page.getByLabel('Chọn bản sao để xem trước').setInputFiles({
+    name: 'previous.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportAdventure(old)),
+  })
+  await page.getByText('Hoặc dán nội dung bản sao').click()
+  const current = emptyAdventure()
+  current.profile.name = 'Bản mới'
+  const text = exportAdventure(current)
+  await page.getByLabel('Nội dung JSON').fill(text)
+  await page.getByRole('button', { name: 'Xem trước bản sao' }).click()
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-file')))
+  await page.getByRole('button', { name: 'Thay thế bằng bản sao này' }).click()
+  expect(JSON.parse((await saved(page))!)).toEqual(current)
+})

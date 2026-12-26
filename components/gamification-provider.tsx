@@ -50,7 +50,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
     update: mutate,
     replace,
   } = useLocalStore(ADVENTURE_STORAGE_KEY, emptyAdventure, parseAdventure, migrateAdventure)
-  const today = useLocalDay()
+  const today = useLocalDay(state)
   const track = useCallback(
     (event: AdventureEvent) => mutate(previous => applyAdventureEvent(previous, event, localDay())),
     [mutate]
