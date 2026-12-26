@@ -1,4 +1,4 @@
-import { jsonObject, preservesFields } from './stored-fields'
+import { jsonObject, preservesFields, readStoredValue } from './stored-fields'
 import { dataStores, storeByKey } from './data-center-registry'
 
 export const MAX_ARCHIVE_BYTES = 12_000_000
@@ -12,12 +12,12 @@ export type Archive = {
   unsupported: number
   invalid: string[]
 }
-export type SnapshotEntry = {
-  key: string
-  raw: string | null
-  value: object | null
-  bytes: number
-}
+export type SnapshotEntry = { key: string; bytes: number } & (
+  | { status: 'valid'; raw: string; value: object }
+  | { status: 'damaged' | 'unsupported'; raw: string; value: null }
+  | { status: 'empty'; raw: null; value: null }
+  | { status: 'unavailable'; raw: undefined; value: null }
+)
 export type Write = { key: string; previous: string | null; next: string | null }
 
 export function byteCount(value: string) {
@@ -33,26 +33,31 @@ function validate(key: string, value: unknown): object | null {
   )
     return null
   try {
-    const migrated = definition.migrate ? definition.migrate(value) : value
-    const canonical = definition.parse(migrated)
-    return jsonObject(canonical) && preservesFields(migrated, canonical) ? canonical : null
+    const result = readStoredValue(value, definition.parse, definition.migrate)
+    return result?.lossless && jsonObject(result.state) ? result.state : null
   } catch {
     return null
   }
 }
 
 export function readInventory(storage: StorageReader): SnapshotEntry[] {
-  return dataStores.map(store => {
-    const raw = storage.getItem(store.key)
-    let value = null
-    if (raw !== null) {
-      try {
-        value = validate(store.key, JSON.parse(raw))
-      } catch {
-        // Report the unreadable store without hiding the remaining inventory.
-      }
+  return dataStores.map(({ key }): SnapshotEntry => {
+    let raw
+    try {
+      raw = storage.getItem(key)
+    } catch {
+      // A blocked key must never look like a missing key during restore.
+      return { key, status: 'unavailable', raw: undefined, value: null, bytes: 0 }
     }
-    return { key: store.key, raw, value, bytes: raw === null ? 0 : byteCount(raw) }
+    if (raw === null) return { key, status: 'empty', raw, value: null, bytes: 0 }
+    const bytes = byteCount(raw)
+    try {
+      const value = validate(key, JSON.parse(raw))
+      if (value) return { key, status: 'valid', raw, value, bytes }
+      return { key, status: 'unsupported', raw, value: null, bytes }
+    } catch {
+      return { key, status: 'damaged', raw, value: null, bytes }
+    }
   })
 }
 
@@ -115,16 +120,18 @@ export function previewRestore(archive: Archive, local: SnapshotEntry[]) {
   return archive.entries.flatMap(entry => {
     const stored = byKey.get(entry.key)
     if (!stored) return []
-    const status =
-      stored.raw === null
-        ? 'new'
-        : !stored.value
-          ? 'blocked'
-          : preservesFields(stored.value, entry.value) && preservesFields(entry.value, stored.value)
-            ? 'same'
-            : 'replace'
+    const status = restoreStatus(stored, entry.value)
     return [{ ...entry, stored, status } as const]
   })
+}
+
+function restoreStatus(stored: SnapshotEntry, incoming: object) {
+  if (stored.status === 'unavailable') return 'unavailable'
+  if (stored.status === 'empty') return 'new'
+  if (!stored.value) return 'blocked'
+  return preservesFields(stored.value, incoming) && preservesFields(incoming, stored.value)
+    ? 'same'
+    : 'replace'
 }
 
 export type RecoveryResult =
@@ -151,13 +158,20 @@ export function applyWrites(storage: StorageWriter, writes: Write[]): RecoveryRe
       writeValue(storage, write.key, write.next)
       applied.push(write)
     }
+    // An earlier key can change while a later key is being written. Do not
+    // advertise a successful restore (or an undo) for a mixed result.
+    for (const write of applied) {
+      if (storage.getItem(write.key) !== write.next) throw new Error('verification failed')
+    }
     return { status: 'ok' }
   } catch {
     const keys: string[] = []
     for (const write of applied.reverse()) {
       try {
-        if (storage.getItem(write.key) !== write.next) keys.push(write.key)
-        else writeValue(storage, write.key, write.previous)
+        const current = storage.getItem(write.key)
+        if (current === write.previous) continue
+        if (current === write.next) writeValue(storage, write.key, write.previous)
+        if (storage.getItem(write.key) !== write.previous) keys.push(write.key)
       } catch {
         keys.push(write.key)
       }

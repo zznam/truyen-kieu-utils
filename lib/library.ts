@@ -27,6 +27,19 @@ export function canonicalSavedId(id: number): number | null {
   return validIds.has(id) ? getPassage(id)[0].id : null
 }
 
+// Older libraries could bookmark either line of a couplet. Leave any unknown ID
+// untouched so the lossless read check can protect the entire original save.
+export function migrateBookmarkIds(value: Record<string, unknown>) {
+  if (!Array.isArray(value.saved)) return value
+  const passages = new Set<number>()
+  for (const id of value.saved) {
+    const passage = typeof id === 'number' ? canonicalSavedId(id) : null
+    if (passage === null) return value
+    passages.add(passage)
+  }
+  return { ...value, saved: [...passages] }
+}
+
 export function changeLibraryProgress(library: Library, progress: number): Library {
   return validIds.has(progress) && progress !== library.progress
     ? { ...library, progress }

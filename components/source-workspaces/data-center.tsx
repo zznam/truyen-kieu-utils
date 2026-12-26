@@ -1,9 +1,8 @@
 'use client'
 
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { downloadText } from '@/components/download-text'
-import { normalize } from '@/lib/kieu'
+import { BackupPanel, sizeLabel } from './backup-panel'
 import {
   applyWrites,
   archiveEntries,
@@ -17,43 +16,37 @@ import {
   type SnapshotEntry,
   type Write,
 } from '@/lib/data-center'
-import { dataGroups, dataStores, storeByKey } from '@/lib/data-center-registry'
+import { storeByKey } from '@/lib/data-center-registry'
 
 const restoreLabel = {
   new: 'Chưa có trên trình duyệt',
   replace: 'Khác dữ liệu hiện có',
   same: 'Đã có cùng nội dung',
   blocked: 'Dữ liệu hiện có không đọc được',
+  unavailable: 'Không thể kiểm tra dữ liệu hiện có',
 }
-const amounts = new Intl.NumberFormat('vi', { maximumFractionDigits: 1 })
 const dates = new Intl.DateTimeFormat('vi', { dateStyle: 'medium', timeStyle: 'short' })
-function sizeLabel(bytes: number) {
-  return bytes >= 1024 ? `${amounts.format(bytes / 1024)} KB` : `${bytes} B`
+
+// Access to localStorage itself can throw. Keep each lookup within the
+// inventory reader's per-key boundary so imported files can still be previewed.
+function readBrowserInventory() {
+  return readInventory({ getItem: key => window.localStorage.getItem(key) })
 }
 
 export function DataCenter() {
   const [inventory, setInventory] = useState<SnapshotEntry[] | null>(null)
-  const [blocked, setBlocked] = useState(false)
-  const [query, setQuery] = useState('')
-  const [group, setGroup] = useState('')
-  const [savedOnly, setSavedOnly] = useState(false)
+  const blocked = inventory?.every(item => item.status === 'unavailable')
   const [exportKeys, setExportKeys] = useState(() => new Map<string, string>())
   const [archive, setArchive] = useState<Archive | null>(null)
   const [filename, setFilename] = useState('')
   const [importKeys, setImportKeys] = useState(() => new Map<string, string | null>())
   const [reading, setReading] = useState(false)
-  const [undo, setUndo] = useState<Write[]>([])
+  const [undo, setUndo] = useState<Write[] | null>([])
   const [message, setMessage] = useState('')
   const request = useRef(0)
 
   const refresh = useCallback(() => {
-    try {
-      setInventory(readInventory(localStorage))
-      setBlocked(false)
-    } catch {
-      setInventory(null)
-      setBlocked(true)
-    }
+    setInventory(readBrowserInventory())
   }, [])
 
   useEffect(() => {
@@ -73,6 +66,7 @@ export function DataCenter() {
   // silently reselect a private store or authorize a replacement again.
   useEffect(() => {
     const current = new Map(inventory?.map(entry => [entry.key, entry.raw]))
+    if (undo?.some(write => current.get(write.key) !== write.previous)) setUndo(null)
     const changed = new Set<string>()
     for (const [key, raw] of exportKeys) if (current.get(key) !== raw) changed.add(key)
     for (const [key, raw] of importKeys) if (current.get(key) !== raw) changed.add(key)
@@ -81,26 +75,31 @@ export function DataCenter() {
     if ([...exportKeys.keys()].some(key => changed.has(key))) setExportKeys(new Map())
     if ([...importKeys.keys()].some(key => changed.has(key))) setImportKeys(new Map())
     setMessage(`Dữ liệu đã đổi (${names}). Hãy chọn lại các mục trong nhóm bị ảnh hưởng.`)
-  }, [inventory, exportKeys, importKeys])
+  }, [inventory, exportKeys, importKeys, undo])
 
-  const inventoryByKey = new Map(inventory?.map(entry => [entry.key, entry]))
-  const stored = inventory?.filter(entry => entry.raw !== null) ?? []
-  const visible = dataStores.filter(store => {
-    const local = inventoryByKey.get(store.key)
-    return (
-      (!savedOnly || (local && local.raw !== null)) &&
-      (!group || store.group === group) &&
-      normalize(store.name).includes(normalize(query.trim()))
-    )
-  })
   const preview = archive && inventory ? previewRestore(archive, inventory) : []
-  const chosen = preview.filter(
-    item =>
-      importKeys.get(item.key) === item.stored.raw &&
-      (item.status === 'new' || item.status === 'replace')
-  )
+  const chosen = preview.flatMap(item => {
+    const previous = item.stored.raw
+    if (previous === undefined || importKeys.get(item.key) !== previous) return []
+    if (item.status !== 'new' && item.status !== 'replace') return []
+    return [{ key: item.key, previous, next: JSON.stringify(item.value) }]
+  })
   const restoreChanged = chosen.length !== importKeys.size
-  const replacements = chosen.filter(item => item.status === 'replace')
+  const replacements = new Map(
+    chosen.flatMap(item => (item.previous === null ? [] : [[item.key, item.previous] as const]))
+  )
+
+  function keepOriginal(key: string, expected: string) {
+    const current = readBrowserInventory()
+    setInventory(current)
+    const item = current.find(entry => entry.key === key)
+    if ((item?.status !== 'damaged' && item?.status !== 'unsupported') || item.raw !== expected) {
+      setMessage('Chưa tải bản gốc. Dữ liệu đã đổi hoặc không còn đọc được. Hãy kiểm tra lại.')
+      return
+    }
+    downloadText(item.raw, `ban-goc-${key}.txt`, 'text/plain;charset=utf-8')
+    setMessage('Đã tạo bản gốc dạng TXT để kiểm tra thủ công.')
+  }
 
   function exportBackup(entries: ReturnType<typeof archiveEntries>, prefix: string) {
     const date = new Date().toISOString()
@@ -115,7 +114,7 @@ export function DataCenter() {
 
   function downloadSelected(expected: Map<string, string>, kind: 'backup' | 'recovery') {
     try {
-      const current = readInventory(localStorage)
+      const current = readBrowserInventory()
       const byKey = new Map(current.map(item => [item.key, item]))
       const changed = [...expected.keys()].filter(key => {
         const item = byKey.get(key)
@@ -160,20 +159,14 @@ export function DataCenter() {
       if (id !== request.current) return
       if (!parsed) setMessage('Tệp sai định dạng hoặc phiên bản sao lưu.')
       else {
-        let latest: SnapshotEntry[] = []
-        try {
-          latest = readInventory(localStorage)
-        } catch {
-          /* Preview stays read-only. */
-        }
-        setInventory(latest.length ? latest : null)
-        setBlocked(!latest.length)
+        const latest = readBrowserInventory()
+        setInventory(latest)
         setArchive(parsed)
         setImportKeys(
           new Map(
             previewRestore(parsed, latest)
               .filter(item => item.status === 'new')
-              .map(item => [item.key, item.stored.raw])
+              .map(item => [item.key, null])
           )
         )
       }
@@ -208,15 +201,6 @@ export function DataCenter() {
         setMessage(
           reverting ? 'Đã hoàn tác lượt khôi phục.' : `Đã khôi phục ${writes.length} mục dữ liệu.`
         )
-        for (const write of writes)
-          window.dispatchEvent(
-            new StorageEvent('storage', {
-              storageArea: storage,
-              key: write.key,
-              oldValue: write.previous,
-              newValue: write.next,
-            })
-          )
       } else {
         // A new preview must explicitly reauthorize each overwrite after a conflict.
         setImportKeys(new Map())
@@ -229,6 +213,29 @@ export function DataCenter() {
             `Không hoàn tác được một số mục. Hãy kiểm tra: ${result.keys.map(key => storeByKey.get(key)?.name).join(', ')}.`
           )
       }
+      // Same-tab providers do not receive native storage events. Also refresh
+      // the affected stores when a rollback could not restore every value.
+      const affected =
+        result.status === 'ok'
+          ? writes.map(write => write.key)
+          : result.status === 'partial'
+            ? result.keys
+            : []
+      for (const key of affected) {
+        let current
+        try {
+          current = storage.getItem(key)
+        } catch {
+          continue
+        }
+        window.dispatchEvent(
+          new StorageEvent('storage', {
+            storageArea: storage,
+            key,
+            newValue: current,
+          })
+        )
+      }
     } catch {
       setMessage('Không thể truy cập bộ nhớ trình duyệt.')
     }
@@ -237,123 +244,33 @@ export function DataCenter() {
 
   return (
     <div className="source-stack">
-      {blocked && <p role="alert">Trình duyệt đang chặn quyền truy cập kho dữ liệu.</p>}
+      {blocked && (
+        <p role="alert">
+          Trình duyệt đang chặn quyền truy cập kho dữ liệu. Bạn vẫn có thể xem tệp sao lưu. Hãy cho
+          phép lưu dữ liệu trang web rồi chọn “Kiểm tra lại”.
+        </p>
+      )}
       <p role="status">{message}</p>
+      <a className="text-link store-jump" href="#restore-heading">
+        Đến phần khôi phục từ tệp
+      </a>
       <div className="source-grid source-columns">
-        <section className="source-panel source-stack" aria-labelledby="backup-heading">
-          <h2 id="backup-heading">Sao lưu từ trình duyệt</h2>
-          {!inventory && !blocked && <p>Đang kiểm tra kho dữ liệu…</p>}
-          {inventory && (
-            <p>
-              {stored.length} mục có dữ liệu ·{' '}
-              {sizeLabel(stored.reduce((sum, entry) => sum + entry.bytes, 0))}
-            </p>
-          )}
-          <div className="source-grid source-grid-two">
-            <label>
-              Tìm kho dữ liệu
-              <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-            </label>
-            <label>
-              Nhóm công cụ
-              <select value={group} onChange={event => setGroup(event.target.value)}>
-                <option value="">Mọi nhóm</option>
-                {dataGroups.map(value => (
-                  <option key={value}>{value}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <label className="source-check">
-            <input
-              type="checkbox"
-              checked={savedOnly}
-              onChange={event => setSavedOnly(event.target.checked)}
-            />{' '}
-            Chỉ hiện mục có dữ liệu
-          </label>
-          <div className="source-actions">
-            <button
-              type="button"
-              className="text-button"
-              onClick={() =>
-                setExportKeys(keys => {
-                  const next = new Map(keys)
-                  for (const store of visible) {
-                    const entry = inventoryByKey.get(store.key)
-                    if (entry?.value && entry.raw !== null) next.set(store.key, entry.raw)
-                  }
-                  return next
-                })
-              }
-            >
-              Chọn mục hợp lệ đang hiện
-            </button>
-            <button
-              type="button"
-              className="text-button"
-              disabled={!exportKeys.size}
-              onClick={() => setExportKeys(new Map())}
-            >
-              Bỏ chọn sao lưu
-            </button>
-            <button type="button" className="text-button" onClick={refresh}>
-              Kiểm tra lại
-            </button>
-          </div>
-          <button
-            type="button"
-            className="button primary"
-            disabled={!exportKeys.size}
-            onClick={() => downloadSelected(exportKeys, 'backup')}
-          >
-            Tải bản sao ({exportKeys.size})
-          </button>
-          <ul className="source-list">
-            {visible.map(store => {
-              const entry = inventoryByKey.get(store.key)
-              return (
-                <li className="source-record" key={store.key}>
-                  <label className="source-check">
-                    <input
-                      type="checkbox"
-                      checked={!!entry?.value && exportKeys.get(store.key) === entry.raw}
-                      disabled={!entry?.value}
-                      onChange={event => {
-                        const checked = event.currentTarget.checked
-                        setExportKeys(keys => {
-                          const next = new Map(keys)
-                          if (checked && entry?.raw) next.set(store.key, entry.raw)
-                          else next.delete(store.key)
-                          return next
-                        })
-                      }}
-                    />
-                    <strong>{store.name}</strong>
-                  </label>
-                  <div className="source-actions">
-                    <span className="source-muted">
-                      {entry?.value
-                        ? sizeLabel(entry.bytes)
-                        : entry?.raw != null
-                          ? 'Không đọc được'
-                          : entry
-                            ? 'Chưa có dữ liệu'
-                            : 'Chưa kiểm tra'}
-                    </span>
-                    <Link className="text-link" href={store.href}>
-                      Mở công cụ
-                    </Link>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-          {!visible.length && <p>Không có mục phù hợp.</p>}
-        </section>
+        <BackupPanel
+          inventory={inventory}
+          selection={exportKeys}
+          onSelect={setExportKeys}
+          onRefresh={refresh}
+          onBackup={() => downloadSelected(exportKeys, 'backup')}
+          onKeepOriginal={keepOriginal}
+        />
         <section className="source-panel source-stack" aria-labelledby="restore-heading">
-          <h2 id="restore-heading">Khôi phục từ tệp</h2>
-          <p>Bản sao có thể chứa ghi chú riêng. Hãy cất tệp ở nơi bạn tin cậy.</p>
+          <h2 id="restore-heading" tabIndex={-1}>
+            Khôi phục từ tệp
+          </h2>
+          <p>
+            Chọn tệp JSON tối đa 12 MB để xem trước. Chỉ những mục bạn chọn mới được ghi vào trình
+            duyệt.
+          </p>
           <label>
             Chọn bản sao Kiều
             <input
@@ -393,19 +310,33 @@ export function DataCenter() {
                   {archive.invalid.map(key => storeByKey.get(key)?.name).join(', ')}.
                 </p>
               )}
+              {!!preview.length && (
+                <p className="source-muted">
+                  {preview.filter(item => item.status === 'new').length} mục mới ·{' '}
+                  {preview.filter(item => item.status === 'replace').length} mục khác bản hiện có ·{' '}
+                  {preview.filter(item => item.status === 'same').length} mục giống nhau ·{' '}
+                  {
+                    preview.filter(
+                      item => item.status === 'blocked' || item.status === 'unavailable'
+                    ).length
+                  }{' '}
+                  mục bị chặn
+                </p>
+              )}
               <ul className="source-list">
                 {preview.map(item => (
                   <li key={item.key} className="source-record">
                     <label className="source-check">
                       <input
                         type="checkbox"
-                        disabled={item.status === 'same' || item.status === 'blocked'}
+                        disabled={item.status !== 'new' && item.status !== 'replace'}
                         checked={chosen.some(entry => entry.key === item.key)}
                         onChange={event => {
                           const checked = event.currentTarget.checked
                           setImportKeys(keys => {
                             const next = new Map(keys)
-                            if (checked) next.set(item.key, item.stored.raw)
+                            if (checked && item.stored.raw !== undefined)
+                              next.set(item.key, item.stored.raw)
                             else next.delete(item.key)
                             return next
                           })
@@ -414,28 +345,26 @@ export function DataCenter() {
                       <strong>{storeByKey.get(item.key)?.name}</strong>
                     </label>
                     <p className="source-muted">
-                      {restoreLabel[item.status]} ·{' '}
+                      {restoreLabel[item.status]} · Tệp{' '}
                       {sizeLabel(byteCount(JSON.stringify(item.value)))}
+                      {item.status === 'replace' && (
+                        <> · Trình duyệt {sizeLabel(item.stored.bytes)}</>
+                      )}
                     </p>
                   </li>
                 ))}
               </ul>
-              {!!replacements.length && (
+              {!!replacements.size && (
                 <>
                   <p>
-                    {replacements.length} mục đã chọn sẽ thay toàn bộ dữ liệu hiện có của từng công
+                    {replacements.size} mục đã chọn sẽ thay toàn bộ dữ liệu hiện có của từng công
                     cụ.
                   </p>
                   <button
                     type="button"
                     className="button secondary"
                     disabled={restoreChanged}
-                    onClick={() =>
-                      downloadSelected(
-                        new Map(replacements.map(item => [item.key, item.stored.raw!])),
-                        'recovery'
-                      )
-                    }
+                    onClick={() => downloadSelected(replacements, 'recovery')}
                   >
                     Tải bản trước khi thay
                   </button>
@@ -447,28 +376,30 @@ export function DataCenter() {
                 disabled={!chosen.length || restoreChanged}
                 onClick={() => {
                   if (
-                    replacements.length &&
-                    !window.confirm(`Thay dữ liệu của ${replacements.length} công cụ đã chọn?`)
+                    replacements.size &&
+                    !window.confirm(`Thay dữ liệu của ${replacements.size} công cụ đã chọn?`)
                   )
                     return
-                  apply(
-                    chosen.map(item => ({
-                      key: item.key,
-                      previous: item.stored.raw,
-                      next: JSON.stringify(item.value),
-                    }))
-                  )
+                  apply(chosen)
                 }}
               >
                 Khôi phục {chosen.length} mục đã chọn
               </button>
             </div>
           )}
-          {!!undo.length && (
+          {undo === null && (
+            <p role="status">
+              Không thể hoàn tác vì dữ liệu đã thay đổi hoặc không thể kiểm tra lại.
+            </p>
+          )}
+          {undo && !!undo.length && (
             <button type="button" className="button secondary" onClick={() => apply(undo, true)}>
               Hoàn tác lượt khôi phục
             </button>
           )}
+          <a className="text-link store-jump" href="#backup-heading">
+            Về phần sao lưu
+          </a>
         </section>
       </div>
     </div>
