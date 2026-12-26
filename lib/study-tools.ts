@@ -250,10 +250,14 @@ export function findDestinations<T extends Destination>(items: T[], query: strin
       const words = new Set(text.split(/[^\p{L}\p{N}]+/u))
       if (!tokens.every(token => words.has(token))) continue
     }
-    let rank = 3
-    if (title.startsWith(phrase)) rank = 0
-    else if (title.includes(phrase)) rank = 1
-    else if (tokens.every(token => title.includes(token))) rank = 2
+    // After folding accents, “thơ” also matches the start of “thời”.
+    // Prefer whole words and still accept a partially typed tool name.
+    let rank = 5
+    if (title === phrase) rank = 0
+    else if ((' ' + title + ' ').includes(' ' + phrase + ' ')) rank = 1
+    else if (title.startsWith(phrase)) rank = 2
+    else if (title.includes(phrase)) rank = 3
+    else if (tokens.every(token => title.includes(token))) rank = 4
     matches.push({ item, rank })
   }
   return matches.sort((a, b) => a.rank - b.rank).map(match => match.item)

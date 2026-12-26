@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test'
 
+const pageTitles: Record<string, string> = {
+  '/full': 'Đọc Truyện Kiều',
+  '/saved': 'Những câu Kiều đã lưu',
+  '/lay-kieu': 'Lẩy Kiều',
+  '/divination': 'Bói Kiều',
+  '/about': 'Về dự án',
+}
+
 // Each route gets its own timeout and failure report, including on a cold dev build.
 for (const route of [
   '/',
@@ -75,7 +83,9 @@ for (const route of [
   test(`${route} renders successfully`, async ({ request }) => {
     const response = await request.get(route)
     expect(response.status(), route).toBe(200)
-    expect(await response.text()).toContain('lang="vi"')
+    const html = await response.text()
+    expect(html).toContain('lang="vi"')
+    if (pageTitles[route]) expect(html).toContain(`<title>${pageTitles[route]} | Kiều</title>`)
   })
 }
 test('generation returns traceable 6/8 pairs and rejects malformed counts', async ({ request }) => {

@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Heart, ShieldCheck } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Về dự án',
+  description: 'Tìm hiểu về tác phẩm của Nguyễn Du, nguồn bản văn và quyền riêng tư khi dùng Kiều.',
+}
+
 export default function About() {
   return (
     <div className="shell page-content about-page">

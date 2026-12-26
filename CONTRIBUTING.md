@@ -13,6 +13,9 @@ Page-specific styles remain beside their routes. Shared UI primitives live in `c
 | Concern                                                     | Starting points                                                                               |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Imported text, passages, search and topics                  | `lib/kieu.ts`; preserve `app/data/truyen-kieu.ts`                                             |
+| Tool catalog, home directory and quick navigation           | `lib/study-tools.ts`, `lib/quick-navigation.ts`, `components/navigation/`                     |
+| Reader URLs, ranges and previews                            | `lib/reader.ts`, `components/reader/`, [reader guide](docs/READER.md)                         |
+| Topic browsing, poem generation and optional interpretation | `components/poetry-workshop/`, `components/divination/`, `components/interpretation.tsx`      |
 | Bookmarks, reader preferences and persistence               | `components/library-provider.tsx`                                                             |
 | Close reading, recall, concordance and private notebook     | `lib/reading-room.ts`, `components/reading-room/`, `hooks/use-read-aloud.ts`                  |
 | Classic games, scores, missions and mistake review          | `lib/games.ts`, `lib/game-progress.ts`, `lib/game-journey.ts`, `components/game-provider.tsx` |
