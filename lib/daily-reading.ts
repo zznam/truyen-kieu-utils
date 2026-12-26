@@ -1,5 +1,5 @@
 import { dailyPassage, passageText } from './kieu'
-import { recentDays } from './game-journey'
+import { recentDays } from './local-day'
 
 export function dailyReadings(today: string) {
   // recentDays yields civil dates. Parse each at local noon so a UTC offset

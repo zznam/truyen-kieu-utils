@@ -4,6 +4,29 @@ The design uses learning, discovery, personal goals and earned cosmetics. These 
 
 A further [54-feature expansion](GAMIFICATION-EXPANSION.md) adds a personal flashcard studio, expeditions and a challenge arena. Those additions are counted separately from the original inventory below.
 
+## Classic practice guide
+
+The first panel on `/play` recommends one next step using the existing `kieu-games-v1` record.
+An unclaimed mission bonus comes first, followed by the review notebook. A new day starts
+with the daily set. Once a game is recorded, the guide helps finish today's missions. It
+offers the daily set again after claiming the bonus if that set is still unplayed. With no
+tasks left, the guide offers a stopping point and an optional link to the arcade.
+
+- Incomplete missions link to games that can advance them. A daily replay never appears
+  as a way to make progress. While the two-game mission is open, suggestions skip practice
+  modes already completed that day.
+- Among eligible modes, the guide suggests one absent from the last 20 recorded results
+  first. Otherwise it chooses the lowest fraction of correct answers, breaking ties by
+  fewer questions and then the displayed order. A correct answer with a hint counts
+  towards accuracy. The mixed daily set stays separate from the three practice games.
+- `/play/journey` compares active days in the latest seven local dates with the preceding
+  seven. Dates from older saves still count even when no per-day details are available.
+  Daily totals use the recorded mission counters. Filtering recent results by game
+  changes only the displayed history and accuracy. Past daily entries open today's set.
+
+Suggestions and filters save no additional data. Only playing and claiming rewards affect
+progress. Review still earns no classic XP or daily mission progress.
+
 ## New games — `/play/arcade`
 
 1. **Word assembly:** reconstruct a six-syllable line from word buttons.

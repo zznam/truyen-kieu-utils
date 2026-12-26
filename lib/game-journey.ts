@@ -1,5 +1,7 @@
 import { createReviewQuestion, gameModes, type GameMode } from './games'
 
+export { recentDays } from './local-day'
+
 export type ReviewItem = { mode: GameMode; verseId: number }
 export type Outcome = ReviewItem & { correct: boolean; hinted: boolean }
 export type DayActivity = {
@@ -47,32 +49,23 @@ export function dailyMissions(activity?: DayActivity) {
       description: 'Hoàn thành một lượt chơi',
       value: Math.min(activity?.sessions ?? 0, 1),
       target: 1,
-      href: '/play/daily',
+      id: 'session',
     },
     {
       title: 'Nhớ mười câu thơ',
       description: 'Trả lời đúng 10 câu trong ngày',
       value: Math.min(activity?.correct ?? 0, 10),
       target: 10,
-      href: '/play/missing',
+      id: 'recall',
     },
     {
       title: 'Đổi một cách chơi',
       description: 'Hoàn thành hai trò luyện tập khác nhau',
       value: Math.min(activity?.modes.length ?? 0, 2),
       target: 2,
-      href: '/play#practice-title',
+      id: 'variety',
     },
-  ]
-}
-export function recentDays(today: string) {
-  const date = new Date(`${today}T12:00:00Z`)
-  if (!Number.isFinite(date.getTime())) return []
-  return Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(date)
-    day.setUTCDate(day.getUTCDate() - 6 + i)
-    return day.toISOString().slice(0, 10)
-  })
+  ] as const
 }
 
 export function selectReview(items: ReviewItem[], keys: string[]) {

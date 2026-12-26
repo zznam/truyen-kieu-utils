@@ -7,23 +7,24 @@
 .play-section {
   margin-top: 48px;
 }
-.play-daily {
+.practice-guide {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
   gap: 40px;
-  padding: 38px;
+  padding: 32px 38px;
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--soft);
 }
-.play-daily h2 {
+.practice-guide h2 {
   margin: 16px 0;
 }
-.play-daily p {
+.practice-guide p {
   max-width: 530px;
   color: var(--muted-ink);
 }
-.play-daily .button {
+.practice-guide .button {
   margin: 24px 0 12px;
 }
 .play-caption {
@@ -32,18 +33,26 @@
   color: var(--muted-ink);
   line-height: 1.9;
 }
-.play-daily-art {
+.practice-shortcuts {
   border-left: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  text-align: center;
-  color: var(--green);
+  padding-left: 32px;
+  display: grid;
 }
-.play-daily-art > span {
-  font: 28px/1.7 var(--serif);
+.practice-shortcuts .text-link {
+  padding: 14px 0;
+  justify-content: space-between;
+  gap: 16px;
+}
+.practice-shortcuts .text-link + .text-link {
+  border-top: 1px solid var(--rule);
+}
+.practice-shortcuts strong {
+  display: block;
+  margin-bottom: 3px;
+  font: 20px/1.4 var(--serif);
+}
+.practice-guide svg {
+  flex-shrink: 0;
 }
 .play-modes .feature-card {
   display: flex;
@@ -233,7 +242,7 @@
   margin-top: 24px;
 }
 .game-actions .button,
-.play-daily .button,
+.practice-guide .button,
 .game-intro .button {
   white-space: normal;
   text-align: center;
@@ -318,24 +327,26 @@
   margin-top: 24px;
 }
 @media (max-width: 800px) {
-  .play-daily {
+  .practice-guide {
     gap: 24px;
     padding: 25px;
   }
-  .play-daily-art > span {
-    font-size: 23px;
+  .practice-shortcuts {
+    padding-left: 20px;
   }
   .play-badges {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 600px) {
-  .play-daily {
+  .practice-guide {
     grid-template-columns: minmax(0, 1fr);
     padding: 22px;
   }
-  .play-daily-art {
-    display: none;
+  .practice-shortcuts {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
   }
   .play-modes {
     grid-template-columns: minmax(0, 1fr);
@@ -457,9 +468,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   padding: 16px 4px;
+  overflow-wrap: anywhere;
+  text-align: center;
   color: var(--muted-ink);
   font-size: 11px;
 }
@@ -486,6 +499,36 @@
 }
 .journey-review .button {
   white-space: normal;
+}
+.session-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.session-filter label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.session-filter select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  min-height: 44px;
+  max-width: 100%;
+}
+.session-filter strong {
+  margin-left: 8px;
+  font: 22px/1.4 var(--serif);
+  color: var(--green);
 }
 .journey-history {
   margin-top: 24px;
@@ -539,13 +582,6 @@
   .activity-week {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-.adventure-entry {
-  margin-top: 0;
-  margin-bottom: 28px;
-}
-.learning-entry {
-  margin: 0 0 40px;
 }
 .learning-grid {
   display: grid;

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { localDateKey } from '@/lib/games'
+import { localDateKey } from '@/lib/local-day'
 
 export function useLocalDay() {
   const [today, setToday] = useState('')
