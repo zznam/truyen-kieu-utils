@@ -61,6 +61,7 @@ test('links round-trip scoped pages, accented terms and exact line positions wit
     'from=2&to=3&match=word',
     'q=trăm+năm&match=exact',
     'line=3257',
+    'match=exact&line=129',
   ]) {
     const location = readReaderLocation(new URLSearchParams(fragment + '&draft=omit'), 42)
     const link = readerHref(location)

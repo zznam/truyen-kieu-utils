@@ -85,19 +85,20 @@ function Reader() {
     window.history.replaceState(null, '', href)
   }
 
-  function changeSearch(value: string, nextMode = mode) {
-    replaceLocation({ range, query: value, mode: nextMode, page: 0, highlight: null })
+  function changeFilters(changes: Partial<Pick<ReaderLocation, 'query' | 'mode' | 'range'>>) {
+    replaceLocation({ ...location, ...changes, page: 0, highlight: null })
   }
 
   function changeRange(next: ReadingRange | null) {
-    replaceLocation({ range: next, query, mode, page: 0, highlight: null })
+    changeFilters({ range: next })
     searchInput.current?.focus()
   }
 
   function clearSearch() {
-    changeSearch('')
+    changeFilters({ query: '' })
     searchInput.current?.focus()
   }
+
   function navigate(next: number) {
     const value = Math.max(0, Math.min(next, pages - 1))
     if (!preview) setProgress(verses[value * PAGE_SIZE].id)
@@ -112,7 +113,7 @@ function Reader() {
   function focusLine(id: number) {
     pendingJumpFocus.current = true
     setJumpRequest(value => value + 1)
-    replaceLocation(readerAtLine(id))
+    replaceLocation(readerAtLine(id, mode))
   }
 
   function openPassage(id: number, trigger: HTMLButtonElement) {
@@ -145,7 +146,7 @@ function Reader() {
                 aria-label="Tìm trong Truyện Kiều"
                 placeholder="Tìm câu thơ, từ khóa hoặc số dòng…"
                 value={query}
-                onChange={event => changeSearch(event.target.value)}
+                onChange={event => changeFilters({ query: event.target.value })}
               />
               {query && (
                 <button className="icon-button" aria-label="Xóa tìm kiếm" onClick={clearSearch}>
@@ -159,7 +160,7 @@ function Reader() {
                 value={mode}
                 onChange={event => {
                   const next = searchMode(event.target.value)
-                  if (query.trim()) changeSearch(query, next)
+                  if (query.trim()) changeFilters({ mode: next })
                   else replaceLocation({ ...location, mode: next, page: safePage })
                 }}
               >
@@ -226,7 +227,7 @@ function Reader() {
                 {mode === 'loose' ? (
                   <p>Thử một từ ngắn hơn hoặc tìm không dấu, như “tram nam”.</p>
                 ) : (
-                  <button className="text-button" onClick={() => changeSearch(query, 'loose')}>
+                  <button className="text-button" onClick={() => changeFilters({ mode: 'loose' })}>
                     Tìm rộng hơn với cùng từ khóa
                   </button>
                 )}
