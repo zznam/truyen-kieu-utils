@@ -1876,12 +1876,11 @@ textarea {
 }
 
 .home-learning {
-  margin: 36px 0;
-  scroll-margin-top: 110px;
+  margin: 68px 0 36px;
 }
 .home-learning h2 {
-  margin-bottom: 14px;
-  font-size: clamp(26px, 3vw, 36px);
+  margin: 10px 0 24px;
+  font-size: clamp(30px, 4vw, 42px);
 }
 .learning-filters,
 .learning-filters label {
@@ -1919,8 +1918,9 @@ textarea {
   padding: 14px 0;
   border-top: 1px solid var(--rule);
 }
-.home-learning-link h3 {
-  font-size: 20px;
+.home-learning-link h4 {
+  font: 19px/1.5 var(--serif);
+  letter-spacing: -0.015em;
 }
 .home-learning-link svg {
   display: inline;
@@ -1931,6 +1931,6 @@ textarea {
   font-size: 13px;
   color: var(--muted-ink);
 }
-.home-learning-link:hover h3 {
+.home-learning-link:hover h4 {
   text-decoration: underline;
 }
