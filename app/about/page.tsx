@@ -64,8 +64,8 @@ export default function About() {
             <ShieldCheck size={24} />
             <h3>Một khoảng riêng tư</h3>
             <p>
-              Dấu trang và tiến độ ở trong trình duyệt. Chỉ khi bạn chọn bình giải AI, đoạn thơ và
-              tâm sự đi kèm mới được gửi đến Google Gemini.
+              Dấu trang và tiến độ ở trong trình duyệt. Khi chọn bình giải AI, bạn gửi đoạn thơ đến
+              Google Gemini. Tâm sự chỉ được gửi nếu bạn chọn gửi kèm.
             </p>
           </div>
         </aside>
