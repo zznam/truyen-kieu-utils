@@ -118,8 +118,10 @@ test('unavailable, offline, unreadable and empty responses offer Vietnamese retr
         return route.fulfill({ contentType: 'text/html', body: '<p>Unexpected proxy response</p>' })
       case 4:
         return route.fulfill({ json: { success: true, data: '   ' } })
-      default:
+      case 5:
         return route.fulfill({ json: { success: true, data: 'Thử lại thành công' } })
+      default:
+        return route.fulfill({ status: 503 })
     }
   })
   await draw(page)
@@ -135,5 +137,8 @@ test('unavailable, offline, unreadable and empty responses offer Vietnamese retr
   await submit(page).click()
   await expect(interpretation(page).locator('.markdown')).toHaveText('Thử lại thành công')
   await expect(interpretation(page).getByRole('status')).toHaveCount(0)
+  await submit(page).click()
+  await expect(interpretation(page).getByRole('status')).toContainText('chưa được bật')
+  await expect(interpretation(page).locator('.markdown')).toHaveText('Thử lại thành công')
   await expect(page.locator('#question')).toHaveValue(draft)
 })

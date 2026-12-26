@@ -7,9 +7,8 @@ import ReactMarkdown from 'react-markdown'
 const WAIT_LIMIT_MS = 30_000
 
 type InterpretationState =
-  | { status: 'idle' | 'waiting' }
+  | { status: 'idle' | 'waiting' | 'ready' }
   | { status: 'notice'; message: string }
-  | { status: 'ready'; text: string }
 
 function unavailable(status: number) {
   switch (status) {
@@ -30,6 +29,8 @@ function unavailable(status: number) {
 
 export function Interpretation({ text, question }: { text: string; question?: string }) {
   const [state, setState] = useState<InterpretationState>({ status: 'idle' })
+  // Keep the last answer during retries. Each passage or sharing choice has a fresh key.
+  const [answer, setAnswer] = useState('')
   const controller = useRef<AbortController | null>(null)
   const waiting = state.status === 'waiting'
 
@@ -73,7 +74,8 @@ export function Interpretation({ text, question }: { text: string; question?: st
         setState({ status: 'notice', message: 'Chưa có bình giải cho đoạn này. Bạn hãy thử lại.' })
         return
       }
-      setState({ status: 'ready', text: data.data.trim() })
+      setAnswer(data.data.trim())
+      setState({ status: 'ready' })
     } catch (error) {
       if (request.signal.aborted) return
       const message =
@@ -106,10 +108,10 @@ export function Interpretation({ text, question }: { text: string; question?: st
             {state.message}
           </p>
         )}
-        {state.status === 'ready' && (
+        {answer && (
           <div className="markdown">
             <ReactMarkdown skipHtml disallowedElements={['img']}>
-              {state.text}
+              {answer}
             </ReactMarkdown>
           </div>
         )}
