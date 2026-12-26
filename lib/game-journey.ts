@@ -1,8 +1,8 @@
-import { reviewSource, gameModes, type GameMode } from './games'
+import { gameModes, reviewSource, type GameMode, type ReviewItem } from './games'
 
 export { recentDays } from './local-day'
 
-export type ReviewItem = { mode: GameMode; verseId: number }
+export type { ReviewItem } from './games'
 export type Outcome = ReviewItem & { correct: boolean; hinted: boolean }
 export type DayActivity = {
   date: string

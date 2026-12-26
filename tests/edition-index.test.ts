@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { couplets, getPassage, versePositions, verses, words } from '../lib/kieu'
+import {
+  couplets,
+  getPassage,
+  searchVerses,
+  verseById,
+  versePositions,
+  verses,
+  words,
+} from '../lib/kieu'
 import { parseReview } from '../lib/game-journey'
 import { createReviewQuestion, gameModes, type GameMode } from '../lib/games'
 
@@ -34,4 +42,13 @@ test('review validation and play agree on isolated lines and the ends of the edi
       if (question) assert.equal(question.passage[0].id, verseId)
     }
   }
+})
+
+test('indexed numeric lookup preserves the reader’s exact match and scope', () => {
+  assert.equal(verseById(3257), verses.at(-1))
+  assert.equal(verseById(0), undefined)
+  assert.deepEqual(searchVerses('001'), [])
+  assert.deepEqual(searchVerses('129'), [verseById(129)])
+  assert.deepEqual(searchVerses('129', 'exact', verses.slice(0, 128)), [])
+  assert.deepEqual(searchVerses('129', 'exact', verses.slice(128, 130)), [verseById(129)])
 })

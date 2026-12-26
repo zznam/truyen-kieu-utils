@@ -12,6 +12,11 @@ export const verses: Verse[] = truyenKieuVerses.map(verse => ({
 export const versePositions: ReadonlyMap<number, number> = new Map(
   verses.map((verse, index) => [verse.id, index])
 )
+export function verseById(id: number) {
+  const index = versePositions.get(id)
+  return index === undefined ? undefined : verses[index]
+}
+
 export const PAGE_SIZE = 40
 export const normalize = (text: string) =>
   text
@@ -54,7 +59,11 @@ export function verseMatcher(query: string, mode: SearchMode = 'loose') {
 export function searchVerses(query: string, mode: SearchMode = 'loose', source: Verse[] = verses) {
   const { term, matches } = verseMatcher(query, mode)
   if (!term) return source
-  if (/^\d+$/.test(term)) return source.filter(verse => String(verse.id) === term)
+  if (/^\d+$/.test(term)) {
+    if (source !== verses) return source.filter(verse => String(verse.id) === term)
+    const verse = verseById(Number(term))
+    return verse && String(verse.id) === term ? [verse] : []
+  }
   return source.filter(verse => matches(verse.text).length > 0)
 }
 

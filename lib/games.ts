@@ -24,6 +24,7 @@ export const gameModes = {
   },
 } as const
 export type GameMode = keyof typeof gameModes
+export type ReviewItem = { mode: GameMode; verseId: number }
 export type PlayMode = GameMode | 'daily'
 export const ROUND_COUNT = 5
 export const isPlayMode = (value: string): value is PlayMode =>
@@ -124,12 +125,12 @@ const coupletsById = new Map(couplets.map(pair => [pair[0].id, pair]))
 
 // Validating the notebook should not generate and shuffle distractors for
 // every stored question. Build them only when a reader starts a review.
-export function reviewSource(item: { mode: GameMode; verseId: number }) {
+export function reviewSource(item: ReviewItem) {
   if (!Object.hasOwn(gameModes, item.mode)) return undefined
   return (item.mode === 'order' ? orderedById : coupletsById).get(item.verseId)
 }
 
-export function createReviewQuestion(item: { mode: GameMode; verseId: number }): Question | null {
+export function createReviewQuestion(item: ReviewItem): Question | null {
   const source = reviewSource(item)
   if (!source) return null
   return makeQuestion(item.mode, source, randomFrom(`review:${item.mode}:${item.verseId}`))
