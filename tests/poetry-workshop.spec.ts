@@ -14,9 +14,13 @@ test('a failed generation keeps the current topic, source links and pair selecti
   await generate.click()
   const links = page.locator('.composed-pair a')
   await expect(links).toHaveCount(4)
-  const sources = await links.allTextContents()
+  const sources = await links.evaluateAll(items => items.map(item => item.getAttribute('href')))
+  for (const source of sources) expect(source).toMatch(/^\/full\?line=\d+$/)
   const pair = page.getByRole('checkbox', { name: 'Chọn cặp 1' })
   await pair.uncheck()
+  const workshop = page.getByRole('link', { name: 'Sửa trong xưởng' })
+  await expect(workshop).toHaveAttribute('href', /^\/lay-kieu\/workshop\?pairs=/)
+  const selection = await workshop.getAttribute('href')
   await page.route('**/api/lay-kieu?count=*', route =>
     route.fulfill({ contentType: 'text/html', body: '<html>Invalid response</html>' })
   )
@@ -27,7 +31,10 @@ test('a failed generation keeps the current topic, source links and pair selecti
   await expect(generate).toBeEnabled()
   await expect(topic).toHaveAttribute('aria-pressed', 'true')
   await expect(pair).not.toBeChecked()
-  await expect(links).toHaveText(sources)
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(
+    sources
+  )
+  expect(await workshop.getAttribute('href')).toBe(selection)
 })
 
 async function openComposition(page: Page) {

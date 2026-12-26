@@ -1,17 +1,18 @@
 import { test, expect } from '@playwright/test'
 
 const pageTitles: Record<string, string> = {
-  '/full': 'Đọc Truyện Kiều',
-  '/saved': 'Những câu Kiều đã lưu',
-  '/lay-kieu': 'Lẩy Kiều',
-  '/divination': 'Bói Kiều',
-  '/about': 'Về dự án',
+  '/': 'Kiều — Một di sản, vạn cảm hứng',
+  '/play': 'Chơi cùng Kiều | Kiều',
+  '/full': 'Đọc Truyện Kiều | Kiều',
+  '/saved': 'Những câu Kiều đã lưu | Kiều',
+  '/lay-kieu': 'Lẩy Kiều | Kiều',
+  '/divination': 'Bói Kiều | Kiều',
+  '/about': 'Về dự án | Kiều',
 }
 
 // Each route gets its own timeout and failure report, including on a cold dev build.
 for (const route of [
-  '/',
-  '/full',
+  ...Object.keys(pageTitles),
   '/citations',
   '/dialogue',
   '/data-center',
@@ -49,12 +50,7 @@ for (const route of [
   '/workshop',
   '/research',
   '/anthologies',
-  '/saved',
-  '/divination',
-  '/lay-kieu',
   '/lay-kieu/workshop',
-  '/about',
-  '/play',
   '/play/missing',
   '/play/continuation',
   '/play/order',
@@ -85,7 +81,7 @@ for (const route of [
     expect(response.status(), route).toBe(200)
     const html = await response.text()
     expect(html).toContain('lang="vi"')
-    if (pageTitles[route]) expect(html).toContain(`<title>${pageTitles[route]} | Kiều</title>`)
+    if (pageTitles[route]) expect(html).toContain(`<title>${pageTitles[route]}</title>`)
   })
 }
 test('generation returns traceable 6/8 pairs and rejects malformed counts', async ({ request }) => {

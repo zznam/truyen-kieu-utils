@@ -1,0 +1,2 @@
+export const MAX_REFLECTION_LENGTH = 500
+export const MAX_PASSAGE_LENGTH = 4_000

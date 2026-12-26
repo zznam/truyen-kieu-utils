@@ -1,10 +1,13 @@
 'use client'
 import { useState } from 'react'
 import { ArrowRight, RotateCcw, Sparkles, Flower2 } from 'lucide-react'
+import { MAX_REFLECTION_LENGTH } from '@/lib/interpretation-limits'
 import { couplets, type Verse } from '@/lib/kieu'
 import { PassageCard } from '@/components/passage-card'
 import { Interpretation } from '@/components/interpretation'
 import { useGamification } from '@/components/gamification-provider'
+
+const HISTORY_LIMIT = 5
 
 export function DivinationWorkspace() {
   const { track, ready } = useGamification()
@@ -17,7 +20,7 @@ export function DivinationWorkspace() {
   function draw() {
     const options = couplets.filter(pair => pair[0].id !== selected?.[0].id)
     const pair = options[Math.floor(Math.random() * options.length)]
-    if (selected) setHistory(current => [selected, ...current].slice(0, 5))
+    if (selected) setHistory(current => [selected, ...current].slice(0, HISTORY_LIMIT))
     setSelected(pair)
     setIncludeQuestion(false)
     setReflected(false)
@@ -40,7 +43,7 @@ export function DivinationWorkspace() {
           </label>
           <textarea
             id="question"
-            maxLength={500}
+            maxLength={MAX_REFLECTION_LENGTH}
             placeholder="Một điều mong mỏi, một nỗi băn khoăn…"
             value={question}
             onChange={event => {
@@ -51,7 +54,9 @@ export function DivinationWorkspace() {
           />
           <div className="input-caption">
             <span>Tâm sự chỉ ở trên thiết bị này, trừ khi bạn chọn gửi kèm lúc bình giải.</span>
-            <span>{question.length}/500</span>
+            <span>
+              {question.length}/{MAX_REFLECTION_LENGTH}
+            </span>
           </div>
           <button className="button primary wide" onClick={draw}>
             {selected ? <RotateCcw size={17} /> : <Sparkles size={17} />}
@@ -125,7 +130,7 @@ export function DivinationWorkspace() {
         <section className="history-section">
           <div className="section-heading">
             <h2>Những duyên thơ vừa gặp</h2>
-            <span className="muted small">Trong phiên này · tối đa 5 đoạn</span>
+            <span className="muted small">Trong phiên này · tối đa {HISTORY_LIMIT} đoạn</span>
           </div>
           <div className="collection-grid">
             {history.map((pair, index) => (

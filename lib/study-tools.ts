@@ -235,19 +235,26 @@ export const studyTools: StudyTool[] = [
   },
 ]
 
+function searchableWords(text: string) {
+  return normalize(text)
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+}
+
 // Short phrases match even when the reader types the words in another order.
 // Prefer the displayed title over a mention in another tool's description.
 export function findDestinations<T extends Destination>(items: T[], query: string): T[] {
-  const phrase = normalize(query).trim().replace(/\s+/g, ' ')
-  if (!phrase) return items
+  if (!query.trim()) return items
+  const phrase = searchableWords(query)
+  if (!phrase) return []
   const tokens = phrase.split(' ')
   const matches = []
   for (const item of items) {
-    const title = normalize(item.name)
-    const text = title + ' ' + normalize(item.description + ' ' + (item.keywords ?? ''))
+    const title = searchableWords(item.name)
+    const text = title + ' ' + searchableWords(item.description + ' ' + (item.keywords ?? ''))
     // In "dị bản", the first word should not match "dịch" in "bản dịch".
     if (!text.includes(phrase)) {
-      const words = new Set(text.split(/[^\p{L}\p{N}]+/u))
+      const words = new Set(text.split(' '))
       if (!tokens.every(token => words.has(token))) continue
     }
     // After folding accents, “thơ” also matches the start of “thời”.
