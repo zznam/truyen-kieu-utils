@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowRight, Bookmark, Flower2 } from 'lucide-react'
 import { PassageCard } from '@/components/passage-card'
+import { formatLocalDay } from '@/lib/local-day'
 import { getPassage } from '@/lib/kieu'
 import { dailyReadings, dailyReadingText } from '@/lib/daily-reading'
 import { useLocalDay } from '@/hooks/use-local-day'
@@ -39,7 +40,7 @@ export function DailyPassage() {
                 {days.map(({ day }, index) => (
                   <option key={day} value={day}>
                     {index === 0 ? 'Hôm nay · ' : ''}
-                    {day.split('-').reverse().join('/')}
+                    {formatLocalDay(day)}
                   </option>
                 ))}
               </select>
@@ -70,7 +71,7 @@ export function DailyPassage() {
           label={
             !reading || reading.day === today
               ? 'GỬI BẠN HÔM NAY'
-              : 'NGÀY ' + reading.day.split('-').reverse().join('/')
+              : 'NGÀY ' + formatLocalDay(reading.day)
           }
         />
       </div>

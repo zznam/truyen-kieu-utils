@@ -1,4 +1,6 @@
+import { localDateKey as localDay } from './local-day'
 import { z } from 'zod'
+import { jsonObject, readStoredValue } from './stored-fields'
 import { topics, verses } from './kieu'
 
 export const ADVENTURE_STORAGE_KEY = 'kieu-adventure-v1'
@@ -149,9 +151,7 @@ export function emptyAdventure(): AdventureState {
     best: {},
   }
 }
-export function localDay(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
+export { localDay }
 function validDate(value: string) {
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -1144,6 +1144,26 @@ export function parseAdventure(value: unknown): AdventureState | null {
     return null
   return state
 }
+// Retain all original fields for the lossless read check. Older releases
+// counted four or five recalls and could pin a streak after its dates expired.
+export function migrateAdventure(value: Record<string, unknown>) {
+  let migrated = value
+  if (value.pinnedAchievement === 'habit' && parseAdventure(value)?.pinnedAchievement === null) {
+    migrated = { ...value, pinnedAchievement: null }
+  }
+  if (jsonObject(value.mastery)) {
+    let mastery = value.mastery
+    for (const [id, item] of Object.entries(value.mastery)) {
+      if (jsonObject(item) && (item.count === 4 || item.count === 5)) {
+        if (mastery === value.mastery) mastery = { ...mastery }
+        mastery[id] = { ...item, count: 3 }
+      }
+    }
+    if (mastery !== value.mastery) migrated = { ...migrated, mastery }
+  }
+  return migrated
+}
+
 export function exportAdventure(state: AdventureState) {
   return JSON.stringify(
     { app: 'kieu-adventure', version: 1, exportedAt: new Date().toISOString(), state },
@@ -1165,7 +1185,8 @@ export function importAdventure(raw: string): AdventureState | null {
       !('state' in value)
     )
       return null
-    return parseAdventure(value.state)
+    const result = readStoredValue(value.state, parseAdventure, migrateAdventure)
+    return result?.lossless ? result.state : null
   } catch {
     return null
   }

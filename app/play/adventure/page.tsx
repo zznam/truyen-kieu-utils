@@ -105,8 +105,11 @@ export default function AdventurePage() {
       </header>
       {!storageAvailable && (
         <p className="adventure-notice" role="status">
-          Trình duyệt chưa lưu được hành trình. Bạn vẫn có thể chơi trong phiên này; xuất bản sao
-          trước khi đóng trang.
+          Trình duyệt chưa lưu được hành trình. Bạn vẫn có thể chơi trong phiên này. Hãy xuất bản
+          sao trước khi đóng trang.{' '}
+          <Link className="text-link" href="/data-center">
+            Kiểm tra dữ liệu đã lưu
+          </Link>
         </p>
       )}
       {!ready ? (

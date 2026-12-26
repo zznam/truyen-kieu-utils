@@ -64,6 +64,28 @@ export function useLocalStore<T>(
     }
   }, [key, refresh])
 
+  const persist = useCallback(
+    (next: T) => {
+      try {
+        const raw = JSON.stringify(next)
+        if (localStorage.getItem(key) !== persisted.current) {
+          persisted.current = undefined
+          setStorageAvailable(false)
+          return false
+        }
+        localStorage.setItem(key, raw)
+        persisted.current = raw
+        unsaved.current = false
+        setStorageAvailable(true)
+        return true
+      } catch {
+        setStorageAvailable(false)
+        return false
+      }
+    },
+    [key]
+  )
+
   const update = useCallback(
     (recipe: (previous: T) => T) => {
       if (!hydrated.current) return false
@@ -73,26 +95,24 @@ export function useLocalStore<T>(
       current.current = next
       setState(next)
       unsaved.current = true
-      if (!canPersist) return true
-      try {
-        const raw = JSON.stringify(next)
-        // The recipe may take time. Only commit to the exact version it used.
-        if (localStorage.getItem(key) !== persisted.current) {
-          persisted.current = undefined
-          setStorageAvailable(false)
-          return true
-        }
-        localStorage.setItem(key, raw)
-        persisted.current = raw
-        unsaved.current = false
-        setStorageAvailable(true)
-      } catch {
-        setStorageAvailable(false)
-      }
+      if (canPersist) persist(next)
       return true
     },
-    [key, refresh]
+    [persist, refresh]
   )
 
-  return { state, ready, storageAvailable, update }
+  // A destructive confirmation applies only to the snapshot the reader saw.
+  // Unlike a normal edit, a failed replacement must keep the old state intact.
+  const replace = useCallback(
+    (expected: T, next: T) => {
+      if (!hydrated.current || !refresh() || current.current !== expected) return false
+      if (!persist(next)) return false
+      current.current = next
+      setState(next)
+      return true
+    },
+    [persist, refresh]
+  )
+
+  return { state, ready, storageAvailable, update, replace }
 }
