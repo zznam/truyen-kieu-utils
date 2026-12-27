@@ -7,8 +7,7 @@ import ReactMarkdown from 'react-markdown'
 const WAIT_LIMIT_MS = 30_000
 
 type InterpretationState =
-  | { status: 'idle' | 'waiting' | 'ready' }
-  | { status: 'notice'; message: string }
+  { status: 'idle' | 'waiting' | 'ready' } | { status: 'notice'; message: string }
 
 function unavailable(status: number) {
   switch (status) {
