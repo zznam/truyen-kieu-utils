@@ -30,8 +30,8 @@ export function JigsawEntry() {
   return <Desk key={range.start + '/' + range.end} range={range} />
 }
 function Desk({ range }: { range: ReadingRange }) {
-  const [project, setProject] = useState(
-    () => buildJigsaw(newPlanId(), range, Math.min(4, excerpt(range).length), 16, 4)!
+  const [project, setProject] = useState(() =>
+    buildJigsaw(newPlanId(), range, Math.min(4, excerpt(range).length), 16, 4)!
   )
   const [packet, setPacket] = useState<Packet | null>(null)
   const [message, setMessage] = useState('')

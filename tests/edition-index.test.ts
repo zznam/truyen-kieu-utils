@@ -15,7 +15,7 @@ import { createReviewQuestion, gameModes, type GameMode } from '../lib/games'
 test('every line resolves to the same edition passage as a sequential syllable count', () => {
   assert.equal(versePositions.size, verses.length)
   let pairs = 0
-  for (let index = 0; index < verses.length; ) {
+  for (let index = 0; index < verses.length;) {
     const six = words(verses[index].text).length === 6
     const paired = six && words(verses[index + 1]?.text ?? '').length === 8
     const passage = verses.slice(index, index + (paired ? 2 : 1))

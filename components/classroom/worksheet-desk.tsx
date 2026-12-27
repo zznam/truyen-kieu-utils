@@ -16,8 +16,8 @@ import {
 import { RecipeForm } from './recipe-form'
 
 export function WorksheetDesk() {
-  const [sheet, setSheet] = useState(
-    () => generateWorksheet(defaultRecipe, eligiblePairs(defaultRecipe, []))!
+  const [sheet, setSheet] = useState(() =>
+    generateWorksheet(defaultRecipe, eligiblePairs(defaultRecipe, []))!
   )
   const [answerKey, setAnswerKey] = useState(false)
   const [ruled, setRuled] = useState(true)
