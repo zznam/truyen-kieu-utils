@@ -10,6 +10,8 @@ Coding agents can start with the repository-wide [AGENTS.md](AGENTS.md).
 
 Use Node.js 22.18.0 or later in the 22.x line for compatibility with the lint tools. Corepack uses the project's pinned pnpm 10.28.2.
 
+`pnpm typecheck` runs TypeScript 7.1.2 through the `typescript7` alias. Next.js 15 and ESLint load the TypeScript 6 JavaScript API through the `typescript` alias.
+
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
