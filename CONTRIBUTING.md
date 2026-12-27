@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 22.x (at least 22.13.0) and the pinned pnpm version. Install with `pnpm install --frozen-lockfile`.
+Use Node.js 22.x (at least 22.18.0) and the pinned pnpm version. Install with `pnpm install --frozen-lockfile`.
 Read [README.md](README.md) for setup, data limitations and privacy behavior.
 [AGENTS.md](AGENTS.md) provides concise repository guidance for coding agents and humans.
 
@@ -72,11 +72,16 @@ see the feature inventories before changing their behavior.
 
 ## Format and validate
 
+For dependency updates, run `pnpm install --resolution-only --strict-peer-dependencies`
+to check all peer ranges, then verify the lockfile with `pnpm install --frozen-lockfile`.
+ESLint uses the Next.js Core Web Vitals plugin directly. Its React, Hooks, accessibility
+and import rules are configured in `eslint.config.mjs`.
+
 `pnpm format` applies the single `.prettierrc` configuration. `.prettierignore` excludes generated
 output, imported verse data and font assets. `pnpm format:check` verifies formatting without writes.
 
 ```sh
-pnpm check       # Formatting, TypeScript, zero-warning ESLint and domain tests
+pnpm check       # Formatting, TypeScript, zero-warning ESLint, domain and component tests
 pnpm test:api    # HTTP routes and request validation
 pnpm test:ui     # Chromium interactions, persistence and responsive layouts
 pnpm build      # Production compilation

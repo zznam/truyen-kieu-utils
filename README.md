@@ -8,7 +8,7 @@ Coding agents can start with the repository-wide [AGENTS.md](AGENTS.md).
 
 ## Run locally
 
-Use Node.js 22.13.0 or later in the 22.x line for compatibility with the lint tools. Corepack uses the project's pinned pnpm 10.28.2.
+Use Node.js 22.18.0 or later in the 22.x line for compatibility with the lint tools. Corepack uses the project's pinned pnpm 10.28.2.
 
 ```sh
 pnpm install --frozen-lockfile
