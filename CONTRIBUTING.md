@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 22 and the pinned pnpm version. Install with `pnpm install --frozen-lockfile`.
+Use Node.js 22.x (at least 22.13.0) and the pinned pnpm version. Install with `pnpm install --frozen-lockfile`.
 Read [README.md](README.md) for setup, data limitations and privacy behavior.
 [AGENTS.md](AGENTS.md) provides concise repository guidance for coding agents and humans.
 
