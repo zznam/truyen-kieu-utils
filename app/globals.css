@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import '../styles/tailwind.css';
 
 @layer base {
   :root {
@@ -95,8 +93,13 @@
   a {
     touch-action: manipulation;
   }
-  button {
+  button,
+  [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
   }
   button:disabled {
     cursor: not-allowed;

@@ -5,11 +5,10 @@ import { importX } from 'eslint-plugin-import-x'
 import jsxA11y from 'eslint-plugin-jsx-a11y-x'
 import reactHooks from 'eslint-plugin-react-hooks'
 
-// Use the native presets directly. Next 15's bundled ESLint config and its
-// legacy React, import and accessibility plugins only support ESLint through 9.
+// Combine Next's native preset with the ESLint 10-compatible plugins below.
 export default [
   { ignores: ['.next/**', 'node_modules/**', 'test-results/**'] },
-  next.flatConfig.coreWebVitals,
+  next.configs['core-web-vitals'],
   react.configs.flat.recommended,
   ...typescript.configs['flat/recommended'],
   {

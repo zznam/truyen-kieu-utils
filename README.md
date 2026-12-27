@@ -10,7 +10,7 @@ Coding agents can start with the repository-wide [AGENTS.md](AGENTS.md).
 
 Use Node.js 22.18.0 or later in the 22.x line for compatibility with the lint tools. Corepack uses the project's pinned pnpm 10.28.2.
 
-`pnpm typecheck` runs TypeScript 7.1.2 through the `typescript7` alias. Next.js 15 and ESLint load the TypeScript 6 JavaScript API through the `typescript` alias.
+`pnpm typecheck` runs TypeScript 7.1.2 through the `typescript7` alias. The `typescript` alias provides TypeScript 6 for Next.js 16 and ESLint compatibility.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -155,7 +155,7 @@ The previous configuration exposed `GEMINI_API_KEY` through Next.js `env` and lo
 pnpm check      # Formatting, TypeScript, zero-warning ESLint, and core regression tests
 pnpm test:api   # HTTP route and validation tests; starts/reuses a local dev server
 pnpm test:ui    # Chromium typography, responsive layout and interaction stress tests
-pnpm build     # Production compilation with type and lint checks enabled
+pnpm build     # Production compilation and type checking. Run pnpm check for lint.
 pnpm start     # Serve a completed production build
 ```
 
