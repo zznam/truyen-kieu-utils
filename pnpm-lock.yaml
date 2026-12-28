@@ -31,8 +31,8 @@ importers:
         specifier: 10.0.3
         version: 10.0.3(@types/react@19.3.4)(react@19.3.1)
       '@hookform/resolvers':
-        specifier: ^7.0.36
-        version: 7.0.36(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+        specifier: ^7.0.37
+        version: 7.0.37(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       '@radix-ui/react-accordion':
         specifier: ^1.3.8
         version: 1.3.8(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -212,8 +212,8 @@ importers:
         specifier: ^10.2.0
         version: 10.2.0(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-import-x:
-        specifier: ^4.20.4
-        version: 4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/utils@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(eslint-import-resolver-node@0.3.9)(eslint@10.17.0(jiti@2.7.0))
+        specifier: ^4.20.5
+        version: 4.20.5(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/utils@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(eslint-import-resolver-node@0.3.9)(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-jsx-a11y-x:
         specifier: 0.2.1
         version: 0.2.1(eslint@10.17.0(jiti@2.7.0))
@@ -544,8 +544,8 @@ packages:
   '@floating-ui/utils@0.2.9':
     resolution: {integrity: sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg==}
 
-  '@hookform/resolvers@7.0.36':
-    resolution: {integrity: sha512-pxVFHFneEeFDUxwtQ564JAk0yqB0y5y1RmNX7EMW6f8gqriGd48lO7nsk1IyDWGSCqA23ZAs2KiS9QJs190J1g==}
+  '@hookform/resolvers@7.0.37':
+    resolution: {integrity: sha512-VyFiY4uLCHhAfnBITCWR8TyqpMW64XCdQtKCupKw5EuqtGxd8juB+x6Z64krQLiFp/kJKej6zDQBTABCE4Ah/A==}
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
       '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -2254,8 +2254,8 @@ packages:
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
 
-  comment-parser@1.4.11:
-    resolution: {integrity: sha512-bZMt5Mw4GgsMmnOZ5mHsHzyexC5JgzDbyMk5P0/RMqVPbK9sL+qOQyTGO95xCWQ8VhUzCbTdKkgcgGuofaVjuw==}
+  comment-parser@1.5.0:
+    resolution: {integrity: sha512-We58+crFY9UN1Tfhhc9GK/TsU1MS3JiB2dXkzEt0YJwP0jf9q6q/USBHihTrbSJEJscK3m6wv7sxeUV4LycGAA==}
     engines: {node: '>= 12.0.0'}
 
   concat-map@0.0.1:
@@ -2425,8 +2425,8 @@ packages:
   eslint-import-resolver-node@0.3.9:
     resolution: {integrity: sha512-WFj2isz22JahUv+B788TlO3N6zL3nNJGU8CcZbPZvVEkBPaJdCV4vy5wyghty5ROFbCRnm132v8BScu5/1BQ8g==}
 
-  eslint-plugin-import-x@4.20.4:
-    resolution: {integrity: sha512-yQKYwPDIe4S/F59sqE2x3nsQVEbOC3WcSH1rVnkgWs0M8cIRyBIbW9VgOwu2LtrXAvFZ7F3Cdk34gZYdkvN5DQ==}
+  eslint-plugin-import-x@4.20.5:
+    resolution: {integrity: sha512-XdXiy7Lxh+K5wy4rWIIrZ+sGWI/fdwxCmc2qg67MiHCd+J3lRWZX/UuZBCHHCN1+lvqInMmmhCYobmWl+4hqtw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript-eslint/parser': '*'
@@ -3695,7 +3695,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.9': {}
 
-  '@hookform/resolvers@7.0.36(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.37(@standard-schema/spec@1.1.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
@@ -5181,7 +5181,7 @@ snapshots:
 
   comma-separated-tokens@2.0.3: {}
 
-  comment-parser@1.4.11: {}
+  comment-parser@1.5.0: {}
 
   concat-map@0.0.1: {}
 
@@ -5344,10 +5344,10 @@ snapshots:
       - supports-color
     optional: true
 
-  eslint-plugin-import-x@4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/utils@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(eslint-import-resolver-node@0.3.9)(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-import-x@4.20.5(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/utils@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(eslint-import-resolver-node@0.3.9)(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       cjs-module-lexer: 2.3.0
-      comment-parser: 1.4.11
+      comment-parser: 1.5.0
       debug: 4.4.3
       es-module-lexer: 3.0.6
       eslint: 10.17.0(jiti@2.7.0)
